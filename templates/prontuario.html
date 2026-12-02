@@ -1,0 +1,398 @@
+{% extends "base.html" %}
+{% block title %}Prontuário do Animal{% endblock %}
+{% block head_extra %}
+<style>
+    .page-scroll {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .prontuario-container {
+        max-width: 1250px;
+        margin: 0 auto;
+    }
+
+    .prontuario-header,
+    .prontuario-card {
+        background: rgba(255, 255, 255, 0.96);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    .prontuario-header {
+        margin-bottom: 20px;
+    }
+
+    .prontuario-header-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .prontuario-header h1 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 1.7rem;
+    }
+
+    .prontuario-subtitle {
+        color: #475569;
+        margin-top: 8px;
+    }
+
+    .prontuario-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+    }
+
+    .prontuario-card {
+        margin-bottom: 20px;
+    }
+
+    .prontuario-card h2 {
+        margin: 0 0 16px 0;
+        color: #334155;
+        font-size: 1.1rem;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 10px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .info-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px 12px;
+    }
+
+    .info-label {
+        display: block;
+        font-size: 0.78rem;
+        color: #64748b;
+        margin-bottom: 4px;
+    }
+
+    .info-value {
+        color: #0f172a;
+        font-weight: 600;
+        word-break: break-word;
+    }
+
+    .document-list,
+    .timeline-list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .document-item,
+    .timeline-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px;
+    }
+
+    .timeline-item strong,
+    .document-item strong {
+        color: #0f172a;
+    }
+
+    .timeline-meta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 6px 0 10px;
+        font-size: 0.88rem;
+        color: #475569;
+    }
+
+    .empty-state {
+        color: #64748b;
+        text-align: center;
+        padding: 18px;
+        background: #f8fafc;
+        border-radius: 12px;
+    }
+
+    .badge-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .badge-ativo { background: #dcfce7; color: #166534; }
+    .badge-adotado { background: #dbeafe; color: #1d4ed8; }
+    .badge-obito { background: #fee2e2; color: #991b1b; }
+
+    .btn-voltar {
+        display: inline-block;
+        margin-bottom: 16px;
+        text-decoration: none;
+        background: #1d4ed8;
+        color: white;
+        padding: 11px 16px;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    .btn-voltar:hover {
+        background: #1e40af;
+    }
+
+    .inline-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+    }
+
+    .inline-actions a {
+        text-decoration: none;
+        background: #eff6ff;
+        color: #1d4ed8;
+        border-radius: 999px;
+        padding: 8px 12px;
+        font-weight: 600;
+    }
+
+    pre {
+        white-space: pre-wrap;
+        margin: 8px 0 0;
+        font-family: inherit;
+    }
+
+    @media (max-width: 720px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+{% block page_intro %}
+<div class="context-banner">
+    <div class="context-banner-card">
+        <h2>Leitura do prontuário</h2>
+        <p>Esta tela reúne cadastro, tutor, documentos, pré-consulta, histórico clínico, agenda, adoção e anexos. Use as ações do topo para editar, atender ou agendar sem sair do contexto do animal.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="page-scroll">
+    <div class="prontuario-container">
+        <a href="{{ url_for(retorno_endpoint) }}" class="btn-voltar">← Voltar</a>
+
+        <div class="prontuario-header">
+            <div class="prontuario-header-top">
+                <div>
+                    <h1>{{ animal.nome_animal }} <span style="color:#1d4ed8;">#{{ animal.prontuario }}</span></h1>
+                    <div class="prontuario-subtitle">Prontuário consolidado com visão única do animal, tutor, documentos e histórico.</div>
+                </div>
+                <span class="badge-status badge-{{ animal.status or 'ativo' }}">{{ animal.status or 'ativo' }}</span>
+            </div>
+            <div class="inline-actions">
+                {% if session.get('usuario_tipo') in ['Administrador', 'Editor', 'Veterinario'] %}
+                    <a href="{{ url_for('editar_animal_page', prontuario=animal.prontuario) }}">Editar cadastro</a>
+                {% endif %}
+                {% if session.get('usuario_tipo') in ['Administrador', 'Veterinario'] %}
+                    <a href="{{ url_for('consultar_animal', prontuario=animal.prontuario) }}">Registrar procedimento</a>
+                {% endif %}
+                {% if session.get('usuario_tipo') in ['Administrador', 'Editor', 'Veterinario'] and animal.status not in ['obito', 'arquivado'] %}
+                    <a href="{{ url_for('agenda') }}">Agendar consulta</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="prontuario-grid">
+            <div class="prontuario-card">
+                <h2>Dados do Animal</h2>
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">Nome</span><span class="info-value">{{ animal.nome_animal }}</span></div>
+                    <div class="info-item"><span class="info-label">Espécie</span><span class="info-value">{{ animal.especie or 'Não informada' }}</span></div>
+                    <div class="info-item"><span class="info-label">Raça</span><span class="info-value">{{ animal.raca or 'Não informada' }}</span></div>
+                    <div class="info-item"><span class="info-label">Sexo</span><span class="info-value">{{ animal.sexo or 'Não informado' }}</span></div>
+                    <div class="info-item"><span class="info-label">Cor</span><span class="info-value">{{ animal.cor or 'Não informada' }}</span></div>
+                    <div class="info-item"><span class="info-label">Idade</span><span class="info-value">{{ animal.idade or 'Não informada' }} {{ animal.idade_unidade or '' }}</span></div>
+                    <div class="info-item"><span class="info-label">Castrado</span><span class="info-value">{{ 'Sim' if animal.castrado else 'Não' }}</span></div>
+                    <div class="info-item"><span class="info-label">Observações</span><span class="info-value">{{ animal.observacoes or 'Sem observações' }}</span></div>
+                </div>
+            </div>
+
+            <div class="prontuario-card">
+                <h2>Dados do Tutor</h2>
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">Nome</span><span class="info-value">{{ animal.nome_tutor }}</span></div>
+                    <div class="info-item"><span class="info-label">CPF</span><span class="info-value">{{ animal.cpf }}</span></div>
+                    <div class="info-item"><span class="info-label">Telefone</span><span class="info-value">{{ animal.telefone_tutor or animal.telefone or 'Não informado' }}</span></div>
+                    <div class="info-item"><span class="info-label">E-mail</span><span class="info-value">{{ animal.email_tutor or 'Não informado' }}</span></div>
+                    <div class="info-item" style="grid-column: 1 / -1;"><span class="info-label">Endereço</span><span class="info-value">{{ endereco_tutor }}</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="prontuario-grid">
+            <div class="prontuario-card">
+                <h2>Documentos do Tutor</h2>
+                {% if documentos_tutor %}
+                    <div class="document-list">
+                        {% for documento in documentos_tutor %}
+                            <div class="document-item">
+                                <strong>{{ documento.tipo }}</strong><br>
+                                <a href="{{ url_for('download_documento', filename=documento.arquivo) }}" target="_blank">Abrir arquivo</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">Nenhum documento do tutor foi anexado.</div>
+                {% endif %}
+            </div>
+
+            <div class="prontuario-card">
+                <h2>Pré-consulta Pendente</h2>
+                {% if animal.triagem_queixa or animal.triagem_peso or animal.triagem_medicamentos %}
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span>Peso: {{ animal.triagem_peso or 'Não informado' }}</span>
+                            <span>Medicamentos: {{ animal.triagem_medicamentos or 'Nenhum' }}</span>
+                        </div>
+                        <pre>{{ animal.triagem_queixa or 'Sem detalhes adicionais.' }}</pre>
+                    </div>
+                {% else %}
+                    <div class="empty-state">Nenhuma pré-consulta pendente no momento. Se o editor lançar uma nova pré-consulta, ela aparecerá aqui até o atendimento veterinário.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="prontuario-card">
+            <h2>Histórico de Procedimentos</h2>
+            {% if consultas %}
+                <div class="timeline-list">
+                    {% for consulta in consultas %}
+                        <div class="timeline-item">
+                            <strong>{{ consulta.tipo_consulta or 'procedimento' }}{% if consulta.queixa %} • {{ consulta.queixa }}{% endif %}</strong>
+                            <div class="timeline-meta">
+                                <span>Data: {{ consulta.data_procedimento }}</span>
+                                <span>Responsável: {{ consulta.nome_veterinario or 'Não informado' }}</span>
+                                {% if consulta.peso %}<span>Peso: {{ consulta.peso }} kg</span>{% endif %}
+                                {% if consulta.castracao %}<span>Castração: {{ consulta.castracao }}</span>{% endif %}
+                            </div>
+                            {% if consulta.anamnese %}<pre>{{ consulta.anamnese }}</pre>{% endif %}
+                            {% if consulta.remedios %}<pre><strong>Medicações:</strong> {{ consulta.remedios }}</pre>{% endif %}
+                            {% if consulta.observacoes %}<pre><strong>Observações:</strong> {{ consulta.observacoes }}</pre>{% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="empty-state">Nenhum procedimento registrado para este animal ainda.</div>
+            {% endif %}
+        </div>
+
+        <div class="prontuario-grid">
+            <div class="prontuario-card">
+                <h2>Aplicações e Medicamentos</h2>
+                {% if aplicacoes %}
+                    <div class="timeline-list">
+                        {% for aplicacao in aplicacoes %}
+                            <div class="timeline-item">
+                                <strong>{{ aplicacao.medicamento }}</strong>
+                                <div class="timeline-meta">
+                                    <span>Data: {{ aplicacao.data_aplicacao }}</span>
+                                    <span>Quantidade: {{ aplicacao.quantidade_utilizada }} {{ aplicacao.unidade or '' }}</span>
+                                    <span>Responsável: {{ aplicacao.nome_responsavel or 'Não informado' }}</span>
+                                </div>
+                                {% if aplicacao.dose %}<div>Dose: {{ aplicacao.dose }}</div>{% endif %}
+                                {% if aplicacao.observacoes %}<pre>{{ aplicacao.observacoes }}</pre>{% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">Nenhuma aplicação registrada.</div>
+                {% endif %}
+            </div>
+
+            <div class="prontuario-card">
+                <h2>Agenda Vinculada</h2>
+                {% if agenda %}
+                    <div class="timeline-list">
+                        {% for evento in agenda %}
+                            <div class="timeline-item">
+                                <strong>{{ evento.titulo }}</strong>
+                                <div class="timeline-meta">
+                                    <span>Data: {{ evento.data_evento }}</span>
+                                    <span>Hora: {{ evento.hora_evento or 'Não informada' }}</span>
+                                    <span>Status: {{ evento.status or 'Agendado' }}</span>
+                                </div>
+                                {% if evento.responsavel_nome %}<div>Responsável: {{ evento.responsavel_nome }}</div>{% endif %}
+                                {% if evento.descricao %}<pre>{{ evento.descricao }}</pre>{% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">Nenhum agendamento vinculado.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="prontuario-grid">
+            <div class="prontuario-card">
+                <h2>Histórico de Adoções</h2>
+                {% if adocoes %}
+                    <div class="timeline-list">
+                        {% for adocao in adocoes %}
+                            <div class="timeline-item">
+                                <strong>{{ adocao.nome_adotante }}</strong>
+                                <div class="timeline-meta">
+                                    <span>Data: {{ adocao.data_adocao }}</span>
+                                    {% if adocao.nome_responsavel %}<span>Registrado por: {{ adocao.nome_responsavel }}</span>{% endif %}
+                                </div>
+                                {% if adocao.cpf_adotante %}<div>CPF: {{ adocao.cpf_adotante }}</div>{% endif %}
+                                {% if adocao.telefone %}<div>Telefone: {{ adocao.telefone }}</div>{% endif %}
+                                {% if adocao.endereco %}<div>Endereço: {{ adocao.endereco }}</div>{% endif %}
+                                {% if adocao.observacoes %}<pre>{{ adocao.observacoes }}</pre>{% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">Nenhuma adoção registrada.</div>
+                {% endif %}
+            </div>
+
+            <div class="prontuario-card">
+                <h2>Anexos Clínicos</h2>
+                {% if anexos %}
+                    <div class="document-list">
+                        {% for anexo in anexos %}
+                            <div class="document-item">
+                                <strong>{{ anexo.filename }}</strong>
+                                <div class="timeline-meta">
+                                    <span>Enviado em: {{ anexo.created_at }}</span>
+                                    <span>Por: {{ anexo.enviado_por_nome or 'Não informado' }}</span>
+                                </div>
+                                <a href="{{ url_for('static', filename=anexo.filepath) }}" target="_blank">Abrir anexo</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">Nenhum anexo clínico registrado.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,184 @@
+a{% extends "base.html" %}
+{% block title %}Gerar Adoção{% endblock %}
+{% block head_extra %}
+    <style>
+        .page-content {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: 1px solid #dfe6f0;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .actions button, .actions a {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+        .actions button {
+            background: #27ae60;
+            color: #ffffff;
+        }
+        .actions a {
+            background: #e0e0e0;
+            color: #2c3e50;
+        }
+        .animal-info {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .animal-info h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .history-section {
+            margin-top: 30px;
+            border-top: 2px solid #ecf0f1;
+            padding-top: 20px;
+        }
+        .history-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 4px solid #27ae60;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="page-content">
+        <div class="container">
+            <h1>Gerar Adoção</h1>
+            
+            <div class="animal-info">
+                <h3>Animal: {{ animal.nome_animal }}</h3>
+                <p><strong>Espécie:</strong> {{ animal.especie or 'Não informada' }}</p>
+                <p><strong>Raça:</strong> {{ animal.raca or 'Não informada' }}</p>
+                <p><strong>Tutor atual:</strong> {{ animal.nome_tutor }}</p>
+            </div>
+            
+            <form method="POST" action="{{ url_for('gerar_adocao', prontuario=animal.prontuario) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <h2>Dados do Adotante</h2>
+                
+                <label for="nome_adotante">Nome do Adotante *</label>
+                <input type="text" id="nome_adotante" name="nome_adotante" required>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cpf_adotante">CPF</label>
+                        <input type="text" id="cpf_adotante" name="cpf_adotante" placeholder="000.000.000-00">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="text" id="telefone" name="telefone">
+                    </div>
+                </div>
+                
+                <label for="endereco">Endereço</label>
+                <textarea id="endereco" name="endereco" rows="2"></textarea>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data_adocao">Data da Adoção *</label>
+                        <input type="date" id="data_adocao" name="data_adocao" value="{{ data_atual }}" required>
+                    </div>
+                </div>
+                
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+                
+                <div class="actions">
+                    <button type="submit">Salvar Adoção</button>
+                    <a href="{{ url_for('consultar_animal', prontuario=animal.prontuario) }}">Cancelar</a>
+                </div>
+            </form>
+            
+            <script>
+            // Função para formatar CPF (xxx.xxx.xxx-xx)
+            function formatarCPF(cpf) {
+                // Remove tudo que não é número
+                cpf = cpf.replace(/\D/g, '');
+                
+                // Limita a 11 dígitos
+                cpf = cpf.substring(0, 11);
+                
+                // Aplica a formatação
+                if (cpf.length > 9) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+                } else if (cpf.length > 6) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})?/, '$1.$2.$3');
+                } else if (cpf.length > 3) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})?/, '$1.$2');
+                }
+                
+                return cpf;
+            }
+            
+            // Formatar CPF automaticamente ao digitar
+            document.addEventListener('DOMContentLoaded', function() {
+                const cpfInput = document.getElementById('cpf_adotante');
+                if (cpfInput) {
+                    cpfInput.addEventListener('input', function(e) {
+                        let value = e.target.value;
+                        e.target.value = formatarCPF(value);
+                    });
+                }
+            });
+            </script>
+            
+            {% if adocoes %}
+            <div class="history-section">
+                <h2>Histórico de Adoções</h2>
+                {% for adocao in adocoes %}
+                <div class="history-item">
+                    <p><strong>Data:</strong> {{ adocao.data_adocao }}</p>
+                    <p><strong>Adotante:</strong> {{ adocao.nome_adotante }}</p>
+                    <p><strong>Responsável:</strong> {{ adocao.nome_responsavel or 'Não identificado' }}</p>
+                    {% if adocao.observacoes %}
+                    <p><strong>Observações:</strong> {{ adocao.observacoes }}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

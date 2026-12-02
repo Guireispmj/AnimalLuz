@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="Bairros_Nome" id="Bairros_Nome">
+	<SimpleField name="Legislacao" type="string"></SimpleField>
+	<SimpleField name="Municipio" type="string"></SimpleField>
+	<SimpleField name="Pais" type="string"></SimpleField>
+	<SimpleField name="latitude" type="float"></SimpleField>
+	<SimpleField name="longitude" type="float"></SimpleField>
+	<SimpleField name="Distrito" type="string"></SimpleField>
+	<SimpleField name="CodigoDist" type="int"></SimpleField>
+	<SimpleField name="Legislac_1" type="string"></SimpleField>
+	<SimpleField name="SetorPolic" type="string"></SimpleField>
+</Schema>
+<Folder><name>Bairros_Nome</name>
+  <Placemark>
+	<name>Bela Vista</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.958000</SimpleData>
+		<SimpleData name="longitude">-44.342000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-01</SimpleData>
+		<SimpleData name="SetorPolic">BELA VISTA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3419910089512,-19.9589368848525,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Canaã</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.965000</SimpleData>
+		<SimpleData name="longitude">-44.345000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-02</SimpleData>
+		<SimpleData name="SetorPolic">CANAAN</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3449661338884,-19.9651957040391,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Centro</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.952000</SimpleData>
+		<SimpleData name="longitude">-44.343000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-03</SimpleData>
+		<SimpleData name="SetorPolic">CENTRO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.342824547846,-19.9522578146263,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Cidade Nova I</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.951000</SimpleData>
+		<SimpleData name="longitude">-44.348000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-04</SimpleData>
+		<SimpleData name="SetorPolic">CIDADE NOVA 1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3534501520087,-19.9552572444989,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Cidade Nova II</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.959000</SimpleData>
+		<SimpleData name="longitude">-44.347000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-05</SimpleData>
+		<SimpleData name="SetorPolic">CIDADE NOVA 2</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3496936768728,-19.9592251150564,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Cidade Nova III</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.963000</SimpleData>
+		<SimpleData name="longitude">-44.350000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-06</SimpleData>
+		<SimpleData name="SetorPolic">CIDADE NOVA 3</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3514353038811,-19.9631005405377,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Cidade Nova IV</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.966000</SimpleData>
+		<SimpleData name="longitude">-44.354000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-07</SimpleData>
+		<SimpleData name="SetorPolic">CIDADE NOVA 4</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3547302277665,-19.966343315855,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Cidade Satélite</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.943000</SimpleData>
+		<SimpleData name="longitude">-44.341000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-08</SimpleData>
+		<SimpleData name="SetorPolic">CIDADE SATÉLITE</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3347659144728,-19.9469151981312,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Colorado</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.980000</SimpleData>
+		<SimpleData name="longitude">-44.290000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-04</SimpleData>
+		<SimpleData name="SetorPolic">COLORADO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2897405130576,-19.9811102696507,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Diamantina</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.975000</SimpleData>
+		<SimpleData name="longitude">-44.307000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-02</SimpleData>
+		<SimpleData name="SetorPolic">DIAMANTINA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.306469572237,-19.9746202927279,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Desenvolvimento Econômico</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.941000</SimpleData>
+		<SimpleData name="longitude">-44.317000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-35</SimpleData>
+		<SimpleData name="SetorPolic">D.I. RENATO AZEVEDO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3186575179805,-19.9420397718038,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Eldorado</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.976000</SimpleData>
+		<SimpleData name="longitude">-44.287000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-03</SimpleData>
+		<SimpleData name="SetorPolic">ELDORADO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2883458909729,-19.9773868423637,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Granjas Alvorada</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.966000</SimpleData>
+		<SimpleData name="longitude">-44.361000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-12</SimpleData>
+		<SimpleData name="SetorPolic">GRANJAS ALVORADA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3611581429301,-19.9668023810729,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Industrial Castelo Branco I</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.969000</SimpleData>
+		<SimpleData name="longitude">-44.307000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-13</SimpleData>
+		<SimpleData name="SetorPolic">INDUSTRIAL CASTELO BRANCO 1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3085664569887,-19.9691234697107,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Industrial Castelo Branco II</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.964000</SimpleData>
+		<SimpleData name="longitude">-44.305000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-14</SimpleData>
+		<SimpleData name="SetorPolic">INDUSTRIAL CASTELO BRANCO 2</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3027898206403,-19.964025256154,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Itajubá</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.998000</SimpleData>
+		<SimpleData name="longitude">-44.316000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-15</SimpleData>
+		<SimpleData name="SetorPolic">ITAJUBÁ</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.31672740318,-19.998210147396,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Jardim Leme</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.944000</SimpleData>
+		<SimpleData name="longitude">-44.399000</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-04</SimpleData>
+		<SimpleData name="SetorPolic">JARDIM LEME</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3967069143422,-19.9470375239018,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Jardins da Baviera</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.982000</SimpleData>
+		<SimpleData name="longitude">-44.323000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-17</SimpleData>
+		<SimpleData name="SetorPolic">JARDINS DA BAVIERA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3249257793985,-19.9813346689977,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Jardins da Boa Vista I</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.939000</SimpleData>
+		<SimpleData name="longitude">-44.395000</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-05</SimpleData>
+		<SimpleData name="SetorPolic">JARDINS DA BOA VISTA 1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3970108310226,-19.9375366070711,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Jardins da Boa Vista II</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.942000</SimpleData>
+		<SimpleData name="longitude">-44.392000</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-06</SimpleData>
+		<SimpleData name="SetorPolic">JARDINS DA BOA VISTA 2</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3939628293638,-19.9406393951805,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Nossa Senhora de Fátima</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.933000</SimpleData>
+		<SimpleData name="longitude">-44.409000</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-07</SimpleData>
+		<SimpleData name="SetorPolic">NOSSA SENHORA DE FÁTIMA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.4085721710508,-19.9355166413558,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Nova Esperança</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.946000</SimpleData>
+		<SimpleData name="longitude">-44.345000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-19</SimpleData>
+		<SimpleData name="SetorPolic">NOVA ESPERANÇA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3464221681491,-19.947895097856,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Parque Alvorada</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.972000</SimpleData>
+		<SimpleData name="longitude">-44.358000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-20</SimpleData>
+		<SimpleData name="SetorPolic">PARQUE ALVORADA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3606151046485,-19.9713886243769,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Quintas da Boa Vista</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.919000</SimpleData>
+		<SimpleData name="longitude">-44.401000</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-08</SimpleData>
+		<SimpleData name="SetorPolic">QUINTAS DA BOA VISTA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3995617076427,-19.9222368119377,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Quintas Vale das Braúnas</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.988000</SimpleData>
+		<SimpleData name="longitude">-44.320000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-21</SimpleData>
+		<SimpleData name="SetorPolic">QUINTAS VALE DAS BRAÚNAS</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3231586646117,-19.9850024191453,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Res. Coqueiro Verde</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.973000</SimpleData>
+		<SimpleData name="longitude">-44.279000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-07</SimpleData>
+		<SimpleData name="SetorPolic">RES. COQUEIRO VERDE</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2797208110216,-19.9731757416222,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Res. Dona Francisca</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.976000</SimpleData>
+		<SimpleData name="longitude">-44.318000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-22</SimpleData>
+		<SimpleData name="SetorPolic">RES. DONA FRANCISCA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3209143148581,-19.9745153095339,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Santo Antônio</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.971000</SimpleData>
+		<SimpleData name="longitude">-44.292000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-13</SimpleData>
+		<SimpleData name="SetorPolic">SANTO ANTÔNIO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2882307043082,-19.9732208624432,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Res. Serra Azul</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.976000</SimpleData>
+		<SimpleData name="longitude">-44.313000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-12</SimpleData>
+		<SimpleData name="SetorPolic">RES. SERRA AZUL</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3120577108032,-19.9788359836625,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Res. Ilheus 1º Sessão</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.981000</SimpleData>
+		<SimpleData name="longitude">-44.315000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-23</SimpleData>
+		<SimpleData name="SetorPolic">RES. ILHÉUS 1º SESSÃO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3190391476139,-19.9793422277465,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Residencial Villa Vern</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.968000</SimpleData>
+		<SimpleData name="longitude">-44.329000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-25</SimpleData>
+		<SimpleData name="SetorPolic">RES. VILLA VERN</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3306425422587,-19.9671052299589,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Samambaia Núcleo II</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.992000</SimpleData>
+		<SimpleData name="longitude">-44.296000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-09</SimpleData>
+		<SimpleData name="SetorPolic">RES. SAMAMBAIA 2</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.296474412211,-19.9915519074965,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Samambaia Núcleo III</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.987000</SimpleData>
+		<SimpleData name="longitude">-44.312000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-10</SimpleData>
+		<SimpleData name="SetorPolic">RES. SAMAMBAIA 3</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3108282332737,-19.9877081922916,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Samambaia Núcleo IV</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.986000</SimpleData>
+		<SimpleData name="longitude">-44.302000</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-11</SimpleData>
+		<SimpleData name="SetorPolic">RES. SAMAMBAIA 4</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3038300703734,-19.9847940330764,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Sítio Santa Rosa</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.952000</SimpleData>
+		<SimpleData name="longitude">-44.353000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-27</SimpleData>
+		<SimpleData name="SetorPolic">SÍTIO SANTA ROSA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3544072624354,-19.951763885635,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Senhora de Fátima</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.969000</SimpleData>
+		<SimpleData name="longitude">-44.371000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-18</SimpleData>
+		<SimpleData name="SetorPolic">NOSSA SENHORA DE FÁTIMA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3705383355171,-19.9680475513935,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>São Gerônimo</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.961000</SimpleData>
+		<SimpleData name="longitude">-44.338000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-26</SimpleData>
+		<SimpleData name="SetorPolic">SÃO GERÔNIMO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3382296418871,-19.9619604430753,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Vale dos Coqueiros</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.994000</SimpleData>
+		<SimpleData name="longitude">-44.322000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-29</SimpleData>
+		<SimpleData name="SetorPolic">VALE DOS COQUEIROS</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3225154368356,-19.9948618639801,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Varginha</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.954000</SimpleData>
+		<SimpleData name="longitude">-44.338000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-30</SimpleData>
+		<SimpleData name="SetorPolic">VARGINHA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3383546232152,-19.9565507664963,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Veredas da Serra I</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.959000</SimpleData>
+		<SimpleData name="longitude">-44.328000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-31</SimpleData>
+		<SimpleData name="SetorPolic">VEREDAS DA SERRA 1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3278218972466,-19.9628090742943,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Veredas da Serra II</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.962000</SimpleData>
+		<SimpleData name="longitude">-44.316000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-32</SimpleData>
+		<SimpleData name="SetorPolic">VEREDAS DA SERRA 2</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3172738783105,-19.9635329629304,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Vila Maria Regina</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="latitude">-19.973000</SimpleData>
+		<SimpleData name="longitude">-44.369000</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-33</SimpleData>
+		<SimpleData name="SetorPolic">VILA MARIA REGINA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3680164694459,-19.9751515273559,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Condomínio Village</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-10</SimpleData>
+		<SimpleData name="SetorPolic">CONDOMÍNIO VILLAGE</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3736005913774,-19.9593882065653,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Jardim Califórnia</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-06</SimpleData>
+		<SimpleData name="SetorPolic">JARDIM CALIFÓRNIA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2980106584363,-19.9864342833478,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Samambaia Núcleo I</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-08</SimpleData>
+		<SimpleData name="SetorPolic">RES. SAMAMBAIA 1</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3001599641268,-19.9825570614738,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Jardim do Lago</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">brasil</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-16</SimpleData>
+		<SimpleData name="SetorPolic">JARDIM DO LAGO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3174177347513,-19.9861460359109,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Centro de Boa Vista</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-03</SimpleData>
+		<SimpleData name="SetorPolic">BOA VISTA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.409207916796,-19.9329860454581,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Fazendinha Roda D'Água</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-11</SimpleData>
+		<SimpleData name="SetorPolic">FAZENDINHAS RODA D'ÁGUA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3336485915611,-19.971532985242,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Cidade Satélite II</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-09</SimpleData>
+		<SimpleData name="SetorPolic">CIDADE SATÉLITE 3º, 7º  E 8º SEÇÃO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3221831953118,-19.9683805799173,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>São Luiz Gonzaga</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">JUATUBA</SimpleData>
+		<SimpleData name="Pais">BRASIL</SimpleData>
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-09</SimpleData>
+		<SimpleData name="SetorPolic">SÃO LUIZ GONZAGA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.4055248846153,-19.9322476470696,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Horizonte</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">JUATUBA</SimpleData>
+		<SimpleData name="Pais">BRASIL</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-05</SimpleData>
+		<SimpleData name="SetorPolic">HORIZONTE</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2899568105571,-19.9885147784108,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Várgem Santo Antônio</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-14</SimpleData>
+		<SimpleData name="SetorPolic">VARGEM SANTO ANTÔNIO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2880348966112,-19.9624958142883,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Sítio São Pedro</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-28</SimpleData>
+		<SimpleData name="SetorPolic">SÍTIO SÃO PEDRO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3296583230466,-19.9539763933405,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Vila Vitória</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-34</SimpleData>
+		<SimpleData name="SetorPolic">VILA VITÓRIA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3518326883281,-19.967579253771,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Carioca</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-01</SimpleData>
+		<SimpleData name="SetorPolic">CARIOCA</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3072664668311,-19.9796932438996,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Res. Ilheus 2º Sessão</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-24</SimpleData>
+		<SimpleData name="SetorPolic">RES. ILHÉUS 2º SESSÃO</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3146006706678,-19.9821224610841,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Usina Termoelétrica - CEMIG</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-17</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2826398553522,-19.9671701120027,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Barro Preto</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-01</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.401552913522,-19.9295367667719,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>São Vicente de Paulo</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-02</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.4107342056572,-19.9322233297135,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Desenvolvimento Econômico</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-36</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3775925166194,-19.9472103562017,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Condomínio Sol Nascente</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Municipio">Juatuba</SimpleData>
+		<SimpleData name="Pais">Brasil</SimpleData>
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-15</SimpleData>
+		<SimpleData name="SetorPolic">CONDOMÍNO SOL NASCENTE</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2902314239813,-19.9915705970117,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Desenvolvimento Econômico</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-18</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2999487794697,-19.9745782765852,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Desenvolvimento Econômico</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">JUATUBA</SimpleData>
+		<SimpleData name="CodigoDist">1</SimpleData>
+		<SimpleData name="Legislac_1">SE-37</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3846980127699,-19.9461913124733,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Desenvolvimento Econômico</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">BOA VISTA DA SERRA</SimpleData>
+		<SimpleData name="CodigoDist">2</SimpleData>
+		<SimpleData name="Legislac_1">BV-10</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.3932059793894,-19.9323859397855,0</coordinates></Point>
+  </Placemark>
+  <Placemark>
+	<name>Francelinos</name>
+	<ExtendedData><SchemaData schemaUrl="#Bairros_Nome">
+		<SimpleData name="Distrito">FRANCELINOS</SimpleData>
+		<SimpleData name="CodigoDist">3</SimpleData>
+		<SimpleData name="Legislac_1">FR-16</SimpleData>
+		<SimpleData name="SetorPolic">FRANCELINOS</SimpleData>
+	</SchemaData></ExtendedData>
+      <Point><coordinates>-44.2782909462879,-19.9838524131557,0</coordinates></Point>
+  </Placemark>
+</Folder>
+</Document></kml>

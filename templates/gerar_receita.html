@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% block title %}Gerar Receita{% endblock %}
+{% block head_extra %}
+    <style type="text/css">
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+
+        .receipt-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-top-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .logo-top-container a {
+            display: block;
+            text-decoration: none;
+        }
+
+        .logo-top-container img {
+            max-width: 90%; /* Aumentei a largura máxima da logo */
+            height: auto;
+            max-height: 200px; /* Aumentei a altura máxima da logo */
+            object-fit: contain;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .info-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            text-align: left;
+            word-break: break-word;
+        }
+
+        .info-item {
+            flex: 1 0 calc(50% - 15px);
+            min-width: 200px;
+        }
+
+        .info-item strong {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .form-group input[type="text"],
+        .form-group textarea {
+            width: calc(100% - 20px);
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 100%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+        }
+
+        .button:hover {
+            background-color: #2980b9;
+            transform: scale(1.02);
+        }
+
+        .logo-bottom-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .logo-bottom-container img {
+            max-width: 70%; /* Aumentei a largura máxima da logo inferior também, se aplicável */
+            height: auto;
+            max-height: 100px; /* Aumentei a altura máxima da logo inferior também, se aplicável */
+            object-fit: contain;
+            opacity: 0.7;
+        }
+
+        #medicamentos-container {
+            margin-top: 20px;
+        }
+
+        .medicamento {
+            border: 1px solid #ccc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #f9f9f9;
+        }
+
+        .medicamento h3 {
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .remover-medicamento-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .remover-medicamento-btn:hover {
+            background-color: #c82333;
+        }
+
+        #adicionar-medicamento-btn {
+            background-color: #28a745;
+        }
+
+        #adicionar-medicamento-btn:hover {
+            background-color: #1e7e34;
+        }
+
+        /* Oculta o campo via */
+        .form-group[style*="display: none;"] {
+            display: none !important;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+{% endblock %}
+{% block content %}
+    <div class="logo-top-container">
+        <a href="{{ url_for('veterinario') }}">
+            <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="Logo do Sistema">
+        </a>
+    </div>
+    <div class="receipt-container">
+        <h2>Gerar Receita</h2>
+
+        <div class="info-container">
+            <div class="info-item"><strong>Prontuário do Animal:</strong> {{ animal.prontuario }}</div>
+            <div class="info-item"><strong>Nome do Animal:</strong> {{ animal.nome_animal }}</div>
+            <div class="info-item"><strong>Espécie:</strong> {{ animal.especie }}</div>
+            <div class="info-item"><strong>Raça:</strong> {{ animal.raca }}</div>
+            <div class="info-item"><strong>Tutor:</strong> {{ animal.nome_tutor }}</div>
+            <div class="info-item"><strong>Veterinário:</strong> {{ veterinario_nome if veterinario_nome else 'Não identificado' }}</div>
+        </div>
+
+        <form method="POST" action="{{ url_for('gerar_receita_pdf', prontuario_animal=animal.prontuario) }}" target="_blank">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="prontuario_animal" value="{{ animal.prontuario }}">
+            <div id="medicamentos-container">
+                <div class="medicamento">
+                    <h3>Medicamento 1</h3>
+                    <div class="form-group">
+                        <label for="nome_medicamento_0">Nome do Medicamento:</label>
+                        <input type="text" id="nome_medicamento_0" name="nome_medicamento[]" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dosagem_0">Dosagem:</label>
+                        <input type="text" id="dosagem_0" name="dosagem[]">
+                    </div>
+                    <div class="form-group">
+                        <label for="frequencia_0">Frequência de Administração:</label>
+                        <input type="text" id="frequencia_0" name="frequencia[]">
+                    </div>
+                    <div class="form-group">
+                        <label for="duracao_0">Duração do Tratamento:</label>
+                        <input type="text" id="duracao_0" name="duracao[]">
+                    </div>
+                    <div class="form-group" style="display: none;">
+                        <label for="via_0">Via de Administração:</label>
+                        <input type="text" id="via_0" name="via[]">
+                    </div>
+                    <div class="form-group">
+                        <label for="observacoes_receita_0">Observações/Precauções:</label>
+                        <textarea id="observacoes_receita_0" name="observacoes_receita[]" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="adicionar-medicamento-btn" class="button">Adicionar Mais Medicamento</button>
+            <button type="submit" class="button">Salvar e Gerar PDF</button>
+            <a href="{{ url_for('consultar_animal', prontuario=animal.prontuario) }}" class="button secondary">Voltar sem Salvar</a>
+        </form>
+    </div>
+    <div class="logo-bottom-container">
+        <img src="{{ url_for('static', filename='img/brasao_juatuba.png') }}" alt="Brasão da Prefeitura Municipal de Juatuba">
+    </div>
+
+{% endblock %}
+{% block scripts %}
+    <script>
+        let medicamentoCounter = 1;
+        const medicamentosContainer = document.getElementById('medicamentos-container');
+        const adicionarMedicamentoBtn = document.getElementById('adicionar-medicamento-btn');
+        const form = document.querySelector('form');
+
+        adicionarMedicamentoBtn.addEventListener('click', function() {
+            const novoMedicamento = document.createElement('div');
+            novoMedicamento.classList.add('medicamento');
+            novoMedicamento.innerHTML = `
+                <h3>Medicamento ${medicamentoCounter + 1}</h3>
+                <div class="form-group">
+                    <label for="nome_medicamento_${medicamentoCounter}">Nome do Medicamento:</label>
+                    <input type="text" id="nome_medicamento_${medicamentoCounter}" name="nome_medicamento[]" required>
+                </div>
+                <div class="form-group">
+                    <label for="dosagem_${medicamentoCounter}">Dosagem:</label>
+                    <input type="text" id="dosagem_${medicamentoCounter}" name="dosagem[]">
+                </div>
+                <div class="form-group">
+                    <label for="frequencia_${medicamentoCounter}">Frequência de Administração:</label>
+                    <input type="text" id="frequencia_${medicamentoCounter}" name="frequencia[]">
+                </div>
+                <div class="form-group">
+                    <label for="duracao_${medicamentoCounter}">Duração do Tratamento:</label>
+                    <input type="text" id="duracao_${medicamentoCounter}" name="duracao[]">
+                </div>
+                <div class="form-group" style="display: none;">
+                    <label for="via_${medicamentoCounter}">Via de Administração:</label>
+                    <input type="text" id="via_${medicamentoCounter}" name="via[]">
+                </div>
+                <div class="form-group">
+                    <label for="observacoes_receita_${medicamentoCounter}">Observações/Precauções:</label>
+                    <textarea id="observacoes_receita_${medicamentoCounter}" name="observacoes_receita[]" rows="3"></textarea>
+                </div>
+                <button type="button" class="remover-medicamento-btn" onclick="removerMedicamento(this)">Remover Medicamento</button>
+            `;
+            medicamentosContainer.appendChild(novoMedicamento);
+            medicamentoCounter++;
+
+            // Ajusta a margem do botão de gerar PDF se necessário
+            if (medicamentoCounter > 0) {
+                form.querySelector('[type="submit"]').style.marginTop = '10px';
+            }
+        });
+
+        function removerMedicamento(btn) {
+            const medicamentoDiv = btn.parentNode;
+            medicamentosContainer.removeChild(medicamentoDiv);
+
+            // Reajusta os títulos dos medicamentos restantes
+            const medicamentos = medicamentosContainer.querySelectorAll('.medicamento');
+            medicamentos.forEach((med, index) => {
+                med.querySelector('h3').textContent = `Medicamento ${index + 1}`;
+                const labels = med.querySelectorAll('label');
+                labels.forEach(label => {
+                    const forAttr = label.getAttribute('for').split('_')[0] + '_' + index;
+                    label.setAttribute('for', forAttr);
+                });
+                const inputs = med.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    const idAttr = input.getAttribute('id').split('_')[0] + '_' + index;
+                    const nameAttr = input.getAttribute('name').split('[')[0] + '[]';
+                    input.setAttribute('id', idAttr);
+                    input.setAttribute('name', nameAttr);
+                });
+            });
+
+            medicamentoCounter--;
+            // Ajusta a margem do botão de gerar PDF se não houver medicamentos adicionados
+            if (medicamentoCounter === 0) {
+                form.querySelector('[type="submit"]').style.marginTop = '20px';
+            }
+        }
+    </script>
+{% endblock %}

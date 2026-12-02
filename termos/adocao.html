@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimalLuz - Termo de Adoção Responsável</title>
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@4.1.7/dist/signature_pad.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .db-mock { background: #fffbeb; padding: 15px; border: 1px solid #fef3c7; margin-bottom: 20px; border-radius: 5px; }
+        header { text-align: center; border-bottom: 2px solid #1e40af; margin-bottom: 20px; padding-bottom: 10px; color: #1e40af; }
+        .corpo-texto { text-align: justify; line-height: 1.6; font-size: 15px; }
+        .destaque { font-weight: bold; text-decoration: underline; }
+        canvas { border: 2px solid #333; width: 100%; height: 180px; background: #fff; cursor: crosshair; }
+        .id-seguranca { margin-top: 30px; padding: 15px; background: #f1f5f9; border-left: 5px solid #1e40af; font-family: monospace; font-size: 12px; word-break: break-all; }
+        .botoes { margin-top: 20px; display: flex; gap: 10px; }
+        button { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .btn-limpar { background: #94a3b8; color: white; }
+        .btn-gerar { background: #1e40af; color: white; }
+        @media print { .db-mock, .botoes { display: none; } .container { border: none; box-shadow: none; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="db-mock">
+        <strong>Selecione o Animal:</strong>
+        <select id="animalSelector" onchange="atualizarDados()">
+            <option value="">-- Selecionar Animal para Adoção --</option>
+            <option value="" data-tutor="" data-cpf="" data-animal="" data-idade="">-- Carregando animais --</option>
+        </select>
+    </div>
+
+    <header>
+        <h1>Termo de Adoção Responsável</h1>
+        <small>Prefeitura de Juatuba - Departamento de Bem-Estar Animal</small>
+    </header>
+
+    <div class="corpo-texto" id="termoConteudo">
+        Eu, <span id="nomeAdotante" class="destaque">[NOME DO ADOTANTE]</span>, portador do CPF <span id="cpfAdotante" class="destaque">[000.000.000-00]</span>, 
+        assumo neste ato a responsabilidade pela adoção do animal <span id="nomeAnimal" class="destaque">[NOME]</span>, espécie/raça <span id="racaAnimal" class="destaque">[RAÇA]</span>.
+        <br><br>
+        <strong>Compromissos do Adotante:</strong><br>
+        1. Prover alimentação, abrigo e assistência veterinária sempre que necessário.<br>
+        2. <span class="destaque">Jamais abandonar o animal</span>, estando ciente de que o abandono é crime previsto em lei.<br>
+        3. Manter o animal em local seguro, impedindo sua saída desacompanhada para a via pública.<br>
+        4. Permitir a fiscalização pós-adoção pelos agentes municipais de Juatuba/MG.
+        <br><br>
+        Declaro estar ciente de que o descumprimento de qualquer cláusula poderá acarretar a retomada do animal pelo município e sanções legais.
+    </div>
+
+    <p>Local: <strong>Juatuba/MG</strong></p>
+    <p>Data: <strong id="dataHoje">16/03/2026</strong></p>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <canvas id="canvas-assinatura"></canvas>
+        <div style="border-top: 1px solid #000; width: 80%; margin: 5px auto;">
+            <span id="labelNome">[NOME DO ADOTANTE]</span>
+        </div>
+    </div>
+
+    <div class="botoes">
+        <button class="btn-limpar" onclick="limpar()">Limpar</button>
+        <button class="btn-gerar" onclick="selar()">Finalizar e Gerar Hash</button>
+        <button style="background: #22c55e; color: white;" onclick="window.print()">Imprimir Via do Adotante</button>
+    </div>
+
+    <div class="id-seguranca" id="hashResultado">
+        <strong>Autenticidade Digital:</strong> Aguardando finalização...
+    </div>
+</div>
+
+<script>
+
+    // Carregar animais do banco de dados
+    async function carregarAnimais() {
+        try {
+            const response = await fetch('/api/animais');
+            const animais = await response.json();
+            const select = document.getElementById('animalSelector');
+            
+            // Limpar opcoes existentes (exceto a primeira)
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // Adicionar animais do banco
+            animais.forEach(animal => {
+                const option = document.createElement('option');
+                option.value = animal.prontuario;
+                option.dataset.tutor = animal.nome_tutor;
+                option.dataset.cpf = animal.cpf;
+                option.dataset.animal = animal.nome_animal + ' ' + (animal.raca || 'Sem raca');
+                option.dataset.idade = animal.data_nascimento || 'Nao informada';
+                option.textContent = animal.nome_animal;
+                select.appendChild(option);
+            });
+            
+            if (animais.length === 0) {
+                const option = document.createElement('option');
+                option.textContent = '-- Nenhum animal disponivel --';
+                select.appendChild(option);
+            }
+        } catch (error) {
+            console.error('Erro ao carregar animais:', error);
+        }
+    }
+    
+    // Carregar animais quando a pagina iniciar
+    window.onload = carregarAnimais;
+
+    const canvas = document.getElementById('canvas-assinatura');
+    const pad = new SignaturePad(canvas);
+
+    function atualizarDados() {
+        const opt = document.getElementById('animalSelector').selectedOptions[0];
+        if(!opt.value) return;
+        document.getElementById('nomeAdotante').innerText = opt.dataset.tutor;
+        document.getElementById('labelNome').innerText = opt.dataset.tutor;
+        document.getElementById('cpfAdotante').innerText = opt.dataset.cpf;
+        document.getElementById('nomeAnimal').innerText = opt.dataset.animal;
+        document.getElementById('racaAnimal').innerText = opt.dataset.animal;
+        document.getElementById('dataHoje').innerText = new Date().toLocaleDateString('pt-BR');
+    }
+
+    function limpar() { pad.clear(); }
+
+    function selar() {
+        if(pad.isEmpty()) return alert("Assinatura obrigatória!");
+        
+        const info = document.getElementById('termoConteudo').innerText + pad.toDataURL() + document.getElementById('dataHoje').innerText;
+        const hash = CryptoJS.SHA256(info).toString().toUpperCase();
+        
+        document.getElementById('hashResultado').innerHTML = `
+            <strong>ID ÚNICO DE ADOÇÃO (HASH):</strong><br>${hash}<br>
+            <small>Este documento foi selado digitalmente no sistema AnimalLuz e é imutável.</small>
+        `;
+    }
+
+    // Ajuste de DPI para o tablet
+    function resize() {
+        const ratio = window.devicePixelRatio || 1;
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+    }
+    window.onresize = resize;
+    resize();
+</script>
+
+</body>
+</html>

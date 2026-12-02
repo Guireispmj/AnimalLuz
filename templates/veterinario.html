@@ -1,0 +1,1350 @@
+{% extends "base.html" %}
+{% block title %}Página Veterinário{% endblock %}
+{% block head_extra %}
+    <link rel="icon" href="{{ url_for('static', filename='img/fav.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos CSS */
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .logo-top-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-top-container img {
+            width: auto;
+            height: auto;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 900px;
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .greeting-emojis {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .greeting-emojis span {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+        }
+
+        .greeting-emojis span:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .greeting-emojis span.selecionado {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .greeting-emojis span.desativado {
+            display: none !important;
+        }
+
+        .emoji-message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .emoji-message.mostrar {
+            opacity: 1;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .quick-links a {
+            background-color: #ffffff;
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 8px 14px;
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .quick-links a:hover {
+            background-color: #f1f3f5;
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .search-bar {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .search-bar input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            background-color: #5cb85c;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-bar button:hover {
+            background-color: #4cae4c;
+        }
+
+        .pagination-options {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .pagination-options label {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .pagination-options select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .actions-container {
+            display: flex;
+            gap: 6px;
+            justify-content: left;
+        }
+
+        .button {
+            display: inline-flex;
+            padding: 6px 10px;
+            text-decoration: none;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+            transform: scale(1.01);
+        }
+
+        .button.secondary {
+            background-color: #6c757d;
+        }
+
+        .button.secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .button.danger {
+            background-color: #dc3545;
+        }
+
+        .button.danger:hover {
+            background-color: #c82333;
+        }
+
+        .button.info {
+            background-color: #17a2b8;
+        }
+
+        .button.info:hover {
+            background-color: #138496;
+        }
+
+        .logout-button {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .logo-bottom-container {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            opacity: 0.7;
+        }
+
+        .logo-bottom-container img {
+            width: auto;
+            height: auto;
+            max-height: 70px;
+            object-fit: contain;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 6px;
+        }
+
+        .no-results button {
+            margin-left: 8px;
+        }
+
+        .mensagem-aguardando {
+            background-color: #ffe0b2;
+            color: #795548;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1em;
+            font-weight: bold;
+        }
+        
+        .mensagem-aguardando a {
+            color: #d32f2f;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        
+        .mensagem-aguardando a:hover {
+            color: #b71c1c;
+        }
+
+        .view-history-button {
+            display: inline-flex;
+            padding: 6px 10px;
+            text-decoration: none;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background-color 0.3s ease;
+            margin-left: 6px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .view-history-button:hover {
+            background-color: #5a6268;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .panel {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: left;
+        }
+
+        .panel h3 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            color: #2c3e50;
+        }
+
+        .panel ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .panel li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eef0f2;
+            font-size: 0.95rem;
+        }
+
+        .panel li:last-child {
+            border-bottom: none;
+        }
+
+        .panel .meta {
+            color: #6c757d;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .queue-list {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .queue-card {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #3498db;
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        .queue-card.pending {
+            border-left-color: #16a085;
+        }
+
+        .queue-card.schedule {
+            border-left-color: #f39c12;
+        }
+
+        .queue-card h3 {
+            margin: 0 0 6px;
+            font-size: 1rem;
+            color: #2c3e50;
+        }
+
+        .queue-card p {
+            margin: 4px 0;
+        }
+
+        .queue-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .history-link {
+            margin-top: 10px;
+            display: inline-flex;
+        }
+
+        .chat-widget {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .chat-toggle {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            display: flex;
+            flex-direction: column;
+            max-height: 360px;
+        }
+
+        .chat-tabs {
+            display: flex;
+            border-bottom: 1px solid #eef0f2;
+            background: #f4f6f8;
+        }
+
+        .chat-tab {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .chat-tab.active {
+            background: #ffffff;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .chat-user-select {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .chat-user-select select {
+            width: 100%;
+            border: 1px solid #dfe6f0;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 0.9rem;
+        }
+
+        .chat-messages {
+            padding: 12px;
+            overflow-y: auto;
+            max-height: 260px;
+            background: #f9fbfd;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eef0f2;
+            padding-bottom: 8px;
+        }
+
+        .chat-message:last-child {
+            border-bottom: none;
+        }
+
+        .chat-message strong {
+            display: block;
+            color: #2c3e50;
+        }
+
+        .chat-message small {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #eef0f2;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #3498db;
+            color: #ffffff;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px 0;
+        }
+
+        .chat-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 6px;
+            padding: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-actions button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chat-actions .chat-clear {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .chat-actions .chat-attention {
+            background: #f1c40f;
+            color: #2c3e50;
+        }
+
+        .chat-message.alert {
+            background: #fdecea;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .chat-widget.attention {
+            animation: chatPulse 0.8s ease-in-out 2;
+        }
+
+        @keyframes chatPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .chat-collapsed .chat-body {
+            display: none;
+        }
+
+        .chat-collapsed {
+            height: auto;
+        }
+
+        /* Estilos para o popup de detalhes do animal */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 15px;
+            border: 1px solid #888;
+            width: 80%;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        #detalhesAnimalInfo p {
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        #detalhesAnimalInfo strong {
+            font-weight: bold;
+        }
+    </style>
+{% endblock %}
+{% block page_intro %}
+    <div class="context-banner">
+        <div class="context-banner-card">
+            <h2>Prioridade da tela</h2>
+            <p>Atenda primeiro a fila clínica: pré-consultas pendentes e animais agendados. A busca manual continua disponível para denúncia, encaixe, retorno fora da agenda e revisão de prontuário.</p>
+        </div>
+    </div>
+{% endblock %}
+{% block content %}
+    <div class="logo-top-container">
+        <a href="{{ url_for('veterinario') }}">
+            <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="Logo do Sistema">
+        </a>
+    </div>
+    <div class="container">
+        <h1 id="greetingVeterinario">Como Você está, {% if session['usuario_nome'] %}{{ session['usuario_nome'].split()[0] }}{% else %}Veterinário{% endif %}?</h1>
+        <div class="greeting-emojis">
+            <span id="felizEmojiVeterinario" onclick="selecionarEmocaoVeterinario(this, 'feliz')" style="color: green;"><i class="far fa-smile"></i></span>
+            <span id="regularEmojiVeterinario" onclick="selecionarEmocaoVeterinario(this, 'regular')" style="color: orange;"><i class="far fa-meh"></i></span>
+            <span id="nervosoEmojiVeterinario" onclick="selecionarEmocaoVeterinario(this, 'nervoso')" style="color: red;"><i class="far fa-frown"></i></span>
+        </div>
+        <div id="emojiMensagemVeterinario" class="emoji-message"></div>
+        <div class="quick-links">
+            <a href="{{ url_for('agenda') }}">Agenda Compartilhada</a>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>Fila clínica</h3>
+                <p class="meta">O veterinário trabalha primeiro com pré-consultas pendentes e animais agendados. A busca manual fica como apoio para denúncia, encaixe e revisão.</p>
+            </div>
+            <div class="panel">
+                <h3>Resumo de hoje</h3>
+                <p class="meta">{{ triagens_pendentes|length }} pré-consulta(s) pendente(s).</p>
+                <p class="meta">{{ eventos_hoje|length }} agendamento(s) ativo(s) para hoje.</p>
+            </div>
+        </div>
+
+        <h2>Pré-consultas Pendentes</h2>
+        {% if triagens_pendentes %}
+            <div class="queue-list">
+                {% for animal in triagens_pendentes %}
+                    <div class="queue-card pending">
+                        <h3>{{ animal.nome_animal }} <small class="meta">Prontuário {{ animal.prontuario }}</small></h3>
+                        <p><strong>Tutor:</strong> {{ animal.nome_tutor or 'Não informado' }}</p>
+                        <p><strong>Espécie:</strong> {{ animal.especie or 'Não informada' }}</p>
+                        <p><strong>Pré-consulta:</strong> {{ animal.triagem_queixa or 'Sem queixa registrada' }}</p>
+                        {% if animal.triagem_peso %}
+                            <p><strong>Peso informado:</strong> {{ animal.triagem_peso }} kg</p>
+                        {% endif %}
+                        <div class="queue-actions">
+                            <a href="{{ url_for('consultar_animal', prontuario=animal.prontuario) }}" class="button">Atender</a>
+                            <a href="{{ url_for('prontuario', prontuario=animal.prontuario) }}" class="button secondary">Prontuário</a>
+                            <a href="{{ url_for('editar_animal_page', prontuario=animal.prontuario) }}" class="button info">Editar</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="meta">Nenhuma pré-consulta pendente no momento.</p>
+        {% endif %}
+
+        <div class="dashboard-grid">
+            <div class="panel">
+                <h3>Compromissos de hoje</h3>
+                {% if eventos_hoje %}
+                    <ul>
+                        {% for evento in eventos_hoje %}
+                            <li>
+                                {{ evento.titulo }}
+                                <span class="meta">
+                                    {{ evento.data_evento }}{% if evento.hora_evento %} às {{ evento.hora_evento }}{% endif %}
+                                    {% if evento.nome_animal %} • {{ evento.nome_animal }}{% endif %}
+                                    {% if evento.status %} • {{ evento.status }}{% endif %}
+                                </span>
+                                {% if evento.prontuario_animal and evento.animal_status not in ['obito', 'arquivado'] %}
+                                    <div class="queue-actions">
+                                        <a href="{{ url_for('consultar_animal', prontuario=evento.prontuario_animal) }}" class="button">Atender</a>
+                                        <a href="{{ url_for('prontuario', prontuario=evento.prontuario_animal) }}" class="button secondary">Prontuário</a>
+                                    </div>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="meta">Nenhum compromisso hoje.</p>
+                {% endif %}
+            </div>
+            <div class="panel">
+                <h3>Próximos 7 dias</h3>
+                {% if eventos_proximos %}
+                    <ul>
+                        {% for evento in eventos_proximos %}
+                            <li>
+                                {{ evento.titulo }}
+                                <span class="meta">
+                                    {{ evento.data_evento }}{% if evento.hora_evento %} às {{ evento.hora_evento }}{% endif %}
+                                    {% if evento.nome_animal %} • {{ evento.nome_animal }}{% endif %}
+                                </span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="meta">Nenhum compromisso agendado.</p>
+                {% endif %}
+            </div>
+            <div class="panel">
+                <h3>Histórico recente</h3>
+                <style>
+                    .consulta-card {
+                        background: #f8f9fa;
+                        border: 1px solid #dee2e6;
+                        border-radius: 8px;
+                        margin-bottom: 10px;
+                        overflow: hidden;
+                    }
+                    .consulta-card-header {
+                        background: #fff;
+                        padding: 12px 15px;
+                        cursor: pointer;
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        transition: background 0.2s;
+                    }
+                    .consulta-card-header:hover {
+                        background: #e9ecef;
+                    }
+                    .consulta-card-header .animal-info {
+                        font-weight: 600;
+                        color: #2c3e50;
+                    }
+                    .consulta-card-header .meta {
+                        font-size: 0.85em;
+                        color: #6c757d;
+                        margin-left: 10px;
+                    }
+                    .consulta-card-header .tipo-badge {
+                        background: #3498db;
+                        color: white;
+                        padding: 3px 8px;
+                        border-radius: 12px;
+                        font-size: 0.8em;
+                        margin-right: 10px;
+                    }
+                    .consulta-card-body {
+                        padding: 0 15px;
+                        max-height: 0;
+                        overflow: hidden;
+                        transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+                        background: #f8f9fa;
+                    }
+                    .consulta-card-body.active {
+                        padding: 15px;
+                        max-height: 500px;
+                    }
+                    .consulta-card-body p {
+                        margin: 8px 0;
+                        font-size: 0.9em;
+                    }
+                    .consulta-card-body strong {
+                        color: #495057;
+                    }
+                    .expand-icon {
+                        transition: transform 0.3s;
+                    }
+                    .expand-icon.rotated {
+                        transform: rotate(180deg);
+                    }
+                </style>
+                {% if historico_consultas %}
+                    <div id="historico-list">
+                        {% for consulta in historico_consultas %}
+                            <div class="consulta-card">
+                                <div class="consulta-card-header" onclick="toggleConsulta(this)">
+                                    <div>
+                                        <span class="animal-info">{% if consulta.nome_animal %}{{ consulta.nome_animal }}{% else %}Prontuário {{ consulta.prontuario_animal }}{% endif %}</span>
+                                        <span class="meta">{{ consulta.data_procedimento or "Data não informada" }}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center;">
+                                        {% if consulta.queixa %}<span class="tipo-badge">{{ consulta.queixa }}</span>{% endif %}
+                                        <span class="expand-icon">▼</span>
+                                    </div>
+                                </div>
+                                <div class="consulta-card-body">
+                                    <p><strong>Veterinário:</strong> {{ consulta.nome_veterinario or 'Não informado' }}</p>
+                                    <p><strong>Data:</strong> {{ consulta.data_procedimento or 'Não informada' }}</p>
+                                    <p><strong>Prontuário:</strong> {{ consulta.prontuario_animal or 'Não informado' }}</p>
+                                    <p><strong>Tipo/Queixa:</strong> {{ consulta.queixa or 'Não informada' }}</p>
+                                    <p><strong>Anamnese:</strong> {{ consulta.anamnese or 'Nenhuma' }}</p>
+                                    <p><strong>Remédios:</strong> {{ consulta.remedios or 'Nenhum' }}</p>
+                                    <p><strong>Castração:</strong> {{ consulta.castracao or 'Não informado' }}</p>
+                                    <p><strong>Vacinas:</strong> {{ consulta.vacinas or 'Nenhuma' }}</p>
+                                    <p><strong>Peso:</strong> {{ consulta.peso or 'Não informado' }} kg</p>
+                                    <p><strong>Observações:</strong> {{ consulta.observacoes or 'Nenhuma' }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <a href="#" onclick="toggleHistorico(); return false;" id="ver-todos">Ver todas as consultas</a>
+                    <div id="historico-completo" style="display:none;">
+                        {% for consulta in todas_consultas %}
+                            <div class="consulta-card">
+                                <div class="consulta-card-header" onclick="toggleConsulta(this)">
+                                    <div>
+                                        <span class="animal-info">{% if consulta.nome_animal %}{{ consulta.nome_animal }}{% else %}Prontuário {{ consulta.prontuario_animal }}{% endif %}</span>
+                                        <span class="meta">{{ consulta.data_procedimento or "Data não informada" }}</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center;">
+                                        {% if consulta.queixa %}<span class="tipo-badge">{{ consulta.queixa }}</span>{% endif %}
+                                        <span class="expand-icon">▼</span>
+                                    </div>
+                                </div>
+                                <div class="consulta-card-body">
+                                    <p><strong>Veterinário:</strong> {{ consulta.nome_veterinario or 'Não informado' }}</p>
+                                    <p><strong>Data:</strong> {{ consulta.data_procedimento or 'Não informada' }}</p>
+                                    <p><strong>Prontuário:</strong> {{ consulta.prontuario_animal or 'Não informado' }}</p>
+                                    <p><strong>Tipo/Queixa:</strong> {{ consulta.queixa or 'Não informada' }}</p>
+                                    <p><strong>Anamnese:</strong> {{ consulta.anamnese or 'Nenhuma' }}</p>
+                                    <p><strong>Remédios:</strong> {{ consulta.remedios or 'Nenhum' }}</p>
+                                    <p><strong>Castração:</strong> {{ consulta.castracao or 'Não informado' }}</p>
+                                    <p><strong>Vacinas:</strong> {{ consulta.vacinas or 'Nenhuma' }}</p>
+                                    <p><strong>Peso:</strong> {{ consulta.peso or 'Não informado' }} kg</p>
+                                    <p><strong>Observações:</strong> {{ consulta.observacoes or 'Nenhuma' }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="meta">Nenhuma consulta registrada.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert alert-dismissible fade show" role="alert">
+                    {% for category, message in messages %}
+                        <div class="{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <h2>Buscar Animal</h2>
+        <form method="GET" action="{{ url_for('veterinario') }}" onsubmit="return validarBusca()">
+            <div class="search-bar">
+                <input type="text" name="query" id="query" value="{{ query }}" placeholder="Buscar por nome, prontuário, CPF ou tutor">
+                <select name="species_id">
+                    <option value="">Todas as espécies</option>
+                    {% for especie in species %}
+                        <option value="{{ especie.id }}" {% if species_filtro == especie.id|string %}selected{% endif %}>{{ especie.nome }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="button">Buscar</button>
+            </div>
+        </form>
+
+        {% if animais %}
+            <h2>Animais Encontrados</h2>
+            <table id="tabela-animais">
+                <thead>
+                    <tr>
+                        <th>Prontuário</th>
+                        <th>Nome</th>
+                        <th>Raça</th>
+                        <th>Espécie</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for animal in animais %}
+                        <tr data-prontuario="{{ animal.prontuario }}"
+                            data-nome="{{ animal.nome_animal }}"
+                            data-especie="{{ animal.especie }}"
+                            data-raca="{{ animal.raca }}"
+                            data-sexo="{{ animal.sexo }}"
+                            data-idade="{{ animal.idade }}"
+                            data-idade-unidade="{{ animal.idade_unidade }}"
+                            data-nometutor="{{ animal.nome_tutor }}"
+                            data-telefonetutor="{{ animal.telefone_tutor }}"
+                            data-enderecotutor="{{ animal.endereco_tutor }}"
+                            data-cor="{{ animal.cor }}"
+                            data-cpf="{{ animal.cpf }}"
+                            data-triagem-peso="{{ animal.triagem_peso or '' }}"
+                            data-triagem-queixa="{{ animal.triagem_queixa or '' }}"
+                            data-triagem-medicamentos="{{ animal.triagem_medicamentos or '' }}"
+                            data-triagem-anexo="{{ animal.triagem_anexo_exames or '' }}"
+                            {% if animal.status == 'obito' %}style="background-color: #e8e8e8;"{% endif %}>
+                            <td>
+                                {{ animal.prontuario }}
+                                {% if animal.status == 'obito' %}
+                                <span style="color: #c0392b; font-weight: bold;">(Óbito)</span>
+                                {% endif %}
+                                {% if animal.triagem_queixa or animal.triagem_peso or animal.triagem_medicamentos %}
+                                <br><span style="color: #16a085; font-size: 0.85em;" title="Triagem pendente">📋 Triagem</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ animal.nome_animal }}</td>
+                            <td>{{ animal.raca }}</td>
+                            <td>{{ animal.especie }}</td>
+                            <td>
+                                <div class="actions-container">
+                                    {% if animal.status != 'obito' %}
+                                    <a href="{{ url_for('consultar_animal', prontuario=animal.prontuario) }}" class="button">Consultar</a>
+                                    <a href="{{ url_for('consultas_anteriores', prontuario=animal.prontuario) }}" class="button secondary view-history-button">Consultas Anteriores</a>
+                                    <a href="{{ url_for('editar_animal_page', prontuario=animal.prontuario) }}" class="button info">Detalhes</a>
+                                    {% else %}
+                                    <a href="{{ url_for('consultas_anteriores', prontuario=animal.prontuario) }}" class="button secondary" style="background-color: #c0392b;">Histórico</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            {% if query %}
+                <p class="no-results">Nenhum animal encontrado com o termo "{{ query }}". <button class="button secondary" onclick="limparBusca()">Limpar Busca</button></p>
+            {% else %}
+                <p class="meta">Use a busca manual quando precisar abrir um caso fora da fila, como denúncia, encaixe ou revisão.</p>
+            {% endif %}
+        {% endif %}
+
+        <div class="logout-button">
+            <a href="{{ url_for('logout') }}" class="button danger">Sair</a></div>
+    </div>
+    <div class="logo-bottom-container">
+        <img src="{{ url_for('static', filename='img/brasao_juatuba.png') }}" alt="Brasão da Prefeitura Municipal de Juatuba">
+    </div>
+
+    <div class="chat-widget chat-collapsed" id="chatWidget">
+        <div class="chat-header">
+            <span>Chat da Equipe</span>
+            <button class="chat-toggle" type="button" onclick="toggleChatWidget()">▲</button>
+        </div>
+        <div class="chat-body">
+            <div class="chat-tabs">
+                <button class="chat-tab active" type="button" data-chat="geral">Geral</button>
+                <button class="chat-tab" type="button" data-chat="privado">Privado</button>
+            </div>
+            <div class="chat-user-select" id="chatUserSelect" style="display:none;">
+                <select id="chatUserList">
+                    <option value="">Selecione um usuário...</option>
+                </select>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message">
+                    <strong>Sistema</strong>
+                    <small>Carregando mensagens...</small>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button type="button" class="chat-clear" id="chatClearButton" {% if session.get('usuario_tipo') != 'Administrador' %}disabled title="Somente administrador"{% endif %}>Zerar chat</button>
+                <button type="button" class="chat-attention" id="chatAttentionButton">Chamar atenção</button>
+            </div>
+            <form class="chat-input" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Escreva uma mensagem para a equipe..." maxlength="300">
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+        
+    <div id="detalhesAnimalPopup" class="popup">
+        <div class="popup-content">
+            <span class="close-button">&times;</span>
+                <h3>Detalhes do Animal</h3>
+                <div id="detalhesAnimalInfo">
+                </div>
+            </div>
+        </div>
+        
+        <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+{% endblock %}
+{% block scripts %}
+        <script>
+            const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        const chatWidget = document.getElementById('chatWidget');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatClearButton = document.getElementById('chatClearButton');
+        const chatAttentionButton = document.getElementById('chatAttentionButton');
+        const chatTabs = Array.from(document.querySelectorAll('.chat-tab'));
+        const chatUserSelect = document.getElementById('chatUserSelect');
+        const chatUserList = document.getElementById('chatUserList');
+        let chatInterval = null;
+        let chatModo = 'geral';
+        let chatPrivadoId = '';
+        let lastAlertId = null;
+
+            function toggleChatWidget() {
+                chatWidget.classList.toggle('chat-collapsed');
+                const toggleButton = chatWidget.querySelector('.chat-toggle');
+                toggleButton.textContent = chatWidget.classList.contains('chat-collapsed') ? '▲' : '▼';
+                if (!chatWidget.classList.contains('chat-collapsed')) {
+                    carregarChatAtual();
+                    if (!chatInterval) {
+                        chatInterval = setInterval(carregarChatAtual, 8000);
+                    }
+                }
+            }
+
+        function renderMensagens(mensagens) {
+            if (!mensagens.length) {
+                chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Nenhuma mensagem ainda.</small></div>';
+                return;
+            }
+            let maiorAlerta = lastAlertId;
+            chatMessages.innerHTML = mensagens.map(msg => {
+                if (msg.is_alert && (maiorAlerta === null || msg.id > maiorAlerta)) {
+                    maiorAlerta = msg.id;
+                }
+                const classe = msg.is_alert ? 'chat-message alert' : 'chat-message';
+                return `
+                    <div class="${classe}">
+                        <strong>${msg.usuario_nome || 'Usuário'}</strong>
+                        <small>${new Date(msg.criado_em).toLocaleString('pt-BR')} • ${msg.usuario_tipo || ''}</small>
+                        <div>${msg.mensagem}</div>
+                    </div>
+                `;
+            }).join('');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            if (maiorAlerta !== null && maiorAlerta !== lastAlertId) {
+                lastAlertId = maiorAlerta;
+                chatWidget.classList.add('attention');
+                setTimeout(() => chatWidget.classList.remove('attention'), 1600);
+            }
+        }
+
+            async function carregarChatAtual() {
+                try {
+                    const endpoint = chatModo === 'geral'
+                        ? '/chat/geral'
+                        : (chatPrivadoId ? `/chat/privado/${chatPrivadoId}` : null);
+                    if (!endpoint) {
+                        chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Selecione um usuário.</small></div>';
+                        return;
+                    }
+                    const resposta = await fetch(endpoint);
+                    if (!resposta.ok) throw new Error('Erro ao buscar mensagens');
+                    const mensagens = await resposta.json();
+                    renderMensagens(mensagens);
+                } catch (error) {
+                    chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Erro ao carregar mensagens.</small></div>';
+                }
+            }
+
+            async function carregarUsuarios() {
+                try {
+                    const resposta = await fetch('/chat/usuarios');
+                    if (!resposta.ok) throw new Error('Erro ao buscar usuários');
+                    const usuarios = await resposta.json();
+                    chatUserList.innerHTML = '<option value="">Selecione um usuário...</option>' +
+                        usuarios.map(user => `<option value="${user.id}">${user.nome_completo_pessoa || 'Usuário'} (${user.tipo || ''})</option>`).join('');
+                } catch (error) {
+                    chatUserList.innerHTML = '<option value="">Erro ao carregar usuários</option>';
+                }
+            }
+
+            chatTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    chatTabs.forEach(btn => btn.classList.remove('active'));
+                    tab.classList.add('active');
+                    chatModo = tab.dataset.chat;
+                    chatInput.placeholder = chatModo === 'geral'
+                        ? 'Escreva uma mensagem para a equipe...'
+                        : 'Escreva uma mensagem privada...';
+                    chatUserSelect.style.display = chatModo === 'privado' ? 'block' : 'none';
+                    if (chatModo === 'privado') {
+                        carregarUsuarios();
+                    }
+                    carregarChatAtual();
+                });
+            });
+
+            chatUserList.addEventListener('change', () => {
+                chatPrivadoId = chatUserList.value;
+                carregarChatAtual();
+            });
+
+        if (chatForm) {
+            chatForm.addEventListener('submit', async function(event) {
+                    event.preventDefault();
+                    const mensagem = chatInput.value.trim();
+                    if (!mensagem) return;
+                    try {
+                        const endpoint = chatModo === 'geral'
+                            ? '/chat/geral'
+                            : (chatPrivadoId ? `/chat/privado/${chatPrivadoId}` : null);
+                        if (!endpoint) {
+                            return;
+                        }
+                        await fetch(endpoint, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'X-CSRFToken': csrfToken
+                            },
+                            body: JSON.stringify({ mensagem })
+                        });
+                        chatInput.value = '';
+                        carregarChatAtual();
+                    } catch (error) {
+                        console.error(error);
+                    }
+            });
+        }
+
+        if (chatAttentionButton) {
+            chatAttentionButton.addEventListener('click', async function() {
+                try {
+                    await fetch('/chat/geral/atencao', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({})
+                    });
+                    carregarChatAtual();
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+        }
+
+        if (chatClearButton) {
+            chatClearButton.addEventListener('click', async function() {
+                if (chatClearButton.disabled) {
+                    return;
+                }
+                if (!confirm('Tem certeza que deseja zerar o chat da equipe?')) {
+                    return;
+                }
+                try {
+                    await fetch('/chat/geral/limpar', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({})
+                    });
+                    carregarChatAtual();
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+        }
+
+            function validarBusca() {
+                const queryInput = document.getElementById('query');
+                if (queryInput.value.trim() === '') {
+                    alert('Por favor, digite um termo para buscar.');
+                    return false;
+                }
+                return true;
+            }
+            
+            function mostrarDetalhes(botao) {
+                const linha = botao.parentNode.parentNode.parentNode;
+                const prontuario = linha.dataset.prontuario;
+                const nomeAnimal = linha.dataset.nome;
+                const especie = linha.dataset.especie;
+                const raca = linha.dataset.raca;
+                const sexo = linha.dataset.sexo;
+                const idade = linha.dataset.idade || 'Não informado';
+                const idadeUnidade = linha.dataset.idadeUnidade || '';
+                const idadeFormatada = idade !== 'Não informado' ? `${idade} ${idadeUnidade}` : 'Não informado';
+                const nomeTutor = linha.dataset.nometutor || 'Não informado';
+                const telefoneTutor = linha.dataset.telefonetutor || 'Não informado';
+                const enderecoTutor = linha.dataset.enderecotutor || 'Não informado';
+                const cor = linha.dataset.cor || 'Não informado';
+                const cpf = linha.dataset.cpf || 'Não informado';const detalhesContainer = document.getElementById('detalhesAnimalInfo');
+                detalhesContainer.innerHTML = `
+                    <p><strong>Prontuário:</strong> ${prontuario}</p>
+                    <p><strong>Nome:</strong> ${nomeAnimal}</p>
+                    <p><strong>Espécie:</strong> ${especie}</p>
+                    <p><strong>Raça:</strong> ${raca}</p>
+                    <p><strong>Sexo:</strong> ${sexo}</p>
+                    <p><strong>Cor:</strong> ${cor}</p>
+                    <p><strong>Idade:</strong> ${idadeFormatada}</p>
+                    <p><strong>Nome do Tutor:</strong> ${nomeTutor}</p>
+                    <p><strong>CPF do Tutor:</strong> ${cpf}</p>
+                    <p><strong>Telefone do Tutor:</strong> ${telefoneTutor}</p>
+                    <p><strong>Endereço do Tutor:</strong> ${enderecoTutor}</p>
+                `;
+            
+                const popup = document.getElementById('detalhesAnimalPopup');
+                popup.style.display = 'flex';
+            }
+            
+            function limparBusca() {
+                document.getElementById('query').value = '';
+                window.location.href = "{{ url_for('veterinario') }}";
+            }
+            
+            function selecionarEmocaoVeterinario(emojiElement, emocao) {
+                const greetingElement = document.getElementById('greetingVeterinario');
+                const emojisContainer = document.querySelector('.greeting-emojis');
+                const emojiMensagemDiv = document.getElementById('emojiMensagemVeterinario');
+                const nomeUsuario = "{% if session['usuario_nome'] %}{{ session['usuario_nome'].split()[0] }}{% else %}Veterinário{% endif %}";
+                let mensagem = '';
+            
+                Array.from(emojisContainer.children).forEach(span => {
+                    span.classList.add('desativado');
+                    span.classList.remove('selecionado');
+                    span.style.transform = 'scale(1)';
+                });
+            
+                emojiElement.classList.remove('desativado');
+                emojiElement.classList.add('selecionado');
+                emojiElement.style.transform = 'scale(1.3)';
+            
+                if (emocao === 'feliz') {
+                    const mensagensFeliz = [
+                        `Que bom te ver feliz, ${nomeUsuario}! Os animais agradecem seu cuidado.`,
+                        `Excelente humor, ${nomeUsuario}! Sinal de que tudo está bem na clínica.`,
+                        `Ótimo, ${nomeUsuario}! Continue com essa energia contagiante.`,
+                        `${nomeUsuario}, sua alegria faz a diferença no dia dos nossos pacientes.`,
+                        `Com esse sorriso, ${nomeUsuario}, até os diagnósticos ficam mais leves!`,
+                        `${nomeUsuario}, a felicidade é a melhor receita para um bom dia.`
+                    ];
+                    mensagem = mensagensFeliz[Math.floor(Math.random() * mensagensFeliz.length)];
+                } else if (emocao === 'regular') {
+                    const mensagensRegular = [
+                        `Olá, ${nomeUsuario}. Tudo tranquilo por aqui hoje?`,
+                        `${nomeUsuario}, mantenha o ritmo! A saúde animal é nossa prioridade.`,
+                        `Na normalidade, ${nomeUsuario}? Continue o excelente trabalho.`,
+                        `${nomeUsuario}, um dia de cada vez para garantir o bem-estar dos animais.`,
+                        `Tudo certo por aí, ${nomeUsuario}? Se precisar de algo, estou aqui.`,
+                        `${nomeUsuario}, sua dedicação é fundamental para a saúde dos nossos amigos.`
+                    ];
+                    mensagem = mensagensRegular[Math.floor(Math.random() * mensagensRegular.length)];
+                } else if (emocao === 'nervoso') {
+                    const mensagensNervoso = [
+                        `Calma, ${nomeUsuario}. Se algo estiver difícil, podemos analisar juntos.`,
+                        `${nomeUsuario}, respire fundo. Lidar com a saúde animal exige paciência.`,
+                        `${nomeUsuario}, não se preocupe! Vamos encontrar a melhor solução para cada caso.`,
+                        `${nomeUsuario}, tudo tem seu tempo. Qual a urgência de hoje?`,
+                        `Força, ${nomeUsuario}! Manter a calma ajuda a tomar as melhores decisões.`,
+                        `${nomeUsuario}, se precisar de uma pausa, faça! O bem-estar do veterinário também importa.`
+                    ];
+                    mensagem = mensagensNervoso[Math.floor(Math.random() * mensagensNervoso.length)];
+                }
+            
+                emojiMensagemDiv.textContent = mensagem;
+                emojiMensagemDiv.classList.add('mostrar');
+            
+                setTimeout(() => {
+                    emojiMensagemDiv.classList.remove('mostrar');
+                    greetingElement.style.opacity = 0;
+                    setTimeout(() => {
+                        greetingElement.textContent = `Olá, ${nomeUsuario}`;
+                        greetingElement.style.opacity = 1;
+                    }, 500);
+                }, 8000);
+            }
+            
+            function atualizarLimite() {
+                const limiteSelecionado = document.getElementById('limite').value;
+                window.location.href = "{{ url_for('veterinario') }}?limite=" + limiteSelecionado;
+            }
+            
+            function toggleHistorico() {
+                const historicoCompleto = document.getElementById('historico-completo');
+                const verTodos = document.getElementById('ver-todos');
+                const historicoList = document.getElementById('historico-list');
+                
+                if (historicoCompleto.style.display === 'none') {
+                    historicoCompleto.style.display = 'block';
+                    historicoList.style.display = 'none';
+                    verTodos.textContent = 'Mostrar menos';
+                } else {
+                    historicoCompleto.style.display = 'none';
+                    historicoList.style.display = 'block';
+                    verTodos.textContent = 'Ver todas as consultas';
+                }
+            }
+            
+            function toggleConsulta(headerElement) {
+                const body = headerElement.nextElementSibling;
+                const icon = headerElement.querySelector('.expand-icon');
+                
+                if (body.classList.contains('active')) {
+                    body.classList.remove('active');
+                    icon.classList.remove('rotated');
+                } else {
+                    body.classList.add('active');
+                    icon.classList.add('rotated');
+                }
+            }
+            
+            document.addEventListener('DOMContentLoaded', function() {
+                const closeButton = document.querySelector('.close-button');
+                const popup = document.getElementById('detalhesAnimalPopup');
+                const greetingElementInicial = document.getElementById('greetingVeterinario');
+                const nomeUsuarioInicial = "{% if session['usuario_nome'] %}{{ session['usuario_nome'].split()[0] }}{% else %}Veterinário{% endif %}";
+            
+                greetingElementInicial.textContent = `Como Você está, ${nomeUsuarioInicial}?`;
+            
+                if (closeButton && popup) {
+                    closeButton.addEventListener('click', function() {
+                        popup.style.display = 'none';
+                    });
+            
+                    window.addEventListener('click', function(event) {
+                        if (event.target === popup) {
+                            popup.style.display = 'none';
+                        }
+                    });
+                }
+
+                toggleChatWidget();
+            });
+        </script>
+{% endblock %}

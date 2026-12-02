@@ -1,0 +1,1323 @@
+{% extends "base.html" %}
+{% block title %}Agenda Veterinária - AnimalLuz{% endblock %}
+
+{% block head_extra %}
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/main.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/plugins/resource-timegrid.global.min.js"></script>
+<style>
+    :root {
+        --cor-consulta: #3b82f6;
+        --cor-cirurgia: #ef4444;
+        --cor-castracao: #8b5cf6;
+        --cor-retorno: #10b981;
+        --cor-vacinacao: #06b6d4;
+        --cor-campanha: #f59e0b;
+        --cor-emergencia: #dc2626;
+        --sombra-card: 0 4px 12px rgba(0,0,0,0.08);
+        --sombra-hover: 0 8px 24px rgba(0,0,0,0.12);
+        --raio: 12px;
+        --azul: #3b82f6;
+        --verde: #10b981;
+        --vermelho: #ef4444;
+        --roxo: #8b5cf6;
+    }
+    
+    * {
+        box-sizing: border-box;
+    }
+    
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+    
+    .agenda-container {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+    
+    /* Header */
+    .agenda-header {
+        background: white;
+        border-radius: var(--raio);
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        box-shadow: var(--sombra-card);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+    
+    .agenda-header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #2c3e50;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .agenda-header h1::before {
+        content: "📅";
+    }
+    
+    .filtros {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .filtros select {
+        padding: 10px 16px;
+        border: 2px solid #e0e0e0;
+        border-radius: var(--raio);
+        font-size: 14px;
+        background: white;
+        cursor: pointer;
+        transition: border-color 0.2s;
+    }
+    
+    .filtros select:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+    
+    /* Botão Flutuante */
+    .fab {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+        transition: transform 0.2s, box-shadow 0.2s;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .fab:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(102, 126, 234, 0.5);
+    }
+    
+    /* Calendário */
+    .calendario-card {
+        background: white;
+        border-radius: var(--raio);
+        padding: 24px;
+        box-shadow: var(--sombra-card);
+    }
+    
+    #calendar {
+        max-height: 70vh;
+    }
+    
+    .fc {
+        font-family: 'Inter', sans-serif;
+    }
+    
+    .fc .fc-toolbar-title {
+        font-size: 1.3rem !important;
+        font-weight: 600;
+    }
+    
+    .fc .fc-button {
+        background: #667eea !important;
+        border: none !important;
+        border-radius: 8px !important;
+        padding: 8px 16px !important;
+        font-weight: 500 !important;
+    }
+    
+    .fc .fc-button:hover {
+        background: #5a6fd6 !important;
+    }
+    
+    .fc .fc-day-today {
+        background: rgba(102, 126, 234, 0.1) !important;
+    }
+    
+    .fc-event {
+        border-radius: 6px !important;
+        border: none !important;
+        padding: 2px 6px !important;
+        font-size: 12px !important;
+        cursor: pointer;
+    }
+    
+    .fc-event:hover {
+        opacity: 0.9;
+    }
+    
+    /* Cards de Evento Personalizados - Design Moderno */
+    .evento-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 4px 8px;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+        border: none !important;
+        background: white !important;
+        min-height: 36px;
+    }
+    
+    .evento-card.chegou {
+        background: #d4edda !important;
+        border-left: 4px solid #28a745 !important;
+    }
+    
+    .evento-card.faltou {
+        background: #f8d7da !important;
+        border-left: 4px solid #dc3545 !important;
+    }
+    
+    /* Borda lateral por tipo de procedimento */
+    .evento-card.tipo-consulta { border-left: 4px solid #3498db !important; }
+    .evento-card.tipo-cirurgia { border-left: 4px solid #e74c3c !important; }
+    .evento-card.tipo-castracao { border-left: 4px solid #9b59b6 !important; }
+    .evento-card.tipo-retorno { border-left: 4px solid #27ae60 !important; }
+    .evento-card.tipo-vacinacao { border-left: 4px solid #16a085 !important; }
+    .evento-card.tipo-campanha { border-left: 4px solid #f39c12 !important; }
+    .evento-card.tipo-emergencia { border-left: 4px solid #c0392b !important; }
+    
+    .evento-card.tipo-consulta.chegou { background: #d4edda !important; border-left-color: #28a745 !important; }
+    .evento-card.tipo-cirurgia.chegou { background: #d4edda !important; border-left-color: #28a745 !important; }
+    .evento-card.tipo-castracao.chegou { background: #d4edda !important; border-left-color: #28a745 !important; }
+    
+    .evento-card.tipo-consulta.faltou { background: #f8d7da !important; border-left-color: #dc3545 !important; }
+    .evento-card.tipo-cirurgia.faltou { background: #f8d7da !important; border-left-color: #dc3545 !important; }
+    .evento-card.tipo-castracao.faltou { background: #f8d7da !important; border-left-color: #dc3545 !important; }
+    
+    .evento-barra {
+        display: none;
+    }
+    
+    .evento-info {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        flex: 1;
+    }
+    
+    .evento-titulo {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 12px;
+    }
+    
+    .evento-horario {
+        font-size: 10px;
+        opacity: 0.8;
+    }
+    
+    /* Ações rápidas no card */
+    .evento-acoes {
+        display: flex;
+        gap: 4px;
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    
+    .evento-card:hover .evento-acoes {
+        opacity: 1;
+    }
+    
+    .evento-btn-acao {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 10px;
+        transition: transform 0.2s;
+    }
+    
+    .evento-btn-acao:hover {
+        transform: scale(1.1);
+    }
+    
+    .evento-btn-chegou {
+        background: #28a745;
+        color: white;
+    }
+    
+    .evento-btn-faltou {
+        background: #dc3545;
+        color: white;
+    }
+    
+    /* Current Time Marker mais visível */
+    .fc .fc-timegrid-now-indicator-line {
+        border-color: #e74c3c !important;
+        border-width: 2px !important;
+    }
+    
+    .fc .fc-timegrid-now-indicator-arrow {
+        border-color: #e74c3c !important;
+        border-top-color: transparent !important;
+        border-bottom-color: transparent !important;
+    }
+    
+    /* Legenda de cores */
+    .legenda-tipos {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding: 12px;
+        background: #f8f9fa;
+        border-radius: 8px;
+    }
+    
+    .legenda-item-tipo {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+    }
+    
+    .legenda-barra {
+        width: 16px;
+        height: 4px;
+        border-radius: 2px;
+    }
+    
+    .legenda-cor-consulta { background: #3498db; }
+    .legenda-cor-cirurgia { background: #e74c3c; }
+    .legenda-cor-castracao { background: #9b59b6; }
+    .legenda-cor-retorno { background: #27ae60; }
+    .legenda-cor-vacinacao { background: #16a085; }
+    .legenda-cor-campanha { background: #f39c12; }
+    
+    /* Recursos (Veterinários) no calendário */
+    .fc-resource-area {
+        background: #f8f9fa;
+    }
+    
+    .fc-resource {
+        padding: 8px 4px;
+        border-bottom: 1px solid #dee2e6;
+        font-weight: 500;
+    }
+    
+    .fc-resource-sticky {
+        background: white;
+        border-bottom: 2px solid #667eea;
+    }
+    
+    /* Coluna TRIAGEM / GERAL */
+    .fc-resource-geral {
+        background: linear-gradient(135deg, #667eea20, #764ba220);
+        border-left: 3px solid #667eea;
+    }
+    
+    /* Ajustes para visualização em dia com recursos */
+    .fc-timegrid-slot-label-cushion {
+        font-size: 11px;
+    }
+    
+    /* Botão toggle para mostrar/ocultar veterinários */
+    .toggle-vets-btn {
+        background: #17a2b8;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .toggle-vets-btn:hover {
+        background: #138496;
+    }
+    
+    /* Próximo Paciente */
+    .proximo-paciente {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: var(--raio);
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: var(--sombra-card);
+    }
+    
+    .proximo-paciente h3 {
+        margin: 0 0 12px 0;
+        font-size: 0.9rem;
+        opacity: 0.9;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .proximo-paciente h3::before {
+        content: "⏰";
+    }
+    
+    .proximo-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    
+    .proximo-horario {
+        font-size: 2rem;
+        font-weight: 700;
+    }
+    
+    .proximo-detalhes {
+        flex: 1;
+    }
+    
+    .proximo-detalhes strong {
+        font-size: 1.2rem;
+        display: block;
+    }
+    
+    .proximo-detalhes span {
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+    
+    .proximo-btn {
+        background: white;
+        color: #667eea;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    
+    .proximo-btn:hover {
+        transform: scale(1.05);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+    
+    .modal-overlay.active {
+        display: flex;
+    }
+    
+    .modal {
+        background: white;
+        border-radius: var(--raio);
+        padding: 24px;
+        width: 100%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--sombra-hover);
+    }
+    
+    .modal h2 {
+        margin: 0 0 20px 0;
+        color: #2c3e50;
+        font-size: 1.3rem;
+    }
+    
+    .form-grupo {
+        margin-bottom: 16px;
+    }
+    
+    .form-grupo label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #555;
+        font-size: 14px;
+    }
+    
+    .form-grupo input,
+    .form-grupo select,
+    .form-grupo textarea {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: border-color 0.2s;
+    }
+    
+    .form-grupo input:focus,
+    .form-grupo select:focus,
+    .form-grupo textarea:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+    
+    .form-linha {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+    
+    .modal-acoes {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        font-size: 14px;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+    }
+    
+    .btn-primario {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        flex: 1;
+    }
+    
+    .btn-secundario {
+        background: #e0e0e0;
+        color: #555;
+    }
+    
+    .btn-danger {
+        background: #e74c3c;
+        color: white;
+    }
+    
+    .btn-editar {
+        background: #3498db;
+        color: white;
+    }
+    
+    /* Legenda */
+    .legenda {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+    }
+    
+    .legenda-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    .legenda-cor {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+    }
+    
+    /* Visualização Mobile */
+    @media (max-width: 768px) {
+        .agenda-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .filtros {
+            width: 100%;
+        }
+        
+        .filtros select {
+            flex: 1;
+        }
+        
+        .form-linha {
+            grid-template-columns: 1fr;
+        }
+        
+        .proximo-info {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .legenda {
+            justify-content: center;
+        }
+        
+        /* Lista cronológica mobile */
+        .lista-mobile {
+            display: block;
+        }
+        
+        .lista-eventos-mobile {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .evento-mobile {
+            background: white;
+            border-radius: var(--raio);
+            padding: 16px;
+            box-shadow: var(--sombra-card);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .evento-mobile-barra {
+            width: 6px;
+            height: 50px;
+            border-radius: 3px;
+        }
+        
+        .evento-mobile-info {
+            flex: 1;
+        }
+        
+        .evento-mobile-titulo {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .evento-mobile-meta {
+            font-size: 13px;
+            color: #888;
+        }
+        
+        .fc-agendaWeek-view, .fc-agendaDay-view {
+            display: none;
+        }
+        
+        .lista-mobile {
+            display: block;
+        }
+    }
+    
+    @media (min-width: 769px) {
+        .lista-mobile {
+            display: none;
+        }
+    }
+    
+    /* Status badges */
+    .status-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .status-agendado { background: #e3f2fd; color: #1976d2; }
+    .status-em-andamento { background: #fff3e0; color: #f57c00; }
+    .status-concluido { background: #e8f5e9; color: #388e3c; }
+    .status-cancelado { background: #ffebee; color: #c62828; }
+    
+    /* Read-only mode for veterinarians */
+    .modo-somente-leitura .fab,
+    .modo-somente-leitura .btn-editar,
+    .modo-somente-leitura .btn-danger {
+        display: none !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="agenda-container {% if session.get('usuario_tipo') == 'Veterinario' %}modo-somente-leitura{% endif %}">
+    <!-- Próximo Paciente (apenas veterinários) -->
+    {% if session.get('usuario_tipo') == 'Veterinario' %}
+    <div class="proximo-paciente" id="proximoPaciente">
+        <h3>Próximo Paciente</h3>
+        <div class="proximo-info" id="proximoInfo">
+            <div class="proximo-horario" id="proximoHorario">--:--</div>
+            <div class="proximo-detalhes">
+                <strong id="proximoAnimal">Nenhum paciente agendado</strong>
+                <span id="proximoTipo">Aguardando...</span>
+            </div>
+            <button class="proximo-btn" id="btnAbrirProntuario" onclick="abrirProntuarioProximo()" disabled>
+                Abrir Prontuário
+            </button>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Header -->
+    <div class="agenda-header">
+        <h1>Agenda Médica</h1>
+        <div class="filtros">
+            <select id="filtroVeterinario" onchange="atualizarFiltro()">
+                <option value="">Todos os Veterinários</option>
+                {% for vet in veterinarios %}
+                <option value="{{ vet.id }}">{{ vet.nome_completo_pessoa }}</option>
+                {% endfor %}
+            </select>
+            <select id="filtroTipo" onchange="atualizarFiltro()">
+                <option value="">Todos os Tipos</option>
+                <option value="Consulta">Consulta</option>
+                <option value="Cirurgia">Cirurgia</option>
+                <option value="Castração">Castração</option>
+                <option value="Retorno">Retorno</option>
+                <option value="Vacinação">Vacinação</option>
+                <option value="Campanha">Campanha</option>
+            </select>
+        </div>
+    </div>
+    
+    <!-- Calendário -->
+    <div class="calendario-card">
+        <div id="calendar"></div>
+        
+        <!-- Legenda -->
+        <div class="legenda">
+            <div class="legenda-item">
+                <div class="legenda-cor" style="background: var(--cor-consulta)"></div>
+                <span>Consulta</span>
+            </div>
+            <div class="legenda-item">
+                <div class="legenda-cor" style="background: var(--cor-cirurgia)"></div>
+                <span>Cirurgia</span>
+            </div>
+            <div class="legenda-item">
+                <div class="legenda-cor" style="background: var(--cor-castracao)"></div>
+                <span>Castração</span>
+            </div>
+            <div class="legenda-item">
+                <div class="legenda-cor" style="background: var(--cor-retorno)"></div>
+                <span>Retorno</span>
+            </div>
+            <div class="legenda-item">
+                <div class="legenda-cor" style="background: var(--cor-vacinacao)"></div>
+                <span>Vacinação</span>
+            </div>
+            <div class="legenda-item">
+                <div class="legenda-cor" style="background: var(--cor-campanha)"></div>
+                <span>Campanha</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Botão Flutuante -->
+<button class="fab" onclick="abrirModalNovo()" title="Novo Agendamento">+</button>
+
+<!-- Modal de Novo/Editar Evento -->
+<div class="modal-overlay" id="modalEvento">
+    <div class="modal">
+        <h2 id="modalTitulo">Novo Agendamento</h2>
+        <form id="formEvento">
+            <input type="hidden" id="eventoId">
+            
+            <div class="form-grupo">
+                <label for="eventoTitulo">Título / Paciente *</label>
+                <input type="text" id="eventoTitulo" required placeholder="Ex: Consulta de revisão">
+            </div>
+            
+            <div class="form-linha">
+                <div class="form-grupo">
+                    <label for="eventoData">Data *</label>
+                    <input type="date" id="eventoData" required>
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label for="eventoHora">Hora Inicial (08:00 - 16:00) *</label>
+                <input type="time" id="eventoHora" min="08:00" max="16:00" required style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label for="eventoHoraFim">Hora Final</label>
+                <input type="time" id="eventoHoraFim" min="08:00" max="17:00" placeholder="Opcional" style="width: 100%;">
+            </div>
+            
+            <div class="form-linha">
+                <div class="form-grupo">
+                    <label for="eventoTipo">Tipo</label>
+                    <select id="eventoTipo">
+                        <option value="Consulta">Consulta</option>
+                        <option value="Cirurgia">Cirurgia</option>
+                        <option value="Castração">Castração</option>
+                        <option value="Retorno">Retorno</option>
+                        <option value="Vacinação">Vacinação</option>
+                        <option value="Campanha">Campanha</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-linha">
+                <div class="form-grupo">
+                    <label for="eventoStatus">Status</label>
+                    <select id="eventoStatus">
+                        <option value="Agendado">Agendado</option>
+                        <option value="Chegou">Chegou</option>
+                        <option value="Em andamento">Em Andamento</option>
+                        <option value="Concluído">Concluído</option>
+                        <option value="Faltou">Faltou</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-grupo">
+                <label for="eventoVeterinario">Veterinário Responsável</label>
+                <select id="eventoVeterinario">
+                    {% for vet in veterinarios %}
+                    <option value="{{ vet.id }}" {% if session.get('user_id') == vet.id %}selected{% endif %}>
+                        {{ vet.nome_completo_pessoa }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-linha">
+                <div class="form-grupo">
+                    <label for="eventoNomeTutor">Nome do Tutor</label>
+                    <input type="text" id="eventoNomeTutor" placeholder="Nome do tutor">
+                </div>
+                <div class="form-grupo">
+                    <label for="eventoTelefone">Telefone</label>
+                    <input type="text" id="eventoTelefone" placeholder="Telefone para contato">
+                </div>
+            </div>
+            
+            <div class="form-grupo">
+                <label for="eventoProntuario">Vincular ao Prontuário</label>
+                <select id="eventoProntuario">
+                    <option value="">Nenhum</option>
+                    {% for animal in animais %}
+                    <option value="{{ animal.prontuario }}">{{ animal.nome_animal }} ({{ animal.prontuario }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-grupo">
+                <label for="eventoDescricao">Observações</label>
+                <textarea id="eventoDescricao" rows="3" placeholder="Informações adicionais..."></textarea>
+            </div>
+
+            <!-- Seção de Visualização de Detalhes -->
+            <div id="detalhesEvento" style="display: none; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <h3 style="margin-top: 0;">Detalhes do Agendamento</h3>
+                <p><strong>Título:</strong> <span id="detalhesTitulo"></span></p>
+                <p><strong>Data:</strong> <span id="detalhesData"></span></p>
+                <p><strong>Hora:</strong> <span id="detalhesHora"></span></p>
+                <p><strong>Tipo:</strong> <span id="detalhesTipo"></span></p>
+                <p><strong>Status:</strong> <span id="detalhesStatus"></span></p>
+                <p><strong>Veterinário:</strong> <span id="detalhesVeterinario"></span></p>
+                <p><strong>Prontuário:</strong> <span id="detalhesProntuario"></span></p>
+                <p><strong>Nome do Tutor:</strong> <span id="detalhesNomeTutor"></span></p>
+                <p><strong>Telefone:</strong> <span id="detalhesTelefone"></span></p>
+                <p><strong>Observações:</strong> <span id="detalhesObservacoes"></span></p>
+                <button type="button" id="btnIrProntuario" class="btn btn-primario" style="margin-top: 10px;" onclick="irParaProntuario()">Ir para o Prontuário</button>
+            </div>
+            
+            <div class="modal-acoes">
+                <button type="button" class="btn btn-secundario" onclick="fecharModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primario">Salvar</button>
+            </div>
+            
+            <div class="modal-acoes" id="acoesEdicao" style="display: none;">
+                <button type="button" class="btn btn-editar" onclick="salvarEvento()">Atualizar</button>
+                <button type="button" class="btn btn-danger" onclick="excluirEvento()">Excluir</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+<script>
+    let calendar;
+    let eventos = [];
+    let proximoPacienteId = null;
+    
+    const cores = {
+        'Consulta': '#3498db',
+        'Cirurgia': '#e74c3c',
+        'Castração': '#9b59b6',
+        'Retorno': '#27ae60',
+        'Vacinação': '#16a085',
+        'Campanha': '#f39c12',
+        'Emergencia': '#c0392b'
+    };
+    
+    // Inicializar FullCalendar
+    document.addEventListener('DOMContentLoaded', function() {
+        const calendarEl = document.getElementById('calendar');
+        
+        calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'timeGridDay',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'timeGridDay,timeGridWeek,listWeek'
+            },
+            slotMinTime: '07:00:00',
+            slotMaxTime: '17:00:00',
+            slotDuration: '00:30:00',
+            allDaySlot: false,
+            weekends: false,
+            editable: {{ 'true' if session.get('usuario_tipo') in ['Administrador', 'Editor'] else 'false' }},
+            droppable: true,
+            selectable: {{ 'true' if session.get('usuario_tipo') in ['Administrador', 'Editor'] else 'false' }},
+            selectMirror: true,
+            dayMaxEvents: true,
+            nowIndicator: true,
+            locale: 'pt-br',
+            buttonText: {
+                today: 'Hoje',
+                week: 'Semana',
+                day: 'Dia',
+                list: 'Lista'
+            },
+            slotLabelFormat: {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            },
+            eventTimeFormat: {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            },
+            events: function(info, successCallback, failureCallback) {
+                carregarEventos(info.start, info.end, successCallback, failureCallback);
+            },
+            eventClick: function(info) {
+                abrirEvento(info.event);
+            },
+            select: function(info) {
+                abrirModalNovo(info.start, info.end);
+            },
+            eventDrop: function(info) {
+                if ({{ 'true' if session.get('usuario_tipo') in ['Administrador', 'Editor'] else 'false' }}) {
+                    moverEvento(info.event);
+                }
+            },
+            eventResize: function(info) {
+                if ({{ 'true' if session.get('usuario_tipo') in ['Administrador', 'Editor'] else 'false' }}) {
+                    moverEvento(info.event);
+                }
+            },
+            eventDidMount: function(info) {
+                // Aplicar classes CSS personalizadas aos eventos
+                const evento = info.event;
+                const el = info.el;
+                
+                // Obter tipo e status do evento
+                const tipo = evento.extendedProps.type || 'consulta';
+                const status = evento.extendedProps.status || 'agendado';
+                
+                // Adicionar classe de tipo
+                el.classList.add('tipo-' + tipo.toLowerCase());
+                
+                // Adicionar classe de status
+                if (status === 'chegou') {
+                    el.classList.add('chegou');
+                } else if (status === 'faltou') {
+                    el.classList.add('faltou');
+                }
+                
+                // Adicionar botões de ação rápida
+                if ({{ 'true' if session.get('usuario_tipo') in ['Administrador', 'Editor', 'Veterinario'] else 'false' }}) {
+                    const acoesDiv = document.createElement('div');
+                    acoesDiv.className = 'evento-acoes';
+                    
+                    // Botão Chegou
+                    const btnChegou = document.createElement('button');
+                    btnChegou.className = 'evento-btn-acao evento-btn-chegou';
+                    btnChegou.innerHTML = '<i class="fas fa-check"></i>';
+                    btnChegou.title = 'Marcar que chegou';
+                    btnChegou.onclick = function(e) {
+                        e.stopPropagation();
+                        atualizarStatus(evento.extendedProps.id, 'chegou');
+                    };
+                    
+                    // Botão Faltou
+                    const btnFaltou = document.createElement('button');
+                    btnFaltou.className = 'evento-btn-acao evento-btn-faltou';
+                    btnFaltou.innerHTML = '<i class="fas fa-times"></i>';
+                    btnFaltou.title = 'Marcar que faltou';
+                    btnFaltou.onclick = function(e) {
+                        e.stopPropagation();
+                        atualizarStatus(evento.extendedProps.id, 'faltou');
+                    };
+                    
+                    acoesDiv.appendChild(btnChegou);
+                    acoesDiv.appendChild(btnFaltou);
+                    
+                    // Inserir no card
+                    const content = el.querySelector('.fc-content');
+                    if (content) {
+                        content.appendChild(acoesDiv);
+                    }
+                }
+            }
+        });
+        
+        calendar.render();
+        
+        // Carregar próximo paciente se for veterinário
+        {% if session.get('usuario_tipo') == 'Veterinario' %}
+        carregarProximoPaciente();
+        {% endif %}
+    });
+    
+    function carregarEventos(start, end, successCallback, failureCallback) {
+        const vetId = document.getElementById('filtroVeterinario').value;
+        const tipo = document.getElementById('filtroTipo').value;
+        
+        let url = '/api/agenda?start=' + start.toISOString().slice(0, 10) + '&end=' + end.toISOString().slice(0, 10);
+        if (vetId) url += '&veterinario=' + vetId;
+        
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                let eventosFiltrados = data;
+                if (tipo) {
+                    eventosFiltrados = data.filter(e => e.type === tipo);
+                }
+                
+                eventos = eventosFiltrados.map(e => ({
+                    id: e.id,
+                    title: e.title,
+                    start: e.start,
+                    end: e.end,
+                    color: e.color,
+                    extendedProps: {
+                        description: e.description,
+                        type: e.type,
+                        status: e.status,
+                        prontuario: e.prontuario,
+                        animal_nome: e.animal_nome,
+                        responsavel_id: e.responsavel_id,
+                        responsavel_nome: e.responsavel_nome,
+                        nome_tutor: e.nome_tutor,
+                        telefone_tutor: e.telefone_tutor
+                    }
+                }));
+                
+                successCallback(eventos);
+            })
+            .catch(error => {
+                console.error('Erro ao carregar eventos:', error);
+                failureCallback(error);
+            });
+    }
+    
+    function atualizarFiltro() {
+        calendar.refetchEvents();
+    }
+    
+    function abrirModalNovo(start, end) {
+        document.getElementById('modalTitulo').textContent = 'Novo Agendamento';
+        document.getElementById('formEvento').style.display = 'block';
+        document.getElementById('detalhesEvento').style.display = 'none';
+        document.getElementById('acoesEdicao').style.display = 'none';
+        document.getElementById('eventoId').value = '';
+        
+        // Preencher data e hora se fornecidas
+        if (start) {
+            document.getElementById('eventoData').value = start.toISOString().slice(0, 10);
+            document.getElementById('eventoHora').value = start.toTimeString().slice(0, 5);
+        } else {
+            document.getElementById('eventoData').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('eventoHora').value = '09:00';
+        }
+        
+        document.getElementById('eventoTitulo').value = '';
+        document.getElementById('eventoTipo').value = 'Consulta';
+        document.getElementById('eventoStatus').value = 'Agendado';
+        document.getElementById('eventoDescricao').value = '';
+        document.getElementById('eventoProntuario').value = '';
+        document.getElementById('eventoNomeTutor').value = '';
+        document.getElementById('eventoTelefone').value = '';
+        
+        document.getElementById('modalEvento').classList.add('active');
+    }
+    
+    function abrirEvento(evento) {
+        console.log('Evento clicado:', evento);
+        const props = evento.extendedProps || {};
+        
+        // Mostrar o formulário de edição (igual ao criar novo)
+        document.getElementById('modalTitulo').textContent = 'Editar Agendamento';
+        document.getElementById('formEvento').style.display = 'block';
+        document.getElementById('detalhesEvento').style.display = 'none';
+        document.getElementById('acoesEdicao').style.display = 'none';
+        
+        // Preencher campos do formulário
+        document.getElementById('eventoId').value = evento.id || '';
+        document.getElementById('eventoTitulo').value = evento.title || '';
+        document.getElementById('eventoData').value = evento.start ? evento.start.toISOString().slice(0, 10) : '';
+        document.getElementById('eventoHora').value = evento.start ? evento.start.toTimeString().slice(0, 5) : '';
+        document.getElementById('eventoTipo').value = props.type || 'Consulta';
+        document.getElementById('eventoStatus').value = props.status || 'Agendado';
+        document.getElementById('eventoVeterinario').value = props.responsavel_id || '';
+        document.getElementById('eventoProntuario').value = props.prontuario || '';
+        document.getElementById('eventoDescricao').value = props.description || '';
+        document.getElementById('eventoNomeTutor').value = props.nome_tutor || '';
+        document.getElementById('eventoTelefone').value = props.telefone_tutor || '';
+        
+        // Mostrar modal
+        document.getElementById('modalEvento').classList.add('active');
+    }
+    
+    function formatDate(date) {
+        if (!date) return '-';
+        const d = new Date(date);
+        return d.toLocaleDateString('pt-BR');
+    }
+    
+    function formatTime(date) {
+        if (!date) return '-';
+        const d = new Date(date);
+        return d.toTimeString().slice(0, 5);
+    }
+    
+    function fecharModal() {
+        document.getElementById('modalEvento').classList.remove('active');
+    }
+    
+    function irParaProntuario() {
+        const prontuario = document.getElementById('eventoProntuario').value;
+        if (prontuario) {
+            window.location.href = '/consultar_animal?prontuario=' + prontuario;
+        }
+    }
+    
+    // Salvar novo evento
+    document.getElementById('formEvento').addEventListener('submit', function(e) {
+        e.preventDefault();
+        salvarEvento();
+    });
+    
+    function salvarEvento() {
+        const eventoId = document.getElementById('eventoId').value;
+        
+        const dados = {
+            titulo: document.getElementById('eventoTitulo').value,
+            data: document.getElementById('eventoData').value,
+            hora: document.getElementById('eventoHora').value,
+            hora_fim: document.getElementById('eventoHoraFim').value || null,
+            tipo: document.getElementById('eventoTipo').value,
+            status: document.getElementById('eventoStatus').value,
+            responsavel_id: document.getElementById('eventoVeterinario').value,
+            prontuario: document.getElementById('eventoProntuario').value || null,
+            descricao: document.getElementById('eventoDescricao').value,
+            nome_tutor: document.getElementById('eventoNomeTutor').value,
+            telefone_tutor: document.getElementById('eventoTelefone').value,
+            nome_animal: ''
+        };
+        
+        // Validar horário
+        if (!dados.hora) {
+            alert('Por favor, preencha a hora');
+            return;
+        }
+        const horaInt = parseInt(dados.hora.split(':')[0]);
+        if (isNaN(horaInt) || horaInt < 8 || horaInt >= 16) {
+            alert('O horário deve estar entre 08:00 e 16:00');
+            return;
+        }
+        
+        // Validar dados obrigatórios
+        if (!dados.titulo || !dados.data) {
+            alert('Por favor, preencha o título e a data');
+            return;
+        }
+        
+        const method = eventoId ? 'PUT' : 'POST';
+        const url = eventoId ? '/api/agenda/' + eventoId : '/api/agenda';
+        
+        fetch(url, {
+            method: method,
+            headers: { 
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token() }}'
+            },
+            body: JSON.stringify(dados)
+        })
+        .then(response => {
+            if (!response.ok) {
+                return response.json().then(err => { throw new Error(err.error || 'Erro no servidor'); });
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                fecharModal();
+                calendar.refetchEvents();
+                alert('Agendamento salvo com sucesso!');
+            } else {
+                alert('Erro: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            alert('Erro ao salvar: ' + error.message);
+        });
+    }
+    
+    function moverEvento(evento) {
+        const dados = {
+            titulo: evento.title,
+            data: evento.start.toISOString().slice(0, 10),
+            hora: evento.start.toTimeString().slice(0, 5),
+            tipo: evento.extendedProps.type,
+            status: evento.extendedProps.status,
+            responsavel_id: evento.extendedProps.responsavel_id,
+            descricao: evento.extendedProps.description
+        };
+        
+        fetch('/api/agenda/' + evento.id, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dados)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                calendar.refetchEvents();
+            } else {
+                alert('Erro: ' + data.error);
+                calendar.refetchEvents(); // Reverter
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            calendar.refetchEvents(); // Reverter
+        });
+    }
+    
+    // Função para atualizar status do agendamento (Chegou/Faltou)
+    function atualizarStatus(eventoId, novoStatus) {
+        fetch('/api/agenda/' + eventoId, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: novoStatus })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                calendar.refetchEvents();
+                // Atualizar também o card de próximo paciente se existir
+                {% if session.get('usuario_tipo') == 'Veterinario' %}
+                carregarProximoPaciente();
+                {% endif %}
+            } else {
+                alert('Erro ao atualizar status: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            alert('Erro ao atualizar status');
+        });
+    }
+    
+    function excluirEvento() {
+        const eventoId = document.getElementById('eventoId').value;
+        
+        if (!confirm('Tem certeza que deseja excluir este agendamento?')) {
+            return;
+        }
+        
+        fetch('/api/agenda/' + eventoId, {
+            method: 'DELETE'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                fecharModal();
+                calendar.refetchEvents();
+                alert('Agendamento excluído!');
+            } else {
+                alert('Erro: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            alert('Erro ao excluir');
+        });
+    }
+    
+    // Carregar próximo paciente
+    function carregarProximoPaciente() {
+        fetch('/api/agenda/proximo')
+            .then(response => response.json())
+            .then(data => {
+                if (data) {
+                    document.getElementById('proximoHorario').textContent = data.hora || '--:--';
+                    document.getElementById('proximoAnimal').textContent = data.animal_nome || data.titulo;
+                    document.getElementById('proximoTipo').textContent = data.especie ? `${data.especie} - ${data.raca || 'Sem raça'}` : '';
+                    document.getElementById('btnAbrirProntuario').disabled = !data.prontuario;
+                    document.getElementById('btnAbrirProntuario').onclick = () => {
+                        if (data.prontuario) {
+                            window.location.href = '/consultar_animal?prontuario=' + data.prontuario;
+                        }
+                    };
+                    proximoPacienteId = data.prontuario;
+                } else {
+                    document.getElementById('proximoHorario').textContent = '--:--';
+                    document.getElementById('proximoAnimal').textContent = 'Nenhum paciente agendado';
+                    document.getElementById('proximoTipo').textContent = 'Aguardando...';
+                }
+            })
+            .catch(error => console.error('Erro:', error));
+    }
+    
+    function abrirProntuarioProximo() {
+        if (proximoPacienteId) {
+            window.location.href = '/consultar_animal?prontuario=' + proximoPacienteId;
+        }
+    }
+    
+    // Atualizar próximo paciente a cada 2 minutos
+    {% if session.get('usuario_tipo') == 'Veterinario' %}
+    setInterval(carregarProximoPaciente, 120000);
+    {% endif %}
+</script>
+{% endblock %}

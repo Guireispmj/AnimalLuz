@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% block title %}Editar Animal{% endblock %}
+{% block head_extra %}
+    <style>
+        .page-scroll {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 6px;
+            border: 1px solid #dfe6f0;
+            border-radius: 6px;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .actions button, .actions a {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+        .actions button {
+            background: #3498db;
+            color: #ffffff;
+        }
+        .actions a {
+            background: #e0e0e0;
+            color: #2c3e50;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="container">
+        <h1>Editar Animal</h1>
+        <form method="POST" action="{{ url_for('editar_animal_page', prontuario=animal.prontuario) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="prontuario" value="{{ animal.prontuario }}">
+
+            <label for="nome_animal">Nome do Animal</label>
+            <input type="text" id="nome_animal" name="nome_animal" value="{{ animal.nome_animal }}" required>
+
+            <label for="raca">Raça</label>
+            <input type="text" id="raca" name="raca" value="{{ animal.raca }}">
+
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo" required>
+                <option value="Macho" {% if animal.sexo == 'Macho' %}selected{% endif %}>Macho</option>
+                <option value="Femea" {% if animal.sexo == 'Femea' or animal.sexo == 'Fêmea' %}selected{% endif %}>Fêmea</option>
+            </select>
+
+            <label for="species_id">Espécie</label>
+            <select id="species_id" name="species_id" required>
+                {% for especie in species %}
+                    <option value="{{ especie.id }}" {% if animal.species_id == especie.id %}selected{% endif %}>{{ especie.nome }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="cor">Cor</label>
+            <input type="text" id="cor" name="cor" value="{{ animal.cor }}">
+
+            <label for="idade">Idade</label>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <input type="number" id="idade" name="idade" value="{{ animal.idade }}" min="0" style="width: 80px;">
+                <select id="idade_unidade" name="idade_unidade">
+                    <option value="anos" {% if animal.idade_unidade == 'anos' %}selected{% endif %}>Anos</option>
+                    <option value="meses" {% if animal.idade_unidade == 'meses' %}selected{% endif %}>Meses</option>
+                </select>
+            </div>
+            
+            <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px;">
+                <label>
+                    <input type="checkbox" id="sem_dono" name="sem_dono" onchange="toggleSemDono()" {% if animal.nome_tutor == 'Sem Dono' %}checked{% endif %}>
+                    <strong>Animal sem dono (achado na rua)</strong>
+                </label>
+            </div>
+            
+            <div id="campos_tutor">
+                <label for="nome_tutor">Nome do Tutor</label>
+                <input type="text" id="nome_tutor" name="nome_tutor" value="{{ animal.nome_tutor }}">
+
+                <label for="cpf">CPF do Tutor</label>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <input type="text" id="cpf" name="cpf" value="{{ animal.cpf }}" placeholder="000.000.000-00" style="flex: 1;">
+                    <button type="button" id="buscarTutorBtn" style="width: auto; background: #17a2b8; color: white; border: none; border-radius: 6px; padding: 10px 14px; cursor: pointer;">Buscar tutor</button>
+                </div>
+                <div id="tutor-resultado" style="margin-top: 10px; padding: 10px; border-radius: 6px; display: none;"></div>
+
+                <label for="telefone_tutor">Telefone do Tutor</label>
+                <input type="text" id="telefone_tutor" name="telefone_tutor" value="{{ animal.telefone_tutor }}">
+
+                <label for="email_tutor">Email do Tutor</label>
+                <input type="email" id="email_tutor" name="email_tutor" value="{{ animal.email_tutor }}">
+
+                <label for="cep">CEP</label>
+                <input type="text" id="cep" name="cep" value="{{ animal.cep }}">
+
+                <label for="estado">Estado</label>
+                <input type="text" id="estado" name="estado" value="{{ animal.estado }}">
+
+                <label for="bairro">Bairro</label>
+                <input type="text" id="bairro" name="bairro" value="{{ animal.bairro }}">
+
+                <label for="rua">Rua</label>
+                <input type="text" id="rua" name="rua" value="{{ animal.rua }}">
+            </div>
+
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="4">{{ animal.observacoes }}</textarea>
+
+            <div class="actions">
+                <button type="submit">Salvar alterações</button>
+                <a href="{{ url_for(home_endpoint) }}">Cancelar</a>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        // Função para formatar CPF (xxx.xxx.xxx-xx)
+        function formatarCPF(cpf) {
+            // Remove tudo que não é número
+            cpf = cpf.replace(/\D/g, '');
+            
+            // Limita a 11 dígitos
+            cpf = cpf.substring(0, 11);
+            
+            // Aplica a formatação
+            if (cpf.length > 9) {
+                cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+            } else if (cpf.length > 6) {
+                cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})?/, '$1.$2.$3');
+            } else if (cpf.length > 3) {
+                cpf = cpf.replace(/(\d{3})(\d{3})?/, '$1.$2');
+            }
+            
+            return cpf;
+        }
+        
+        // Inicializa o estado dos campos ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            toggleSemDono();
+            
+            // Formatar CPF automaticamente ao digitar
+            const cpfInput = document.getElementById('cpf');
+            if (cpfInput) {
+                cpfInput.addEventListener('input', function(e) {
+                    let value = e.target.value;
+                    e.target.value = formatarCPF(value);
+                });
+            }
+
+            const buscarTutorBtn = document.getElementById('buscarTutorBtn');
+            if (buscarTutorBtn) {
+                buscarTutorBtn.addEventListener('click', buscarTutorExistente);
+            }
+        });
+        
+        function toggleSemDono() {
+            const semDono = document.getElementById('sem_dono').checked;
+            const camposTutor = document.getElementById('campos_tutor');
+            const nomeTutor = document.getElementById('nome_tutor');
+            const cpfTutor = document.getElementById('cpf');
+            const telefoneTutor = document.getElementById('telefone_tutor');
+            const emailTutor = document.getElementById('email_tutor');
+            const cep = document.getElementById('cep');
+            const estado = document.getElementById('estado');
+            const bairro = document.getElementById('bairro');
+            const rua = document.getElementById('rua');
+            
+            if (semDono) {
+                // Preenche automaticamente os dados
+                nomeTutor.value = 'Sem Dono';
+                cpfTutor.value = '111.111.111-11';
+                telefoneTutor.value = '(31) 3535-9659';
+                emailTutor.value = 'sem@email.com';
+                cep.value = '35675-000';
+                estado.value = 'MG';
+                bairro.value = 'Distrito Industrial';
+                rua.value = 'Rua 050 A MG, Juatuba';
+                
+                // Desabilita os campos
+                const inputs = camposTutor.querySelectorAll('input');
+                inputs.forEach(input => input.disabled = true);
+            } else {
+                // Habilita os campos
+                const inputs = camposTutor.querySelectorAll('input');
+                inputs.forEach(input => input.disabled = false);
+            }
+        }
+
+        async function buscarTutorExistente() {
+            const cpfInput = document.getElementById('cpf');
+            const resultado = document.getElementById('tutor-resultado');
+            const cpf = cpfInput.value.trim();
+
+            if (!cpf) {
+                resultado.style.display = 'block';
+                resultado.style.background = '#fff3cd';
+                resultado.style.color = '#856404';
+                resultado.textContent = 'Informe um CPF para buscar.';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/tutor/buscar?cpf=' + encodeURIComponent(cpf));
+                const data = await response.json();
+
+                if (data.encontrado) {
+                    document.getElementById('nome_tutor').value = data.nome_tutor || '';
+                    document.getElementById('telefone_tutor').value = data.telefone_tutor || '';
+                    document.getElementById('email_tutor').value = data.email_tutor || '';
+                    document.getElementById('cep').value = data.cep || '';
+                    document.getElementById('estado').value = data.estado || '';
+                    document.getElementById('bairro').value = data.bairro || '';
+                    document.getElementById('rua').value = data.rua || '';
+                    document.getElementById('observacoes').value = data.observacoes || document.getElementById('observacoes').value;
+
+                    resultado.style.display = 'block';
+                    resultado.style.background = '#d4edda';
+                    resultado.style.color = '#155724';
+                    resultado.textContent = 'Tutor encontrado. Dados preenchidos automaticamente.';
+                } else {
+                    resultado.style.display = 'block';
+                    resultado.style.background = '#fff3cd';
+                    resultado.style.color = '#856404';
+                    resultado.textContent = data.mensagem || 'Tutor não encontrado.';
+                }
+            } catch (error) {
+                resultado.style.display = 'block';
+                resultado.style.background = '#f8d7da';
+                resultado.style.color = '#721c24';
+                resultado.textContent = 'Erro ao buscar dados do tutor.';
+            }
+        }
+    </script>
+{% endblock %}

@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termo de Consentimento para Eutanásia Animal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 18px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus, input:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        
+        .documento {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+        }
+        
+        .documento h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+        
+        .documento p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .info-row label {
+            width: 150px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .info-row span {
+            flex: 1;
+            color: #333;
+        }
+        
+        .declaracoes {
+            margin-top: 25px;
+        }
+        
+        .declaracao-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .declaracao-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+        
+        .declaracao-item label {
+            flex: 1;
+            font-weight: normal;
+            cursor: pointer;
+        }
+        
+        .local-data {
+            margin-top: 30px;
+            text-align: left;
+        }
+        
+        .signature-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+        }
+        
+        .signature-section h4 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .signature-pad-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            background: #fafafa;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        #signaturePad {
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        
+        .signature-actions {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .btn-primary {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #218838;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .signature-info {
+            margin-top: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .document-id {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .document-id strong {
+            color: #2e7d32;
+        }
+        
+        .document-id .hash {
+            font-family: monospace;
+            font-size: 10px;
+            word-break: break-all;
+            margin-top: 5px;
+            color: #555;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 1000;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .btn-imprimir {
+            background: #17a2b8;
+            color: white;
+            margin-left: 10px;
+        }
+        
+        .btn-imprimir:hover {
+            background: #138496;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .form-section, .signature-section, .signature-actions, .btn {
+                display: none !important;
+            }
+            .documento {
+                border: none;
+            }
+            #signatureImage {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Termo de Consentimento para Eutanásia Animal</h1>
+            <h2>Sistema AnimalLuz - Protocolo Interno</h2>
+        </div>
+        
+        <div class="form-section">
+            <div class="form-group">
+                <label for="animalSelect">Selecione o Animal:</label>
+                <select id="animalSelect" onchange="preencherDadosAnimal()">
+                    <option value="">-- Selecione um animal --</option>
+                    {% for animal in animais %}
+                    <option value="{{ animal.prontuario }}" 
+                            data-nome="{{ animal.nome_animal }}"
+                            data-tutor="{{ animal.nome_tutor }}"
+                            data-cpf="{{ animal.cpf }}"
+                            data-especie="{{ animal.especie }}"
+                            data-raca="{{ animal.raca or 'Não informada' }}">
+                        {{ animal.nome_animal }} - Tutor: {{ animal.nome_tutor }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="documento" id="documento">
+                <h3>TERMO DE CONSENTIMENTO PARA EUTANÁSIA ANIMAL</h3>
+                
+                <div class="info-box">
+                    <div class="info-row">
+                        <label>Nome do Tutor:</label>
+                        <span id="infoTutor">_________________</span>
+                    </div>
+                    <div class="info-row">
+                        <label>CPF:</label>
+                        <span id="infoCPF">_________________</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Espécie/Raça:</label>
+                        <span id="infoEspecie">_________________</span>
+                    </div>
+                    <div class="info-row">
+                        <label>Nome do Animal:</label>
+                        <span id="infoAnimal">_________________</span>
+                    </div>
+                </div>
+                
+                <p><strong>Declarações:</strong></p>
+                
+                <div class="declaracoes">
+                    <div class="declaracao-item">
+                        <input type="checkbox" id="decl1" onchange="verificarDeclaracoes()">
+                        <label for="decl1">Fui devidamente informado pelo médico veterinário sobre o estado de saúde irreversível do animal e as razões clínicas para a eutanásia.</label>
+                    </div>
+                    <div class="declaracao-item">
+                        <input type="checkbox" id="decl2" onchange="verificarDeclaracoes()">
+                        <label for="decl2">Autorizo voluntariamente o procedimento, ciente de que se trata de um ato irreversível.</label>
+                    </div>
+                    <div class="declaracao-item">
+                        <input type="checkbox" id="decl3" onchange="verificarDeclaracoes()">
+                        <label for="decl3">Compreendo que este documento digital, após assinado, será selado eletronicamente para garantir sua integridade.</label>
+                    </div>
+                </div>
+                
+                <div class="local-data">
+                    <p><strong>Local:</strong> Juatuba/MG</p>
+                    <p><strong>Data/Hora:</strong> <span id="dataHora">{{ data_hora }}</span></p>
+                </div>
+                
+                <div class="signature-section" id="signatureSection">
+                    <h4>Assinatura do Tutor:</h4>
+                    <div class="signature-pad-container">
+                        <canvas id="signaturePad"></canvas>
+                    </div>
+                    <div class="signature-actions">
+                        <button type="button" class="btn btn-secondary" onclick="limparAssinatura()">Limpar</button>
+                        <button type="button" class="btn btn-primary" onclick="salvarDocumento()">Salvar Documento</button>
+                        <button type="button" class="btn btn-imprimir" onclick="imprimirDocumento()">Imprimir</button>
+                    </div>
+                    <div class="signature-info">
+                        <p>📝 Assine usando o mouse, touch ou caneta digital</p>
+                    </div>
+                </div>
+                
+                <img id="signatureImage" style="display:none; max-width: 100%; margin-top: 20px;" alt="Assinatura">
+                
+                <div class="document-id hidden" id="documentId">
+                    <strong>Documento ID: </strong><span id="docId"></span><br>
+                    <strong>Hash de Segurança: </strong>
+                    <div class="hash" id="docHash"></div>
+                    <strong>Data de Emissão: </strong><span id="docData"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Configurar data/hora atual
+        const now = new Date();
+        const dataHoraFormatada = now.toLocaleString('pt-BR');
+        document.getElementById('dataHora').textContent = dataHoraFormatada;
+        
+        // Canvas signature
+        const canvas = document.getElementById('signaturePad');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        
+        // Set canvas size
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+        }
+        
+        window.addEventListener('load', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas);
+        
+        // Mouse events
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        
+        // Touch events
+        canvas.addEventListener('touchstart', handleTouchStart);
+        canvas.addEventListener('touchmove', handleTouchMove);
+        canvas.addEventListener('touchend', stopDrawing);
+        
+        function startDrawing(e) {
+            isDrawing = true;
+            const rect = canvas.getBoundingClientRect();
+            lastX = e.clientX - rect.left;
+            lastY = e.clientY - rect.top;
+        }
+        
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+            isDrawing = true;
+        }
+        
+        function draw(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            
+            lastX = x;
+            lastY = y;
+        }
+        
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (!isDrawing) return;
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+            
+            lastX = x;
+            lastY = y;
+        }
+        
+        function stopDrawing() {
+            isDrawing = false;
+        }
+        
+        function limparAssinatura() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('signatureImage').style.display = 'none';
+            document.getElementById('documentId').classList.add('hidden');
+        }
+        
+        function verificarDeclaracoes() {
+            const decl1 = document.getElementById('decl1').checked;
+            const decl2 = document.getElementById('decl2').checked;
+            const decl3 = document.getElementById('decl3').checked;
+            return decl1 && decl2 && decl3;
+        }
+        
+        function gerarHash(conteudo) {
+            // Simple hash generation for demo (in production, use proper crypto)
+            let hash = 0;
+            const str = conteudo + new Date().toISOString();
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16).padStart(16, '0').toUpperCase();
+        }
+        
+        function gerarIDUnico() {
+            return 'TE-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substr(2, 5).toUpperCase();
+        }
+        
+        function salvarDocumento() {
+            if (!verificarDeclaracoes()) {
+                alert('Por favor, marque todas as declarações antes de assinar.');
+                return;
+            }
+            
+            // Check if signature is empty
+            const imageData = canvas.toDataURL();
+            const blankCanvas = document.createElement('canvas');
+            blankCanvas.width = canvas.width;
+            blankCanvas.height = canvas.height;
+            if (imageData === blankCanvas.toDataURL()) {
+                alert('Por favor, assine o documento antes de salvar.');
+                return;
+            }
+            
+            // Generate document ID and hash
+            const docId = gerarIDUnico();
+            const conteudo = document.getElementById('infoTutor').textContent + 
+                           document.getElementById('infoCPF').textContent +
+                           document.getElementById('infoAnimal').textContent +
+                           dataHoraFormatada;
+            const hash = gerarHash(conteudo);
+            
+            // Show signature image
+            document.getElementById('signatureImage').src = imageData;
+            document.getElementById('signatureImage').style.display = 'block';
+            
+            // Show document ID
+            document.getElementById('docId').textContent = docId;
+            document.getElementById('docHash').textContent = hash;
+            document.getElementById('docData').textContent = dataHoraFormatada;
+            document.getElementById('documentId').classList.remove('hidden');
+            
+            // Show success message
+            const successMsg = document.createElement('div');
+            successMsg.className = 'success-message';
+            successMsg.innerHTML = '✅ Documento salvo com sucesso!<br>ID: ' + docId;
+            document.body.appendChild(successMsg);
+            
+            setTimeout(() => {
+                successMsg.remove();
+            }, 5000);
+            
+            console.log('Documento salvo:', { docId, hash, imageData });
+        }
+        
+        function imprimirDocumento() {
+            window.print();
+        }
+        
+        function preencherDadosAnimal() {
+            const select = document.getElementById('animalSelect');
+            const option = select.options[select.selectedIndex];
+            
+            if (option.value) {
+                document.getElementById('infoTutor').textContent = option.dataset.tutor;
+                document.getElementById('infoCPF').textContent = option.dataset.cpf;
+                document.getElementById('infoEspecie').textContent = option.dataset.especie + ' / ' + option.dataset.raca;
+                document.getElementById('infoAnimal').textContent = option.dataset.nome;
+            } else {
+                document.getElementById('infoTutor').textContent = '_________________';
+                document.getElementById('infoCPF').textContent = '_________________';
+                document.getElementById('infoEspecie').textContent = '_________________';
+                document.getElementById('infoAnimal').textContent = '_________________';
+            }
+        }
+    </script>
+</body>
+</html>

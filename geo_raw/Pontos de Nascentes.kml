@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://earth.google.com/kml/2.2">
+<Document>
+<name>NASCENTE_OLHO_DAGUA</name>
+<Style id="style1">
+	<IconStyle>
+		<Icon>
+			<href>http://maps.gstatic.com/mapfiles/ms2/micons/blue-dot.png</href>
+		</Icon>
+	</IconStyle>
+</Style>
+<Placemark>
+<name>661898</name>
+<description><![CDATA[<p>IDF: 661898
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[661898]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.43877105722367,-19.94457678544454,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>1553324</name>
+<description><![CDATA[<p>IDF: 1553324
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[1553324]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.31485652923584,-19.9582429588643,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>1978271</name>
+<description><![CDATA[<p>IDF: 1978271
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[1978271]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.31913733482361,-19.946332738902537,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>1978271</name>
+<description><![CDATA[<p>IDF: 1978271
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[1978271]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.32033896446228,-19.949277601733108,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>2509882</name>
+<description><![CDATA[<p>IDF: 2509882
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[2509882]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.30912733078003,-19.996418177066058,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>2509882</name>
+<description><![CDATA[<p>IDF: 2509882
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[2509882]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.301230907440186,-19.997910311538188,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>2509882</name>
+<description><![CDATA[<p>IDF: 2509882
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[2509882]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.30844068527222,-19.992425639618972,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>3016666</name>
+<description><![CDATA[<p>IDF: 3016666
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[3016666]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.37366396188736,-19.919987893204706,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>3129714</name>
+<description><![CDATA[<p>IDF: 3129714
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[3129714]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.385441925241395,-19.947087361538067,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>3129714</name>
+<description><![CDATA[<p>IDF: 3129714
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[3129714]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.38538826096733,-19.946374154696812,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>3258389</name>
+<description><![CDATA[<p>IDF: 3258389
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[3258389]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.36263513732077,-19.90897600701636,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>3323537</name>
+<description><![CDATA[<p>IDF: 3323537
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[3323537]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.29447334933637,-19.96890351319663,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>3754378</name>
+<description><![CDATA[<p>IDF: 3754378
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[3754378]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.42579119574266,-19.93801929485339,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.40176010131835,-19.954632673827238,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.39566612243652,-19.951728250494195,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.39180374145508,-19.953906573005085,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.39772605895996,-19.962377541364745,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.4038200378418,-19.9579404241831,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.393348693847656,-19.962377541364745,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.42004203796387,-19.95035669867424,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.38982963562012,-19.967459904047843,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.38665390014648,-19.967379232903504,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.395151138305664,-19.968347283911765,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.404592514038086,-19.963506969447405,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.40115928649902,-19.96576580135087,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.404721260070794,-19.97167491392583,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.39980745315551,-19.966895205170907,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>4211491</name>
+<description><![CDATA[<p>IDF: 4211491
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[4211491]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.398112297058105,-19.953140129623993,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>5159422</name>
+<description><![CDATA[<p>IDF: 5159422
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[5159422]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.309449195861816,-19.961469959366802,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>5416753</name>
+<description><![CDATA[<p>IDF: 5416753
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[5416753]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.421586990356445,-19.91531757907984,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>5416753</name>
+<description><![CDATA[<p>IDF: 5416753
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[5416753]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.421586990356445,-19.91531757907984,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7679880</name>
+<description><![CDATA[<p>IDF: 7679880
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7679880]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.292787313461304,-19.977644304482848,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7679880</name>
+<description><![CDATA[<p>IDF: 7679880
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7679880]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.29263710975647,-19.98006426327968,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.36449885368347,-19.942712095962595,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.371386766433716,-19.94620163071843,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.365271329879754,-19.945556173455483,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.36301827430725,-19.94285329250759,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.36211705207825,-19.943377735712197,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.36982035636902,-19.94017053656435,0.000</coordinates>
+	</Point>
+</Placemark>
+
+<Placemark>
+<name>7683052</name>
+<description><![CDATA[<p>IDF: 7683052
+<br/>TEMA: nascente</p>]]></description>
+<ExtendedData>
+	<Data name="IDF"><displayName>IDF</displayName><value><![CDATA[7683052]]></value></Data>
+	<Data name="TEMA"><displayName>TEMA</displayName><value><![CDATA[nascente]]></value></Data>
+</ExtendedData>
+<styleUrl>#style1</styleUrl>
+	<Point>
+		<coordinates>-44.37919735908508,-19.936963272285016,0.000</coordinates>
+	</Point>
+</Placemark>
+
+</Document>
+</kml>

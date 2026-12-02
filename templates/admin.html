@@ -1,0 +1,935 @@
+{% extends "base.html" %}
+{% block title %}Painel Administrativo{% endblock %}
+{% block head_extra %}
+    <link rel="icon" href="{{ url_for('static', filename='img/fav.png') }}" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style type="text/css">
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            padding-bottom: 40px;
+            color: #fff;
+        }
+
+        .logo-top-container {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            width: 80%;
+            max-width: 95%;
+        }
+
+        .logo-top-container img {
+            width: auto;
+            height: auto;
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 15px;
+            text-align: center;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .greeting-emojis {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            transition: opacity 0.5s ease-in-out; /* Adicionando transição para o fade out */
+        }
+
+        .greeting-emojis.desativado {
+            opacity: 0;
+            display: none !important;
+        }
+
+        .greeting-emojis span {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+        }
+
+        .greeting-emojis span:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .greeting-emojis span.selecionado {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .emoji-message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .emoji-message.mostrar {
+            opacity: 1;
+        }
+
+        .saudacao {
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        .menu-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .menu-button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu-button:hover {
+            background-color: #2980b9;
+            transform: scale(1.03);
+        }
+
+        .danger-button {
+            background-color: #e74c3c;
+        }
+
+        .danger-button:hover {
+            background-color: #c0392b;
+        }
+
+        .submenu {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            margin-bottom: 20px;
+            width: 500px; /* Aumentando a largura */
+            max-width: 95%;
+            color: #333;
+        }
+
+        .submenu h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 20px;
+            text-align: center;
+            background-color: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        #criar-usuario-submenu, #remover-usuario-submenu, #editar-usuario-submenu, #reset-sistema-submenu {
+            display: none;
+        }
+
+        #criar-usuario-submenu form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #criar-usuario-submenu input[type="text"],
+        #criar-usuario-submenu input[type="password"],
+        #criar-usuario-submenu select {
+            padding: 10px; /* Aumentando o padding */
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px; /* Aumentando a fonte */
+            transition: border-color 0.3s ease;
+        }
+
+        #criar-usuario-submenu input:focus,
+        #criar-usuario-submenu select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 6px rgba(52, 152, 219, 0.3);
+        }
+
+        #criar-usuario-submenu button[type="submit"] {
+            background-color: #2ecc71;
+            color: white;
+            padding: 12px 20px; /* Aumentando o padding */
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px; /* Aumentando a fonte */
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #criar-usuario-submenu button[type="submit"]:hover {
+            background-color: #27ae60;
+            transform: scale(1.01);
+        }
+
+        .user-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px; /* Aumentando o padding */
+            margin-bottom: 10px; /* Aumentando a margem */
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #333;
+            font-size: 16px; /* Aumentando a fonte */
+        }
+
+        .user-info {
+            flex-grow: 1;
+        }
+
+        .user-actions form {
+            display: inline;
+            margin-left: 10px; /* Aumentando a margem */
+        }
+
+        .user-actions input[type="password"] {
+            padding: 8px; /* Aumentando o padding */
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px; /* Aumentando a fonte */
+        }
+
+        .user-actions button[type="submit"],
+        .user-actions a {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 12px; /* Aumentando o padding */
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px; /* Aumentando a fonte */
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            margin-left: 8px; /* Aumentando a margem */
+        }
+
+        .user-actions button[type="submit"]:hover,
+        .user-actions a:hover {
+            background-color: #c0392b;
+        }
+
+        .logo-bottom-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            width: 80%;
+            max-width: 95%;
+        }
+
+        .logo-bottom-container img {
+            width: auto;
+            height: auto;
+            max-height: 60px;
+            object-fit: contain;
+            opacity: 0.7;
+        }
+
+        .alert {
+            background-color: #f9f9f9;
+            color: #333;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px; /* Aumentando o padding */
+            margin-bottom: 15px; /* Aumentando a margem */
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+            width: 500px; /* Aumentando a largura */
+            max-width: 90%;
+            text-align: center;
+            font-size: 16px; /* Aumentando a fonte */
+        }
+
+        .alert.success {
+            background-color: #e6ffe6;
+            color: #2e772e;
+            border-color: #c3e6cb;
+        }
+
+        .alert.danger {
+            background-color: #ffe6e6;
+            color: #cc3333;
+            border-color: #f5c6cb;
+        }
+
+        .campo-crmv {
+            display: none;
+        }
+
+        .chat-widget {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            color: #2c3e50;
+        }
+
+        .chat-header {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .chat-toggle {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            display: flex;
+            flex-direction: column;
+            max-height: 360px;
+        }
+
+        .chat-tabs {
+            display: flex;
+            border-bottom: 1px solid #eef0f2;
+            background: #f4f6f8;
+        }
+
+        .chat-tab {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .chat-tab.active {
+            background: #ffffff;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .chat-user-select {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .chat-user-select select {
+            width: 100%;
+            border: 1px solid #dfe6f0;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 0.9rem;
+        }
+
+        .chat-messages {
+            padding: 12px;
+            overflow-y: auto;
+            max-height: 260px;
+            background: #f9fbfd;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eef0f2;
+            padding-bottom: 8px;
+        }
+
+        .chat-message:last-child {
+            border-bottom: none;
+        }
+
+        .chat-message strong {
+            display: block;
+            color: #2c3e50;
+        }
+
+        .chat-message small {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #eef0f2;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #3498db;
+            color: #ffffff;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px 0;
+        }
+
+        .chat-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 6px;
+            padding: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-actions .chat-clear {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .chat-actions .chat-attention {
+            background: #f1c40f;
+            color: #2c3e50;
+        }
+
+        .chat-message.alert {
+            background: #fdecea;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .chat-widget.attention {
+            animation: chatPulse 0.8s ease-in-out 2;
+        }
+
+        @keyframes chatPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .chat-collapsed .chat-body {
+            display: none;
+        }
+
+        .chat-collapsed {
+            height: auto;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="logo-top-container">
+        <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="Logo do Sistema">
+    </div>
+    <h1 id="greetingAdmin">Como Você está, {% if session['usuario_nome'] %}{{ session['usuario_nome'].split()[0] }}{% else %}Administrador{% endif %}?</h1>
+    <div class="greeting-emojis">
+        <span id="felizEmojiAdmin" onclick="selecionarEmocaoAdmin(this, 'feliz')" style="color: green;"><i class="far fa-smile"></i></span>
+        <span id="regularEmojiAdmin" onclick="selecionarEmocaoAdmin(this, 'regular')" style="color: orange;"><i class="far fa-meh"></i></span>
+        <span id="nervosoEmojiAdmin" onclick="selecionarEmocaoAdmin(this, 'nervoso')" style="color: red;"><i class="far fa-frown"></i></span>
+    </div>
+    <div id="emojiMensagemAdmin" class="emoji-message"></div>
+
+    <div class="menu-container">
+        <button class="menu-button" id="home-button">Home</button>
+        <button class="menu-button" id="criar-usuario-button">Criar Usuário</button>
+        <button class="menu-button" id="remover-usuario-button">Remover Usuário</button>
+        <button class="menu-button" id="editar-usuario-button-principal">Editar Usuário</button>
+        <button class="menu-button danger-button" id="reset-sistema-button">Resetar Sistema</button>
+        <a class="menu-button" href="{{ url_for('logout') }}">Sair</a>
+    </div>
+
+    <div id="flash-messages-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="submenu" id="criar-usuario-submenu">
+        <h2>Criar Novo Usuário</h2>
+        <form action="{{ url_for('criar_usuario') }}" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="text" name="nome" placeholder="Nome Completo" required>
+            <input type="text" name="usuario" placeholder="Usuário (Login)" required>
+            <input type="password" name="senha" placeholder="Senha" required>
+            <select name="tipo" id="tipo-usuario" required onchange="mostrarCampoCRMV()">
+                <option value="Administrador">Administrador</option>
+                <option value="Editor">Editor</option>
+                <option value="Veterinario">Veterinário</option>
+                <option value="Leitor">Leitor</option>
+            </select>
+            <div class="campo-crmv" id="campo-crmv">
+                <input type="text" name="crmv" placeholder="CRMV">
+            </div>
+            <button type="submit">Criar Usuário</button>
+        </form>
+    </div>
+
+    <div class="submenu" id="remover-usuario-submenu">
+        <h2>Remover Usuário</h2>
+        {% if usuarios %}
+            {% for usuario in usuarios %}
+                <div class="user-item">
+                    <div class="user-info">
+                        {{ usuario.nome }} (Usuário: {{ usuario.usuario }}) - Tipo: {{ usuario.tipo }}
+                    </div>
+                    <div class="user-actions">
+                        <a href="{{ url_for('remover_usuario', user_id=usuario.id) }}" onclick="return confirm('Tem certeza que deseja remover este usuário?')">Remover</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum usuário cadastrado.</p>
+        {% endif %}
+    </div>
+
+    <div class="submenu" id="editar-usuario-submenu">
+        <h2>Editar Senha do Usuário</h2>
+        {% if usuarios %}
+            {% for usuario in usuarios %}
+                <div class="user-item">
+                    <div class="user-info">
+                        {{ usuario.nome }} (Usuário: {{ usuario.usuario }}) - Tipo: {{ usuario.tipo }}
+                    </div>
+                    <div class="user-actions">
+                        <a href="{{ url_for('editar_senha_form', user_id=usuario.id) }}">Alterar Senha</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum usuário cadastrado.</p>
+        {% endif %}
+    </div>
+
+    <div class="submenu" id="reset-sistema-submenu">
+        <h2>Reset do Sistema</h2>
+        <p>Este processo apaga todos os dados operacionais e mantém apenas os administradores.</p>
+        <form action="{{ url_for('reset_sistema') }}" method="POST" onsubmit="return confirmarResetSistema();">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="reset_confirm">Digite RESET para confirmar:</label>
+            <input type="text" id="reset_confirm" name="reset_confirm" placeholder="RESET" required>
+            <button class="menu-button danger-button" type="submit">Apagar Todos os Dados</button>
+        </form>
+    </div>
+
+    <div class="logo-bottom-container">
+        <img src="{{ url_for('static', filename='img/brasao_juatuba.png') }}" alt="Brasão de Juatuba">
+    </div>
+
+{% endblock %}
+{% block scripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const homeButton = document.getElementById('home-button');
+            const criarUsuarioButton = document.getElementById('criar-usuario-button');
+            const removerUsuarioButton = document.getElementById('remover-usuario-button');
+            const editarUsuarioButtonPrincipal = document.getElementById('editar-usuario-button-principal');
+            const resetSistemaButton = document.getElementById('reset-sistema-button');
+
+            const criarUsuarioSubmenu = document.getElementById('criar-usuario-submenu');
+            const removerUsuarioSubmenu = document.getElementById('remover-usuario-submenu');
+            const editarUsuarioSubmenu = document.getElementById('editar-usuario-submenu');
+            const resetSistemaSubmenu = document.getElementById('reset-sistema-submenu');
+
+            function hideAllSubmenus() {
+                criarUsuarioSubmenu.style.display = 'none';
+                removerUsuarioSubmenu.style.display = 'none';
+                editarUsuarioSubmenu.style.display = 'none';
+                resetSistemaSubmenu.style.display = 'none';
+            }
+
+            if (homeButton) {
+                homeButton.addEventListener('click', hideAllSubmenus);
+            }
+
+            if (criarUsuarioButton) {
+                criarUsuarioButton.addEventListener('click', function() {
+                    hideAllSubmenus();
+                    criarUsuarioSubmenu.style.display = 'block';
+                });
+            }
+
+            if (removerUsuarioButton) {
+                removerUsuarioButton.addEventListener('click', function() {
+                    hideAllSubmenus();
+                    removerUsuarioSubmenu.style.display = 'block';
+                });
+            }
+
+            if (editarUsuarioButtonPrincipal) {
+                editarUsuarioButtonPrincipal.addEventListener('click', function() {
+                    hideAllSubmenus();
+                    editarUsuarioSubmenu.style.display = 'block';
+                });
+            }
+
+            if (resetSistemaButton) {
+                resetSistemaButton.addEventListener('click', function() {
+                    hideAllSubmenus();
+                    resetSistemaSubmenu.style.display = 'block';
+                });
+            }
+
+            hideAllSubmenus();
+            mostrarCampoCRMV();
+        });
+
+        function mostrarCampoCRMV() {
+            var tipoSelecionado = document.getElementById("tipo-usuario").value;
+            var campoCRMV = document.getElementById("campo-crmv");
+            if (tipoSelecionado === "Veterinario") {
+                campoCRMV.style.display = "block";
+            } else {
+                campoCRMV.style.display = "none";
+            }
+        }
+        function confirmarResetSistema() {
+            const input = document.getElementById('reset_confirm');
+            if (!input || input.value.trim().toUpperCase() !== 'RESET') {
+                alert('Digite RESET para confirmar.');
+                return false;
+            }
+            return confirm('Tem certeza? Esta ação apaga todos os dados do sistema e mantém apenas administradores.');
+        }
+        function selecionarEmocaoAdmin(emojiElement, emocao) {
+            const greetingElementAdmin = document.getElementById('greetingAdmin');
+            const greetingEmojis = document.querySelector('.greeting-emojis');
+            const emojiMensagemDivAdmin = document.getElementById('emojiMensagemAdmin');
+            const nomeUsuario = "{% if session['usuario_nome'] %}{{ session['usuario_nome'].split()[0] }}{% else %}Veterinário{% endif %}";
+            let mensagem = '';
+
+            if (emocao === 'feliz') {
+                const mensagensFelizAdmin = [
+                    `Ótimo, ${nomeUsuario}! A administração está nos trinques.`,
+                    `Excelente, ${nomeUsuario}! Parece que o sistema gosta de você feliz.`,
+                    `Que bom que está tudo bem, ${nomeUsuario}! Sinal de bom trabalho.`,
+                    `Maravilha, ${nomeUsuario}! Se continuar assim, podemos tirar um dia de folga (quem sabe!).`,
+                    `Alegria contagiante, ${nomeUsuario}! Cuidado para não tropeçar de tanta felicidade.`,
+                    `No pique total, ${nomeUsuario}! Mantenha essa energia... até a próxima reunião.`
+                ];
+                const mensagensComicaAdminFeliz = [
+                    `${nomeUsuario}, com essa felicidade toda, cuidado para não abraçar os servidores!`,
+                    `Radiante, ${nomeUsuario}! Aposto que até os relatórios estão mais alegres hoje.`,
+                ];
+                const mensagensIronicasAdminFeliz = [
+                    `Que ótimo humor, ${nomeUsuario}! Imagino que todos os prazos foram magicamente cumpridos.`,
+                    `Impressionante essa felicidade, ${nomeUsuario}! Será que o café hoje estava especialmente bom?`,
+                ];
+                const todasMensagens = [...mensagensFelizAdmin, ...mensagensComicaAdminFeliz, ...mensagensIronicasAdminFeliz];
+                mensagem = todasMensagens[Math.floor(Math.random() * todasMensagens.length)];
+            } else if (emocao === 'regular') {
+                const mensagensMotivacaoAdmin = [
+                    `Mantenha o foco, ${nomeUsuario}! A engrenagem administrativa não pode parar.`,
+                    `${nomeUsuario}, sua dedicação mantém o sistema funcionando. Continue assim.`,
+                    `Continue o bom trabalho, ${nomeUsuario}! O sistema confia na sua gestão.`,
+                    `Não desanime, ${nomeUsuario}! Até os maiores sistemas precisam de manutenção constante.`,
+                    `Força total, ${nomeUsuario}! Lembre-se que você é a chave de tudo isso.`,
+                    `${nomeUsuario}, mais um dia de batalha administrativa. Você consegue!`
+                ];
+                const mensagensComicaAdminRegular = [
+                    `${nomeUsuario}, no modo zen? Espero que os problemas administrativos também estejam.`,
+                    `Na maciota, ${nomeUsuario}? Cuidado para não pegar no sono em frente aos relatórios.`,
+                ];
+                const mensagensIronicasAdminRegular = [
+                    `Ah, o bom e velho "tudo normal", ${nomeUsuario}. Sinal de que nada pegou fogo (ainda bem).`,
+                    `"Regular", ${nomeUsuario}? Isso significa que pelo menos um problema pequeno surgiu hoje?`,
+                ];
+                const todasMensagens = [...mensagensMotivacaoAdmin, ...mensagensComicaAdminRegular, ...mensagensIronicasAdminRegular];
+                mensagem = todasMensagens[Math.floor(Math.random() * todasMensagens.length)];
+            } else if (emocao === 'nervoso') {
+                const mensagensCalmaAdmin = [
+                    `Calma, ${nomeUsuario}. Problemas administrativos são como vírus, chatos, mas tratáveis.`,
+                    `${nomeUsuario}, respire fundo. A organização é a vacina contra o caos.`,
+                    `Mantenha a serenidade, ${nomeUsuario}. O controle volta com um bom planejamento.`,
+                    `Paciência, ${nomeUsuario}. Lembre-se que até os melhores administradores têm seus dias.`,
+                    `${nomeUsuario}, tudo se ajeitará. Às vezes, desligar e ligar o sistema (e você) ajuda.`,
+                    `Relaxe, ${nomeUsuario}. O café está forte e a planilha te espera (com calma).`
+                ];
+                const mensagensComicaAdminNervoso = [
+                    `${nomeUsuario}, cuidado para não descontar nos botões do sistema!`,
+                    `Estressado, ${nomeUsuario}? Que tal um abraço coletivo nos servidores (talvez não seja uma boa ideia).`,
+                ];
+                const mensagensIronicasAdminNervoso = [
+                    `Nervoso, ${nomeUsuario}? Imagino que todos os usuários seguiram rigorosamente os procedimentos hoje.`,
+                    `Que tenso, ${nomeUsuario}! Aposto que a impressora está funcionando perfeitamente hoje.`,
+                ];
+                const todasMensagens = [...mensagensCalmaAdmin, ...mensagensComicaAdminNervoso, ...mensagensIronicasAdminNervoso];
+                mensagem = todasMensagens[Math.floor(Math.random() * todasMensagens.length)];
+            }
+
+            emojiMensagemDivAdmin.textContent = mensagem;
+            emojiMensagemDivAdmin.classList.add('mostrar');
+
+            // Inicia o fade out da mensagem e dos emojis após 10 segundos
+            setTimeout(() => {
+                emojiMensagemDivAdmin.classList.remove('mostrar');
+                if (greetingEmojis) {
+                    greetingEmojis.classList.add('desativado');
+                }
+                // Inicia o fade out do cabeçalho "Como Você está..." após um pequeno delay para sincronizar com o desaparecimento da mensagem/emojis
+                setTimeout(() => {
+                    greetingElementAdmin.style.opacity = 0;
+                    // Altera o texto do cabeçalho e inicia o fade in do "Olá" após a transição do cabeçalho
+                    setTimeout(() => {
+                        greetingElementAdmin.textContent = `Olá, {% if session['usuario_nome'] %}{{ session['usuario_nome'].split()[0] }}{% else %}Admin{% endif %}`;
+                        greetingElementAdmin.style.opacity = 1;
+                    }, 500); // Tempo da transição do cabeçalho
+                }, 500); // Pequeno delay para o fade out da mensagem/emojis
+            }, 10000);
+        }
+    </script>
+    <div class="chat-widget chat-collapsed" id="chatWidget">
+        <div class="chat-header">
+            <span>Chat da Equipe</span>
+            <button class="chat-toggle" type="button" onclick="toggleChatWidget()">▲</button>
+        </div>
+        <div class="chat-body">
+            <div class="chat-tabs">
+                <button class="chat-tab active" type="button" data-chat="geral">Geral</button>
+                <button class="chat-tab" type="button" data-chat="privado">Privado</button>
+            </div>
+            <div class="chat-user-select" id="chatUserSelect" style="display:none;">
+                <select id="chatUserList">
+                    <option value="">Selecione um usuário...</option>
+                </select>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message">
+                    <strong>Sistema</strong>
+                    <small>Carregando mensagens...</small>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button type="button" class="chat-clear" id="chatClearButton">Zerar chat</button>
+                <button type="button" class="chat-attention" id="chatAttentionButton">Chamar atenção</button>
+            </div>
+            <form class="chat-input" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Escreva uma mensagem para a equipe..." maxlength="300">
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+    </div>
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+        const chatWidget = document.getElementById('chatWidget');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatClearButton = document.getElementById('chatClearButton');
+        const chatAttentionButton = document.getElementById('chatAttentionButton');
+        const chatTabs = Array.from(document.querySelectorAll('.chat-tab'));
+        const chatUserSelect = document.getElementById('chatUserSelect');
+        const chatUserList = document.getElementById('chatUserList');
+        let chatInterval = null;
+        let chatModo = 'geral';
+        let chatPrivadoId = '';
+        let lastAlertId = null;
+
+        function toggleChatWidget() {
+            chatWidget.classList.toggle('chat-collapsed');
+            const toggleButton = chatWidget.querySelector('.chat-toggle');
+            toggleButton.textContent = chatWidget.classList.contains('chat-collapsed') ? '▲' : '▼';
+            if (!chatWidget.classList.contains('chat-collapsed')) {
+                carregarChatAtual();
+                if (!chatInterval) {
+                    chatInterval = setInterval(carregarChatAtual, 8000);
+                }
+            }
+        }
+
+        function renderMensagens(mensagens) {
+            if (!mensagens.length) {
+                chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Nenhuma mensagem ainda.</small></div>';
+                return;
+            }
+            let maiorAlerta = lastAlertId;
+            chatMessages.innerHTML = mensagens.map(msg => {
+                if (msg.is_alert && (maiorAlerta === null || msg.id > maiorAlerta)) {
+                    maiorAlerta = msg.id;
+                }
+                const destino = msg.destinatario_nome ? ` → ${msg.destinatario_nome}` : '';
+                const classe = msg.is_alert ? 'chat-message alert' : 'chat-message';
+                return `
+                    <div class="${classe}">
+                        <strong>${msg.usuario_nome || 'Usuário'}${destino}</strong>
+                        <small>${new Date(msg.criado_em).toLocaleString('pt-BR')} • ${msg.usuario_tipo || ''}</small>
+                        <div>${msg.mensagem}</div>
+                    </div>
+                `;
+            }).join('');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            if (maiorAlerta !== null && maiorAlerta !== lastAlertId) {
+                lastAlertId = maiorAlerta;
+                chatWidget.classList.add('attention');
+                setTimeout(() => chatWidget.classList.remove('attention'), 1600);
+            }
+        }
+
+        async function carregarChatAtual() {
+            try {
+                const endpoint = chatModo === 'geral'
+                    ? '/chat/geral'
+                    : (chatPrivadoId === '__todos__' ? '/chat/privado/todos' : (chatPrivadoId ? `/chat/privado/${chatPrivadoId}` : null));
+                if (!endpoint) {
+                    chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Selecione um usuário.</small></div>';
+                    return;
+                }
+                const resposta = await fetch(endpoint);
+                if (!resposta.ok) throw new Error('Erro ao buscar mensagens');
+                const mensagens = await resposta.json();
+                renderMensagens(mensagens);
+            } catch (error) {
+                chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Erro ao carregar mensagens.</small></div>';
+            }
+        }
+
+        async function carregarUsuarios() {
+            try {
+                const resposta = await fetch('/chat/usuarios');
+                if (!resposta.ok) throw new Error('Erro ao buscar usuários');
+                const usuarios = await resposta.json();
+                const opcoes = [
+                    '<option value="">Selecione um usuário...</option>',
+                    '<option value="__todos__">Todos os privados</option>',
+                    ...usuarios.map(user => `<option value="${user.id}">${user.nome_completo_pessoa || 'Usuário'} (${user.tipo || ''})</option>`)
+                ];
+                chatUserList.innerHTML = opcoes.join('');
+            } catch (error) {
+                chatUserList.innerHTML = '<option value="">Erro ao carregar usuários</option>';
+            }
+        }
+
+        chatTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                chatTabs.forEach(btn => btn.classList.remove('active'));
+                tab.classList.add('active');
+                chatModo = tab.dataset.chat;
+                chatInput.placeholder = chatModo === 'geral'
+                    ? 'Escreva uma mensagem para a equipe...'
+                    : 'Escreva uma mensagem privada...';
+                chatUserSelect.style.display = chatModo === 'privado' ? 'block' : 'none';
+                if (chatModo === 'privado') {
+                    carregarUsuarios();
+                }
+                carregarChatAtual();
+            });
+        });
+
+        chatUserList.addEventListener('change', () => {
+            chatPrivadoId = chatUserList.value;
+            carregarChatAtual();
+        });
+
+        if (chatForm) {
+            chatForm.addEventListener('submit', async function(event) {
+                event.preventDefault();
+                const mensagem = chatInput.value.trim();
+                if (!mensagem) return;
+                try {
+                    const endpoint = chatModo === 'geral'
+                        ? '/chat/geral'
+                        : (chatPrivadoId === '__todos__' ? null : (chatPrivadoId ? `/chat/privado/${chatPrivadoId}` : null));
+                    if (!endpoint) {
+                        return;
+                    }
+                    await fetch(endpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({ mensagem })
+                    });
+                    chatInput.value = '';
+                    carregarChatAtual();
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+        }
+
+        if (chatAttentionButton) {
+            chatAttentionButton.addEventListener('click', async function() {
+                try {
+                    await fetch('/chat/geral/atencao', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({})
+                    });
+                    carregarChatAtual();
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+        }
+
+        if (chatClearButton) {
+            chatClearButton.addEventListener('click', async function() {
+                if (!confirm('Tem certeza que deseja zerar o chat da equipe?')) {
+                    return;
+                }
+                try {
+                    await fetch('/chat/geral/limpar', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrfToken
+                        },
+                        body: JSON.stringify({})
+                    });
+                    carregarChatAtual();
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+        }
+
+        toggleChatWidget();
+    </script>
+{% endblock %}

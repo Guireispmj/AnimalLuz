@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termo de Consentimento Cirúrgico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DejaVu Sans', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .header h2 {
+            font-size: 18px;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        
+        .form-section {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        
+        .documento {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+        }
+        
+        .documento h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #1e3c72;
+        }
+        
+        .documento p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #2a5298;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: #1e3c72;
+        }
+        
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>TERMÓ DE CONSENTIMENTO CIRÚRGICO</h1>
+            <h2>Declaração de Autorização para Procedimento Cirúrgico</h2>
+        </div>
+        
+        <div class="form-section">
+            <form id="termoForm">
+                <input type="hidden" id="prontuario" name="prontuario" value="">
+                
+                <div class="form-group">
+                    <label for="nome_animal">Nome do Animal:</label>
+                    <input type="text" id="nome_animal" name="nome_animal" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="nome_tutor">Nome do Tutor/Responsável:</label>
+                    <input type="text" id="nome_tutor" name="nome_tutor" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cpf_tutor">CPF do Tutor:</label>
+                    <input type="text" id="cpf_tutor" name="cpf_tutor" required placeholder="000.000.000-00">
+                </div>
+                
+                <div class="documento">
+                    <h3>TERMO DE CONSENTIMENTO CIRÚRGICO</h3>
+                    
+                    <p>Eu, <strong><span id="nome_tutor_display"></span></strong>, portador(a) do CPF nº <strong><span id="cpf_tutor_display"></span></strong>, tutor(a) responsável pelo animal <strong><span id="nome_animal_display"></span></strong>, declaro que:</p>
+                    
+                    <p>1. Estou ciente de que o procedimento cirúrgico proposto envolve riscos inerentes a qualquer intervenção médica, incluindo, mas não se limitando a: complicações anestésicas, infecções, sangramentos, reações adversas a medicamentos e possibilidade de óbito.</p>
+                    
+                    <p>2. Fui informado(a) detalhadamente sobre a natureza do procedimento, seus benefícios, riscos e alternativas de tratamento.</p>
+                    
+                    <p>3. Autorizo a equipe médica a realizar o procedimento cirúrgico necessário, incluindo a administração de anestésicos e medicamentos complementares que se façam necessários.</p>
+                    
+                    <p>4. Estou ciente de que, em caso de emergência, a equipe médica poderá tomar as medidas que julgar necessárias para preservar a vida do animal.</p>
+                    
+                    <p>5. Autorizo a incineração ou destinação adequada do corpo do animal, em caso de óbito, caso eu não possa(retirá-lo).</p>
+                    
+                    <p>6. Declaro que todas as informações fornecidas são verdadeiras e que estou de acordo com os termos deste documento.</p>
+                </div>
+                
+                <div class="form-group" style="margin-top: 20px;">
+                    <label>
+                        <input type="checkbox" id="aceito_termo" name="aceito_termo" required style="width: auto; margin-right: 10px;">
+                        <strong>Eu li e aceito os termos acima</strong>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn">Confirmar Termo</button>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                Termo confirmad! O sistema foi atualizado automaticamente.
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Extrai parâmetros da URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const prontuario = urlParams.get('prontuario');
+        
+        if (prontuario) {
+            document.getElementById('prontuario').value = prontuario;
+            
+            // Busca dados do animal
+            fetch('/api/animal/' + prontuario)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.nome_animal) {
+                        document.getElementById('nome_animal').value = data.nome_animal;
+                        document.getElementById('nome_animal_display').textContent = data.nome_animal;
+                    }
+                    if (data.nome_tutor) {
+                        document.getElementById('nome_tutor').value = data.nome_tutor;
+                    }
+                    if (data.cpf) {
+                        document.getElementById('cpf_tutor').value = data.cpf;
+                    }
+                })
+                .catch(error => console.error('Erro ao buscar dados:', error));
+        }
+        
+        // Atualiza display dos dados
+        document.getElementById('nome_tutor').addEventListener('input', function() {
+            document.getElementById('nome_tutor_display').textContent = this.value;
+        });
+        
+        document.getElementById('cpf_tutor').addEventListener('input', function() {
+            document.getElementById('cpf_tutor_display').textContent = this.value;
+        });
+        
+        // Envia o formulário
+        document.getElementById('termoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            
+            fetch('/api/termo/cirurgia', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('successMessage').style.display = 'block';
+                    document.querySelector('.btn').disabled = true;
+                    
+                    // Avisa a janela pai se existir
+                    if (window.opener) {
+                        window.opener.postMessage({termo: 'cirurgia', status: 'confirmado'}, '*');
+                    }
+                    
+                    setTimeout(function() {
+                        // window.close();
+                    }, 3000);
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Erro ao confirmar termo. Tente novamente.');
+            });
+        });
+    </script>
+</body>
+</html>

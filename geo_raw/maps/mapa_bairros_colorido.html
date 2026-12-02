@@ -1,0 +1,5511 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_e9d7f0d5cf32e0316e8845bca8d3c8ba {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+    
+                    <style>
+                        .foliumtooltip {
+                            
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+            
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_e9d7f0d5cf32e0316e8845bca8d3c8ba" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_e9d7f0d5cf32e0316e8845bca8d3c8ba = L.map(
+                "map_e9d7f0d5cf32e0316e8845bca8d3c8ba",
+                {
+                    center: [-19.951, -44.336],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f5e5014abcb491b8719b544eb546d6ee = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f5e5014abcb491b8719b544eb546d6ee.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_ec04aedbc80df4e67846894dc4ea7c7a_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#bd635f", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_ec04aedbc80df4e67846894dc4ea7c7a_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_ec04aedbc80df4e67846894dc4ea7c7a = L.geoJson(null, {
+                onEachFeature: geo_json_ec04aedbc80df4e67846894dc4ea7c7a_onEachFeature,
+            
+                style: geo_json_ec04aedbc80df4e67846894dc4ea7c7a_styler,
+            ...{
+}
+        });
+
+        function geo_json_ec04aedbc80df4e67846894dc4ea7c7a_add (data) {
+            geo_json_ec04aedbc80df4e67846894dc4ea7c7a
+                .addData(data);
+        }
+            geo_json_ec04aedbc80df4e67846894dc4ea7c7a_add({"features": [{"geometry": {"coordinates": [-44.3419910089512, -19.9589368848525, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Bela Vista"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_ec04aedbc80df4e67846894dc4ea7c7a.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_ec04aedbc80df4e67846894dc4ea7c7a.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_2de430118a34706eee054d4ec0c1cb0c_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#bdae81", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_2de430118a34706eee054d4ec0c1cb0c_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2de430118a34706eee054d4ec0c1cb0c = L.geoJson(null, {
+                onEachFeature: geo_json_2de430118a34706eee054d4ec0c1cb0c_onEachFeature,
+            
+                style: geo_json_2de430118a34706eee054d4ec0c1cb0c_styler,
+            ...{
+}
+        });
+
+        function geo_json_2de430118a34706eee054d4ec0c1cb0c_add (data) {
+            geo_json_2de430118a34706eee054d4ec0c1cb0c
+                .addData(data);
+        }
+            geo_json_2de430118a34706eee054d4ec0c1cb0c_add({"features": [{"geometry": {"coordinates": [-44.3449661338884, -19.9651957040391, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cana\u00e3"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_2de430118a34706eee054d4ec0c1cb0c.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_2de430118a34706eee054d4ec0c1cb0c.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_d43a0d72d4a4e98321276f698f8a4067_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#a0bb58", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_d43a0d72d4a4e98321276f698f8a4067_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d43a0d72d4a4e98321276f698f8a4067 = L.geoJson(null, {
+                onEachFeature: geo_json_d43a0d72d4a4e98321276f698f8a4067_onEachFeature,
+            
+                style: geo_json_d43a0d72d4a4e98321276f698f8a4067_styler,
+            ...{
+}
+        });
+
+        function geo_json_d43a0d72d4a4e98321276f698f8a4067_add (data) {
+            geo_json_d43a0d72d4a4e98321276f698f8a4067
+                .addData(data);
+        }
+            geo_json_d43a0d72d4a4e98321276f698f8a4067_add({"features": [{"geometry": {"coordinates": [-44.342824547846, -19.9522578146263, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Centro"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_d43a0d72d4a4e98321276f698f8a4067.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_d43a0d72d4a4e98321276f698f8a4067.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_58cac903ddd3f4cd5d8f5b65759511c8_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#b28957", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_58cac903ddd3f4cd5d8f5b65759511c8_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_58cac903ddd3f4cd5d8f5b65759511c8 = L.geoJson(null, {
+                onEachFeature: geo_json_58cac903ddd3f4cd5d8f5b65759511c8_onEachFeature,
+            
+                style: geo_json_58cac903ddd3f4cd5d8f5b65759511c8_styler,
+            ...{
+}
+        });
+
+        function geo_json_58cac903ddd3f4cd5d8f5b65759511c8_add (data) {
+            geo_json_58cac903ddd3f4cd5d8f5b65759511c8
+                .addData(data);
+        }
+            geo_json_58cac903ddd3f4cd5d8f5b65759511c8_add({"features": [{"geometry": {"coordinates": [-44.3534501520087, -19.9552572444989, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cidade Nova I"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_58cac903ddd3f4cd5d8f5b65759511c8.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_58cac903ddd3f4cd5d8f5b65759511c8.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_fbea643c27371c8bd87cf825908cd863_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#aa8cc4", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_fbea643c27371c8bd87cf825908cd863_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_fbea643c27371c8bd87cf825908cd863 = L.geoJson(null, {
+                onEachFeature: geo_json_fbea643c27371c8bd87cf825908cd863_onEachFeature,
+            
+                style: geo_json_fbea643c27371c8bd87cf825908cd863_styler,
+            ...{
+}
+        });
+
+        function geo_json_fbea643c27371c8bd87cf825908cd863_add (data) {
+            geo_json_fbea643c27371c8bd87cf825908cd863
+                .addData(data);
+        }
+            geo_json_fbea643c27371c8bd87cf825908cd863_add({"features": [{"geometry": {"coordinates": [-44.3496936768728, -19.9592251150564, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cidade Nova II"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_fbea643c27371c8bd87cf825908cd863.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_fbea643c27371c8bd87cf825908cd863.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_03fbaa6b896fd62b21d6888967f2079c_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#ac5567", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_03fbaa6b896fd62b21d6888967f2079c_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_03fbaa6b896fd62b21d6888967f2079c = L.geoJson(null, {
+                onEachFeature: geo_json_03fbaa6b896fd62b21d6888967f2079c_onEachFeature,
+            
+                style: geo_json_03fbaa6b896fd62b21d6888967f2079c_styler,
+            ...{
+}
+        });
+
+        function geo_json_03fbaa6b896fd62b21d6888967f2079c_add (data) {
+            geo_json_03fbaa6b896fd62b21d6888967f2079c
+                .addData(data);
+        }
+            geo_json_03fbaa6b896fd62b21d6888967f2079c_add({"features": [{"geometry": {"coordinates": [-44.3514353038811, -19.9631005405377, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cidade Nova III"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_03fbaa6b896fd62b21d6888967f2079c.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_03fbaa6b896fd62b21d6888967f2079c.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_9ff19a412885fb5f2aab9fe294f5b4ee_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#6a5777", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_9ff19a412885fb5f2aab9fe294f5b4ee_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9ff19a412885fb5f2aab9fe294f5b4ee = L.geoJson(null, {
+                onEachFeature: geo_json_9ff19a412885fb5f2aab9fe294f5b4ee_onEachFeature,
+            
+                style: geo_json_9ff19a412885fb5f2aab9fe294f5b4ee_styler,
+            ...{
+}
+        });
+
+        function geo_json_9ff19a412885fb5f2aab9fe294f5b4ee_add (data) {
+            geo_json_9ff19a412885fb5f2aab9fe294f5b4ee
+                .addData(data);
+        }
+            geo_json_9ff19a412885fb5f2aab9fe294f5b4ee_add({"features": [{"geometry": {"coordinates": [-44.3547302277665, -19.966343315855, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cidade Nova IV"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_9ff19a412885fb5f2aab9fe294f5b4ee.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_9ff19a412885fb5f2aab9fe294f5b4ee.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_01134f0c2381587ae843c50ce4df9392_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#a155ae", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_01134f0c2381587ae843c50ce4df9392_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_01134f0c2381587ae843c50ce4df9392 = L.geoJson(null, {
+                onEachFeature: geo_json_01134f0c2381587ae843c50ce4df9392_onEachFeature,
+            
+                style: geo_json_01134f0c2381587ae843c50ce4df9392_styler,
+            ...{
+}
+        });
+
+        function geo_json_01134f0c2381587ae843c50ce4df9392_add (data) {
+            geo_json_01134f0c2381587ae843c50ce4df9392
+                .addData(data);
+        }
+            geo_json_01134f0c2381587ae843c50ce4df9392_add({"features": [{"geometry": {"coordinates": [-44.3347659144728, -19.9469151981312, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cidade Sat\u00e9lite"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_01134f0c2381587ae843c50ce4df9392.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_01134f0c2381587ae843c50ce4df9392.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_208dc0249e4d6535b259b793865d4a19_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#c27db6", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_208dc0249e4d6535b259b793865d4a19_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_208dc0249e4d6535b259b793865d4a19 = L.geoJson(null, {
+                onEachFeature: geo_json_208dc0249e4d6535b259b793865d4a19_onEachFeature,
+            
+                style: geo_json_208dc0249e4d6535b259b793865d4a19_styler,
+            ...{
+}
+        });
+
+        function geo_json_208dc0249e4d6535b259b793865d4a19_add (data) {
+            geo_json_208dc0249e4d6535b259b793865d4a19
+                .addData(data);
+        }
+            geo_json_208dc0249e4d6535b259b793865d4a19_add({"features": [{"geometry": {"coordinates": [-44.2897405130576, -19.9811102696507, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Colorado"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_208dc0249e4d6535b259b793865d4a19.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_208dc0249e4d6535b259b793865d4a19.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_353329c216d1d750311589738ab7b21e_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#789058", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_353329c216d1d750311589738ab7b21e_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_353329c216d1d750311589738ab7b21e = L.geoJson(null, {
+                onEachFeature: geo_json_353329c216d1d750311589738ab7b21e_onEachFeature,
+            
+                style: geo_json_353329c216d1d750311589738ab7b21e_styler,
+            ...{
+}
+        });
+
+        function geo_json_353329c216d1d750311589738ab7b21e_add (data) {
+            geo_json_353329c216d1d750311589738ab7b21e
+                .addData(data);
+        }
+            geo_json_353329c216d1d750311589738ab7b21e_add({"features": [{"geometry": {"coordinates": [-44.306469572237, -19.9746202927279, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Diamantina"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_353329c216d1d750311589738ab7b21e.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_353329c216d1d750311589738ab7b21e.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_a6fba92104d158707b5886b8c1a23c13_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#77866a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_a6fba92104d158707b5886b8c1a23c13_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a6fba92104d158707b5886b8c1a23c13 = L.geoJson(null, {
+                onEachFeature: geo_json_a6fba92104d158707b5886b8c1a23c13_onEachFeature,
+            
+                style: geo_json_a6fba92104d158707b5886b8c1a23c13_styler,
+            ...{
+}
+        });
+
+        function geo_json_a6fba92104d158707b5886b8c1a23c13_add (data) {
+            geo_json_a6fba92104d158707b5886b8c1a23c13
+                .addData(data);
+        }
+            geo_json_a6fba92104d158707b5886b8c1a23c13_add({"features": [{"geometry": {"coordinates": [-44.3186575179805, -19.9420397718038, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Desenvolvimento Econ\u00f4mico"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_a6fba92104d158707b5886b8c1a23c13.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_a6fba92104d158707b5886b8c1a23c13.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_d07a93d2592fb7ad50906f88249c2784_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#7c9260", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_d07a93d2592fb7ad50906f88249c2784_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d07a93d2592fb7ad50906f88249c2784 = L.geoJson(null, {
+                onEachFeature: geo_json_d07a93d2592fb7ad50906f88249c2784_onEachFeature,
+            
+                style: geo_json_d07a93d2592fb7ad50906f88249c2784_styler,
+            ...{
+}
+        });
+
+        function geo_json_d07a93d2592fb7ad50906f88249c2784_add (data) {
+            geo_json_d07a93d2592fb7ad50906f88249c2784
+                .addData(data);
+        }
+            geo_json_d07a93d2592fb7ad50906f88249c2784_add({"features": [{"geometry": {"coordinates": [-44.2883458909729, -19.9773868423637, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Eldorado"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_d07a93d2592fb7ad50906f88249c2784.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_d07a93d2592fb7ad50906f88249c2784.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_11b047819856e43eb989f0e731666082_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#b17359", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_11b047819856e43eb989f0e731666082_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_11b047819856e43eb989f0e731666082 = L.geoJson(null, {
+                onEachFeature: geo_json_11b047819856e43eb989f0e731666082_onEachFeature,
+            
+                style: geo_json_11b047819856e43eb989f0e731666082_styler,
+            ...{
+}
+        });
+
+        function geo_json_11b047819856e43eb989f0e731666082_add (data) {
+            geo_json_11b047819856e43eb989f0e731666082
+                .addData(data);
+        }
+            geo_json_11b047819856e43eb989f0e731666082_add({"features": [{"geometry": {"coordinates": [-44.3611581429301, -19.9668023810729, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Granjas Alvorada"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_11b047819856e43eb989f0e731666082.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_11b047819856e43eb989f0e731666082.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_a15a7d58c7e048d9840daeaf970a5c91_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#c55ab2", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_a15a7d58c7e048d9840daeaf970a5c91_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a15a7d58c7e048d9840daeaf970a5c91 = L.geoJson(null, {
+                onEachFeature: geo_json_a15a7d58c7e048d9840daeaf970a5c91_onEachFeature,
+            
+                style: geo_json_a15a7d58c7e048d9840daeaf970a5c91_styler,
+            ...{
+}
+        });
+
+        function geo_json_a15a7d58c7e048d9840daeaf970a5c91_add (data) {
+            geo_json_a15a7d58c7e048d9840daeaf970a5c91
+                .addData(data);
+        }
+            geo_json_a15a7d58c7e048d9840daeaf970a5c91_add({"features": [{"geometry": {"coordinates": [-44.3085664569887, -19.9691234697107, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Industrial Castelo Branco I"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_a15a7d58c7e048d9840daeaf970a5c91.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_a15a7d58c7e048d9840daeaf970a5c91.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_fce278264089223eb99159bd8441259e_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#637373", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_fce278264089223eb99159bd8441259e_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_fce278264089223eb99159bd8441259e = L.geoJson(null, {
+                onEachFeature: geo_json_fce278264089223eb99159bd8441259e_onEachFeature,
+            
+                style: geo_json_fce278264089223eb99159bd8441259e_styler,
+            ...{
+}
+        });
+
+        function geo_json_fce278264089223eb99159bd8441259e_add (data) {
+            geo_json_fce278264089223eb99159bd8441259e
+                .addData(data);
+        }
+            geo_json_fce278264089223eb99159bd8441259e_add({"features": [{"geometry": {"coordinates": [-44.3027898206403, -19.964025256154, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Industrial Castelo Branco II"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_fce278264089223eb99159bd8441259e.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_fce278264089223eb99159bd8441259e.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_8ff56d47b905b0dee990b59bc73b8dfc_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#655c75", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_8ff56d47b905b0dee990b59bc73b8dfc_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_8ff56d47b905b0dee990b59bc73b8dfc = L.geoJson(null, {
+                onEachFeature: geo_json_8ff56d47b905b0dee990b59bc73b8dfc_onEachFeature,
+            
+                style: geo_json_8ff56d47b905b0dee990b59bc73b8dfc_styler,
+            ...{
+}
+        });
+
+        function geo_json_8ff56d47b905b0dee990b59bc73b8dfc_add (data) {
+            geo_json_8ff56d47b905b0dee990b59bc73b8dfc
+                .addData(data);
+        }
+            geo_json_8ff56d47b905b0dee990b59bc73b8dfc_add({"features": [{"geometry": {"coordinates": [-44.31672740318, -19.998210147396, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Itajub\u00e1"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_8ff56d47b905b0dee990b59bc73b8dfc.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_8ff56d47b905b0dee990b59bc73b8dfc.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_a92d6f92d1434266a6274f3312100308_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#7c7271", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_a92d6f92d1434266a6274f3312100308_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a92d6f92d1434266a6274f3312100308 = L.geoJson(null, {
+                onEachFeature: geo_json_a92d6f92d1434266a6274f3312100308_onEachFeature,
+            
+                style: geo_json_a92d6f92d1434266a6274f3312100308_styler,
+            ...{
+}
+        });
+
+        function geo_json_a92d6f92d1434266a6274f3312100308_add (data) {
+            geo_json_a92d6f92d1434266a6274f3312100308
+                .addData(data);
+        }
+            geo_json_a92d6f92d1434266a6274f3312100308_add({"features": [{"geometry": {"coordinates": [-44.3967069143422, -19.9470375239018, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Jardim Leme"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_a92d6f92d1434266a6274f3312100308.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_a92d6f92d1434266a6274f3312100308.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_e9686037c9be601c838ceb39416ee8b2_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#c0ada8", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_e9686037c9be601c838ceb39416ee8b2_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e9686037c9be601c838ceb39416ee8b2 = L.geoJson(null, {
+                onEachFeature: geo_json_e9686037c9be601c838ceb39416ee8b2_onEachFeature,
+            
+                style: geo_json_e9686037c9be601c838ceb39416ee8b2_styler,
+            ...{
+}
+        });
+
+        function geo_json_e9686037c9be601c838ceb39416ee8b2_add (data) {
+            geo_json_e9686037c9be601c838ceb39416ee8b2
+                .addData(data);
+        }
+            geo_json_e9686037c9be601c838ceb39416ee8b2_add({"features": [{"geometry": {"coordinates": [-44.3249257793985, -19.9813346689977, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Jardins da Baviera"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_e9686037c9be601c838ceb39416ee8b2.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_e9686037c9be601c838ceb39416ee8b2.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_e6049c18b58e017e00bbd1600cc2e297_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#758370", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_e6049c18b58e017e00bbd1600cc2e297_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_e6049c18b58e017e00bbd1600cc2e297 = L.geoJson(null, {
+                onEachFeature: geo_json_e6049c18b58e017e00bbd1600cc2e297_onEachFeature,
+            
+                style: geo_json_e6049c18b58e017e00bbd1600cc2e297_styler,
+            ...{
+}
+        });
+
+        function geo_json_e6049c18b58e017e00bbd1600cc2e297_add (data) {
+            geo_json_e6049c18b58e017e00bbd1600cc2e297
+                .addData(data);
+        }
+            geo_json_e6049c18b58e017e00bbd1600cc2e297_add({"features": [{"geometry": {"coordinates": [-44.3970108310226, -19.9375366070711, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Jardins da Boa Vista I"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_e6049c18b58e017e00bbd1600cc2e297.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_e6049c18b58e017e00bbd1600cc2e297.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_3cdab3125015f48b9f5e47fa649f17be_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#546183", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_3cdab3125015f48b9f5e47fa649f17be_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3cdab3125015f48b9f5e47fa649f17be = L.geoJson(null, {
+                onEachFeature: geo_json_3cdab3125015f48b9f5e47fa649f17be_onEachFeature,
+            
+                style: geo_json_3cdab3125015f48b9f5e47fa649f17be_styler,
+            ...{
+}
+        });
+
+        function geo_json_3cdab3125015f48b9f5e47fa649f17be_add (data) {
+            geo_json_3cdab3125015f48b9f5e47fa649f17be
+                .addData(data);
+        }
+            geo_json_3cdab3125015f48b9f5e47fa649f17be_add({"features": [{"geometry": {"coordinates": [-44.3939628293638, -19.9406393951805, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Jardins da Boa Vista II"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_3cdab3125015f48b9f5e47fa649f17be.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_3cdab3125015f48b9f5e47fa649f17be.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_1c6d355dede14b187ed4a54073ce80c6_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#659781", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_1c6d355dede14b187ed4a54073ce80c6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1c6d355dede14b187ed4a54073ce80c6 = L.geoJson(null, {
+                onEachFeature: geo_json_1c6d355dede14b187ed4a54073ce80c6_onEachFeature,
+            
+                style: geo_json_1c6d355dede14b187ed4a54073ce80c6_styler,
+            ...{
+}
+        });
+
+        function geo_json_1c6d355dede14b187ed4a54073ce80c6_add (data) {
+            geo_json_1c6d355dede14b187ed4a54073ce80c6
+                .addData(data);
+        }
+            geo_json_1c6d355dede14b187ed4a54073ce80c6_add({"features": [{"geometry": {"coordinates": [-44.4085721710508, -19.9355166413558, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Nossa Senhora de F\u00e1tima"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_1c6d355dede14b187ed4a54073ce80c6.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1c6d355dede14b187ed4a54073ce80c6.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_5f23a9c94974973dd2e570784352f424_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8c95b0", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_5f23a9c94974973dd2e570784352f424_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_5f23a9c94974973dd2e570784352f424 = L.geoJson(null, {
+                onEachFeature: geo_json_5f23a9c94974973dd2e570784352f424_onEachFeature,
+            
+                style: geo_json_5f23a9c94974973dd2e570784352f424_styler,
+            ...{
+}
+        });
+
+        function geo_json_5f23a9c94974973dd2e570784352f424_add (data) {
+            geo_json_5f23a9c94974973dd2e570784352f424
+                .addData(data);
+        }
+            geo_json_5f23a9c94974973dd2e570784352f424_add({"features": [{"geometry": {"coordinates": [-44.3464221681491, -19.947895097856, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Nova Esperan\u00e7a"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_5f23a9c94974973dd2e570784352f424.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_5f23a9c94974973dd2e570784352f424.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_c03aeddf3219e4e9d2155a9874b797ab_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#716eb0", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_c03aeddf3219e4e9d2155a9874b797ab_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_c03aeddf3219e4e9d2155a9874b797ab = L.geoJson(null, {
+                onEachFeature: geo_json_c03aeddf3219e4e9d2155a9874b797ab_onEachFeature,
+            
+                style: geo_json_c03aeddf3219e4e9d2155a9874b797ab_styler,
+            ...{
+}
+        });
+
+        function geo_json_c03aeddf3219e4e9d2155a9874b797ab_add (data) {
+            geo_json_c03aeddf3219e4e9d2155a9874b797ab
+                .addData(data);
+        }
+            geo_json_c03aeddf3219e4e9d2155a9874b797ab_add({"features": [{"geometry": {"coordinates": [-44.3606151046485, -19.9713886243769, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Parque Alvorada"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_c03aeddf3219e4e9d2155a9874b797ab.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_c03aeddf3219e4e9d2155a9874b797ab.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_660551c7368b8410ca39dca8c50cdd21_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#579f5e", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_660551c7368b8410ca39dca8c50cdd21_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_660551c7368b8410ca39dca8c50cdd21 = L.geoJson(null, {
+                onEachFeature: geo_json_660551c7368b8410ca39dca8c50cdd21_onEachFeature,
+            
+                style: geo_json_660551c7368b8410ca39dca8c50cdd21_styler,
+            ...{
+}
+        });
+
+        function geo_json_660551c7368b8410ca39dca8c50cdd21_add (data) {
+            geo_json_660551c7368b8410ca39dca8c50cdd21
+                .addData(data);
+        }
+            geo_json_660551c7368b8410ca39dca8c50cdd21_add({"features": [{"geometry": {"coordinates": [-44.3995617076427, -19.9222368119377, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Quintas da Boa Vista"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_660551c7368b8410ca39dca8c50cdd21.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_660551c7368b8410ca39dca8c50cdd21.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_3576bb84ad22dce6f3fec34fb2ee9377_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8f76a4", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_3576bb84ad22dce6f3fec34fb2ee9377_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3576bb84ad22dce6f3fec34fb2ee9377 = L.geoJson(null, {
+                onEachFeature: geo_json_3576bb84ad22dce6f3fec34fb2ee9377_onEachFeature,
+            
+                style: geo_json_3576bb84ad22dce6f3fec34fb2ee9377_styler,
+            ...{
+}
+        });
+
+        function geo_json_3576bb84ad22dce6f3fec34fb2ee9377_add (data) {
+            geo_json_3576bb84ad22dce6f3fec34fb2ee9377
+                .addData(data);
+        }
+            geo_json_3576bb84ad22dce6f3fec34fb2ee9377_add({"features": [{"geometry": {"coordinates": [-44.3231586646117, -19.9850024191453, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Quintas Vale das Bra\u00fanas"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_3576bb84ad22dce6f3fec34fb2ee9377.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_3576bb84ad22dce6f3fec34fb2ee9377.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_6ad27ec5ddb95d15d661a808649997f8_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#5a63af", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_6ad27ec5ddb95d15d661a808649997f8_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_6ad27ec5ddb95d15d661a808649997f8 = L.geoJson(null, {
+                onEachFeature: geo_json_6ad27ec5ddb95d15d661a808649997f8_onEachFeature,
+            
+                style: geo_json_6ad27ec5ddb95d15d661a808649997f8_styler,
+            ...{
+}
+        });
+
+        function geo_json_6ad27ec5ddb95d15d661a808649997f8_add (data) {
+            geo_json_6ad27ec5ddb95d15d661a808649997f8
+                .addData(data);
+        }
+            geo_json_6ad27ec5ddb95d15d661a808649997f8_add({"features": [{"geometry": {"coordinates": [-44.2797208110216, -19.9731757416222, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Res. Coqueiro Verde"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_6ad27ec5ddb95d15d661a808649997f8.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_6ad27ec5ddb95d15d661a808649997f8.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_a8798c7cc210d44a0e51bd2dadad56ba_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#506dbf", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_a8798c7cc210d44a0e51bd2dadad56ba_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a8798c7cc210d44a0e51bd2dadad56ba = L.geoJson(null, {
+                onEachFeature: geo_json_a8798c7cc210d44a0e51bd2dadad56ba_onEachFeature,
+            
+                style: geo_json_a8798c7cc210d44a0e51bd2dadad56ba_styler,
+            ...{
+}
+        });
+
+        function geo_json_a8798c7cc210d44a0e51bd2dadad56ba_add (data) {
+            geo_json_a8798c7cc210d44a0e51bd2dadad56ba
+                .addData(data);
+        }
+            geo_json_a8798c7cc210d44a0e51bd2dadad56ba_add({"features": [{"geometry": {"coordinates": [-44.3209143148581, -19.9745153095339, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Res. Dona Francisca"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_a8798c7cc210d44a0e51bd2dadad56ba.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_a8798c7cc210d44a0e51bd2dadad56ba.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_9bd1adc87b357cf91858f63866c353b7_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#545c9a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_9bd1adc87b357cf91858f63866c353b7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9bd1adc87b357cf91858f63866c353b7 = L.geoJson(null, {
+                onEachFeature: geo_json_9bd1adc87b357cf91858f63866c353b7_onEachFeature,
+            
+                style: geo_json_9bd1adc87b357cf91858f63866c353b7_styler,
+            ...{
+}
+        });
+
+        function geo_json_9bd1adc87b357cf91858f63866c353b7_add (data) {
+            geo_json_9bd1adc87b357cf91858f63866c353b7
+                .addData(data);
+        }
+            geo_json_9bd1adc87b357cf91858f63866c353b7_add({"features": [{"geometry": {"coordinates": [-44.2882307043082, -19.9732208624432, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Santo Ant\u00f4nio"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_9bd1adc87b357cf91858f63866c353b7.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_9bd1adc87b357cf91858f63866c353b7.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_fb9056cc132db521b45e4fefd9de87e6_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#597567", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_fb9056cc132db521b45e4fefd9de87e6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_fb9056cc132db521b45e4fefd9de87e6 = L.geoJson(null, {
+                onEachFeature: geo_json_fb9056cc132db521b45e4fefd9de87e6_onEachFeature,
+            
+                style: geo_json_fb9056cc132db521b45e4fefd9de87e6_styler,
+            ...{
+}
+        });
+
+        function geo_json_fb9056cc132db521b45e4fefd9de87e6_add (data) {
+            geo_json_fb9056cc132db521b45e4fefd9de87e6
+                .addData(data);
+        }
+            geo_json_fb9056cc132db521b45e4fefd9de87e6_add({"features": [{"geometry": {"coordinates": [-44.3120577108032, -19.9788359836625, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Res. Serra Azul"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_fb9056cc132db521b45e4fefd9de87e6.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_fb9056cc132db521b45e4fefd9de87e6.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_0cc37b4d56d301ed184e9b9e05a40109_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#9f775a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_0cc37b4d56d301ed184e9b9e05a40109_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_0cc37b4d56d301ed184e9b9e05a40109 = L.geoJson(null, {
+                onEachFeature: geo_json_0cc37b4d56d301ed184e9b9e05a40109_onEachFeature,
+            
+                style: geo_json_0cc37b4d56d301ed184e9b9e05a40109_styler,
+            ...{
+}
+        });
+
+        function geo_json_0cc37b4d56d301ed184e9b9e05a40109_add (data) {
+            geo_json_0cc37b4d56d301ed184e9b9e05a40109
+                .addData(data);
+        }
+            geo_json_0cc37b4d56d301ed184e9b9e05a40109_add({"features": [{"geometry": {"coordinates": [-44.3190391476139, -19.9793422277465, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Res. Ilheus 1\u00ba Sess\u00e3o"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_0cc37b4d56d301ed184e9b9e05a40109.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_0cc37b4d56d301ed184e9b9e05a40109.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_9ae23001edacd3ee1f4468a8f4ecee6d_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8d8977", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_9ae23001edacd3ee1f4468a8f4ecee6d_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9ae23001edacd3ee1f4468a8f4ecee6d = L.geoJson(null, {
+                onEachFeature: geo_json_9ae23001edacd3ee1f4468a8f4ecee6d_onEachFeature,
+            
+                style: geo_json_9ae23001edacd3ee1f4468a8f4ecee6d_styler,
+            ...{
+}
+        });
+
+        function geo_json_9ae23001edacd3ee1f4468a8f4ecee6d_add (data) {
+            geo_json_9ae23001edacd3ee1f4468a8f4ecee6d
+                .addData(data);
+        }
+            geo_json_9ae23001edacd3ee1f4468a8f4ecee6d_add({"features": [{"geometry": {"coordinates": [-44.3306425422587, -19.9671052299589, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Residencial Villa Vern"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_9ae23001edacd3ee1f4468a8f4ecee6d.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_9ae23001edacd3ee1f4468a8f4ecee6d.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_43fb67d80c670caad20deec0c3e963e6_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#63c284", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_43fb67d80c670caad20deec0c3e963e6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_43fb67d80c670caad20deec0c3e963e6 = L.geoJson(null, {
+                onEachFeature: geo_json_43fb67d80c670caad20deec0c3e963e6_onEachFeature,
+            
+                style: geo_json_43fb67d80c670caad20deec0c3e963e6_styler,
+            ...{
+}
+        });
+
+        function geo_json_43fb67d80c670caad20deec0c3e963e6_add (data) {
+            geo_json_43fb67d80c670caad20deec0c3e963e6
+                .addData(data);
+        }
+            geo_json_43fb67d80c670caad20deec0c3e963e6_add({"features": [{"geometry": {"coordinates": [-44.296474412211, -19.9915519074965, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Samambaia N\u00facleo II"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_43fb67d80c670caad20deec0c3e963e6.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_43fb67d80c670caad20deec0c3e963e6.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_3274a9f68976e78cab55e6eb707386cd_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#96bbc4", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_3274a9f68976e78cab55e6eb707386cd_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3274a9f68976e78cab55e6eb707386cd = L.geoJson(null, {
+                onEachFeature: geo_json_3274a9f68976e78cab55e6eb707386cd_onEachFeature,
+            
+                style: geo_json_3274a9f68976e78cab55e6eb707386cd_styler,
+            ...{
+}
+        });
+
+        function geo_json_3274a9f68976e78cab55e6eb707386cd_add (data) {
+            geo_json_3274a9f68976e78cab55e6eb707386cd
+                .addData(data);
+        }
+            geo_json_3274a9f68976e78cab55e6eb707386cd_add({"features": [{"geometry": {"coordinates": [-44.3108282332737, -19.9877081922916, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Samambaia N\u00facleo III"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_3274a9f68976e78cab55e6eb707386cd.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_3274a9f68976e78cab55e6eb707386cd.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_902da73f6cbd8b2dd47eebaada9393a6_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#51888b", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_902da73f6cbd8b2dd47eebaada9393a6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_902da73f6cbd8b2dd47eebaada9393a6 = L.geoJson(null, {
+                onEachFeature: geo_json_902da73f6cbd8b2dd47eebaada9393a6_onEachFeature,
+            
+                style: geo_json_902da73f6cbd8b2dd47eebaada9393a6_styler,
+            ...{
+}
+        });
+
+        function geo_json_902da73f6cbd8b2dd47eebaada9393a6_add (data) {
+            geo_json_902da73f6cbd8b2dd47eebaada9393a6
+                .addData(data);
+        }
+            geo_json_902da73f6cbd8b2dd47eebaada9393a6_add({"features": [{"geometry": {"coordinates": [-44.3038300703734, -19.9847940330764, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Samambaia N\u00facleo IV"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_902da73f6cbd8b2dd47eebaada9393a6.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_902da73f6cbd8b2dd47eebaada9393a6.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_c73ce0c2563029a304cce408152d5114_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#64b591", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_c73ce0c2563029a304cce408152d5114_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_c73ce0c2563029a304cce408152d5114 = L.geoJson(null, {
+                onEachFeature: geo_json_c73ce0c2563029a304cce408152d5114_onEachFeature,
+            
+                style: geo_json_c73ce0c2563029a304cce408152d5114_styler,
+            ...{
+}
+        });
+
+        function geo_json_c73ce0c2563029a304cce408152d5114_add (data) {
+            geo_json_c73ce0c2563029a304cce408152d5114
+                .addData(data);
+        }
+            geo_json_c73ce0c2563029a304cce408152d5114_add({"features": [{"geometry": {"coordinates": [-44.3544072624354, -19.951763885635, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "S\u00edtio Santa Rosa"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_c73ce0c2563029a304cce408152d5114.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_c73ce0c2563029a304cce408152d5114.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_f4ac24845588d76869422be91224f42a_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#525da9", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_f4ac24845588d76869422be91224f42a_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_f4ac24845588d76869422be91224f42a = L.geoJson(null, {
+                onEachFeature: geo_json_f4ac24845588d76869422be91224f42a_onEachFeature,
+            
+                style: geo_json_f4ac24845588d76869422be91224f42a_styler,
+            ...{
+}
+        });
+
+        function geo_json_f4ac24845588d76869422be91224f42a_add (data) {
+            geo_json_f4ac24845588d76869422be91224f42a
+                .addData(data);
+        }
+            geo_json_f4ac24845588d76869422be91224f42a_add({"features": [{"geometry": {"coordinates": [-44.3705383355171, -19.9680475513935, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Senhora de F\u00e1tima"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_f4ac24845588d76869422be91224f42a.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_f4ac24845588d76869422be91224f42a.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_3f372a65145b6f490549e8eebe0d79fd_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8f72a6", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_3f372a65145b6f490549e8eebe0d79fd_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_3f372a65145b6f490549e8eebe0d79fd = L.geoJson(null, {
+                onEachFeature: geo_json_3f372a65145b6f490549e8eebe0d79fd_onEachFeature,
+            
+                style: geo_json_3f372a65145b6f490549e8eebe0d79fd_styler,
+            ...{
+}
+        });
+
+        function geo_json_3f372a65145b6f490549e8eebe0d79fd_add (data) {
+            geo_json_3f372a65145b6f490549e8eebe0d79fd
+                .addData(data);
+        }
+            geo_json_3f372a65145b6f490549e8eebe0d79fd_add({"features": [{"geometry": {"coordinates": [-44.3382296418871, -19.9619604430753, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "S\u00e3o Ger\u00f4nimo"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_3f372a65145b6f490549e8eebe0d79fd.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_3f372a65145b6f490549e8eebe0d79fd.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_a000abe987e4d5117e587b77d7095e63_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8ca55c", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_a000abe987e4d5117e587b77d7095e63_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_a000abe987e4d5117e587b77d7095e63 = L.geoJson(null, {
+                onEachFeature: geo_json_a000abe987e4d5117e587b77d7095e63_onEachFeature,
+            
+                style: geo_json_a000abe987e4d5117e587b77d7095e63_styler,
+            ...{
+}
+        });
+
+        function geo_json_a000abe987e4d5117e587b77d7095e63_add (data) {
+            geo_json_a000abe987e4d5117e587b77d7095e63
+                .addData(data);
+        }
+            geo_json_a000abe987e4d5117e587b77d7095e63_add({"features": [{"geometry": {"coordinates": [-44.3225154368356, -19.9948618639801, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Vale dos Coqueiros"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_a000abe987e4d5117e587b77d7095e63.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_a000abe987e4d5117e587b77d7095e63.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_9ba97b6a89d45eaa455fb2c3aec9458b_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#b6967d", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_9ba97b6a89d45eaa455fb2c3aec9458b_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_9ba97b6a89d45eaa455fb2c3aec9458b = L.geoJson(null, {
+                onEachFeature: geo_json_9ba97b6a89d45eaa455fb2c3aec9458b_onEachFeature,
+            
+                style: geo_json_9ba97b6a89d45eaa455fb2c3aec9458b_styler,
+            ...{
+}
+        });
+
+        function geo_json_9ba97b6a89d45eaa455fb2c3aec9458b_add (data) {
+            geo_json_9ba97b6a89d45eaa455fb2c3aec9458b
+                .addData(data);
+        }
+            geo_json_9ba97b6a89d45eaa455fb2c3aec9458b_add({"features": [{"geometry": {"coordinates": [-44.3383546232152, -19.9565507664963, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Varginha"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_9ba97b6a89d45eaa455fb2c3aec9458b.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_9ba97b6a89d45eaa455fb2c3aec9458b.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_24389a43af5d6ef7b63d14a166ac6d87_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#6a6c96", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_24389a43af5d6ef7b63d14a166ac6d87_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_24389a43af5d6ef7b63d14a166ac6d87 = L.geoJson(null, {
+                onEachFeature: geo_json_24389a43af5d6ef7b63d14a166ac6d87_onEachFeature,
+            
+                style: geo_json_24389a43af5d6ef7b63d14a166ac6d87_styler,
+            ...{
+}
+        });
+
+        function geo_json_24389a43af5d6ef7b63d14a166ac6d87_add (data) {
+            geo_json_24389a43af5d6ef7b63d14a166ac6d87
+                .addData(data);
+        }
+            geo_json_24389a43af5d6ef7b63d14a166ac6d87_add({"features": [{"geometry": {"coordinates": [-44.3278218972466, -19.9628090742943, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Veredas da Serra I"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_24389a43af5d6ef7b63d14a166ac6d87.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_24389a43af5d6ef7b63d14a166ac6d87.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_2d926e2879827c8bbe550886cefb9eb3_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#5186c3", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_2d926e2879827c8bbe550886cefb9eb3_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2d926e2879827c8bbe550886cefb9eb3 = L.geoJson(null, {
+                onEachFeature: geo_json_2d926e2879827c8bbe550886cefb9eb3_onEachFeature,
+            
+                style: geo_json_2d926e2879827c8bbe550886cefb9eb3_styler,
+            ...{
+}
+        });
+
+        function geo_json_2d926e2879827c8bbe550886cefb9eb3_add (data) {
+            geo_json_2d926e2879827c8bbe550886cefb9eb3
+                .addData(data);
+        }
+            geo_json_2d926e2879827c8bbe550886cefb9eb3_add({"features": [{"geometry": {"coordinates": [-44.3172738783105, -19.9635329629304, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Veredas da Serra II"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_2d926e2879827c8bbe550886cefb9eb3.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_2d926e2879827c8bbe550886cefb9eb3.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_b04bfea0e595047c2d4982ed15899b05_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#7c5b7e", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_b04bfea0e595047c2d4982ed15899b05_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_b04bfea0e595047c2d4982ed15899b05 = L.geoJson(null, {
+                onEachFeature: geo_json_b04bfea0e595047c2d4982ed15899b05_onEachFeature,
+            
+                style: geo_json_b04bfea0e595047c2d4982ed15899b05_styler,
+            ...{
+}
+        });
+
+        function geo_json_b04bfea0e595047c2d4982ed15899b05_add (data) {
+            geo_json_b04bfea0e595047c2d4982ed15899b05
+                .addData(data);
+        }
+            geo_json_b04bfea0e595047c2d4982ed15899b05_add({"features": [{"geometry": {"coordinates": [-44.3680164694459, -19.9751515273559, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Vila Maria Regina"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_b04bfea0e595047c2d4982ed15899b05.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_b04bfea0e595047c2d4982ed15899b05.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_ed67bbb123dcc72aac151bb4bf259d38_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#b69850", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_ed67bbb123dcc72aac151bb4bf259d38_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_ed67bbb123dcc72aac151bb4bf259d38 = L.geoJson(null, {
+                onEachFeature: geo_json_ed67bbb123dcc72aac151bb4bf259d38_onEachFeature,
+            
+                style: geo_json_ed67bbb123dcc72aac151bb4bf259d38_styler,
+            ...{
+}
+        });
+
+        function geo_json_ed67bbb123dcc72aac151bb4bf259d38_add (data) {
+            geo_json_ed67bbb123dcc72aac151bb4bf259d38
+                .addData(data);
+        }
+            geo_json_ed67bbb123dcc72aac151bb4bf259d38_add({"features": [{"geometry": {"coordinates": [-44.3736005913774, -19.9593882065653, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Condom\u00ednio Village"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_ed67bbb123dcc72aac151bb4bf259d38.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_ed67bbb123dcc72aac151bb4bf259d38.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_008798c9fb9f600a6327d76c4a416216_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#a89b9d", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_008798c9fb9f600a6327d76c4a416216_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_008798c9fb9f600a6327d76c4a416216 = L.geoJson(null, {
+                onEachFeature: geo_json_008798c9fb9f600a6327d76c4a416216_onEachFeature,
+            
+                style: geo_json_008798c9fb9f600a6327d76c4a416216_styler,
+            ...{
+}
+        });
+
+        function geo_json_008798c9fb9f600a6327d76c4a416216_add (data) {
+            geo_json_008798c9fb9f600a6327d76c4a416216
+                .addData(data);
+        }
+            geo_json_008798c9fb9f600a6327d76c4a416216_add({"features": [{"geometry": {"coordinates": [-44.2980106584363, -19.9864342833478, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Jardim Calif\u00f3rnia"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_008798c9fb9f600a6327d76c4a416216.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_008798c9fb9f600a6327d76c4a416216.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_778670da549d9fc7fa26d2e1faa2ebda_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8ba292", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_778670da549d9fc7fa26d2e1faa2ebda_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_778670da549d9fc7fa26d2e1faa2ebda = L.geoJson(null, {
+                onEachFeature: geo_json_778670da549d9fc7fa26d2e1faa2ebda_onEachFeature,
+            
+                style: geo_json_778670da549d9fc7fa26d2e1faa2ebda_styler,
+            ...{
+}
+        });
+
+        function geo_json_778670da549d9fc7fa26d2e1faa2ebda_add (data) {
+            geo_json_778670da549d9fc7fa26d2e1faa2ebda
+                .addData(data);
+        }
+            geo_json_778670da549d9fc7fa26d2e1faa2ebda_add({"features": [{"geometry": {"coordinates": [-44.3001599641268, -19.9825570614738, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Samambaia N\u00facleo I"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_778670da549d9fc7fa26d2e1faa2ebda.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_778670da549d9fc7fa26d2e1faa2ebda.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#516b77", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c = L.geoJson(null, {
+                onEachFeature: geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c_onEachFeature,
+            
+                style: geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c_styler,
+            ...{
+}
+        });
+
+        function geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c_add (data) {
+            geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c
+                .addData(data);
+        }
+            geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c_add({"features": [{"geometry": {"coordinates": [-44.3174177347513, -19.9861460359109, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Jardim do Lago"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_ba783aaf7a63c471cce00b7e2bbde5a6_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#b46793", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_ba783aaf7a63c471cce00b7e2bbde5a6_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_ba783aaf7a63c471cce00b7e2bbde5a6 = L.geoJson(null, {
+                onEachFeature: geo_json_ba783aaf7a63c471cce00b7e2bbde5a6_onEachFeature,
+            
+                style: geo_json_ba783aaf7a63c471cce00b7e2bbde5a6_styler,
+            ...{
+}
+        });
+
+        function geo_json_ba783aaf7a63c471cce00b7e2bbde5a6_add (data) {
+            geo_json_ba783aaf7a63c471cce00b7e2bbde5a6
+                .addData(data);
+        }
+            geo_json_ba783aaf7a63c471cce00b7e2bbde5a6_add({"features": [{"geometry": {"coordinates": [-44.409207916796, -19.9329860454581, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Centro de Boa Vista"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_ba783aaf7a63c471cce00b7e2bbde5a6.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_ba783aaf7a63c471cce00b7e2bbde5a6.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#a36d92", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e = L.geoJson(null, {
+                onEachFeature: geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e_onEachFeature,
+            
+                style: geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e_styler,
+            ...{
+}
+        });
+
+        function geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e_add (data) {
+            geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e
+                .addData(data);
+        }
+            geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e_add({"features": [{"geometry": {"coordinates": [-44.3336485915611, -19.971532985242, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Fazendinha Roda D\u0027\u00c1gua"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_59c8a2dd3df7da5c7ace19770b50c006_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#67a8b2", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_59c8a2dd3df7da5c7ace19770b50c006_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_59c8a2dd3df7da5c7ace19770b50c006 = L.geoJson(null, {
+                onEachFeature: geo_json_59c8a2dd3df7da5c7ace19770b50c006_onEachFeature,
+            
+                style: geo_json_59c8a2dd3df7da5c7ace19770b50c006_styler,
+            ...{
+}
+        });
+
+        function geo_json_59c8a2dd3df7da5c7ace19770b50c006_add (data) {
+            geo_json_59c8a2dd3df7da5c7ace19770b50c006
+                .addData(data);
+        }
+            geo_json_59c8a2dd3df7da5c7ace19770b50c006_add({"features": [{"geometry": {"coordinates": [-44.3221831953118, -19.9683805799173, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Cidade Sat\u00e9lite II"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_59c8a2dd3df7da5c7ace19770b50c006.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_59c8a2dd3df7da5c7ace19770b50c006.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_2e128f621eb87cb30500f94b703d364d_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#c15880", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_2e128f621eb87cb30500f94b703d364d_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2e128f621eb87cb30500f94b703d364d = L.geoJson(null, {
+                onEachFeature: geo_json_2e128f621eb87cb30500f94b703d364d_onEachFeature,
+            
+                style: geo_json_2e128f621eb87cb30500f94b703d364d_styler,
+            ...{
+}
+        });
+
+        function geo_json_2e128f621eb87cb30500f94b703d364d_add (data) {
+            geo_json_2e128f621eb87cb30500f94b703d364d
+                .addData(data);
+        }
+            geo_json_2e128f621eb87cb30500f94b703d364d_add({"features": [{"geometry": {"coordinates": [-44.4055248846153, -19.9322476470696, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "S\u00e3o Luiz Gonzaga"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_2e128f621eb87cb30500f94b703d364d.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_2e128f621eb87cb30500f94b703d364d.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_c562107ac61941191e1fc6f5f9485abf_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#669b77", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_c562107ac61941191e1fc6f5f9485abf_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_c562107ac61941191e1fc6f5f9485abf = L.geoJson(null, {
+                onEachFeature: geo_json_c562107ac61941191e1fc6f5f9485abf_onEachFeature,
+            
+                style: geo_json_c562107ac61941191e1fc6f5f9485abf_styler,
+            ...{
+}
+        });
+
+        function geo_json_c562107ac61941191e1fc6f5f9485abf_add (data) {
+            geo_json_c562107ac61941191e1fc6f5f9485abf
+                .addData(data);
+        }
+            geo_json_c562107ac61941191e1fc6f5f9485abf_add({"features": [{"geometry": {"coordinates": [-44.2899568105571, -19.9885147784108, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Horizonte"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_c562107ac61941191e1fc6f5f9485abf.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_c562107ac61941191e1fc6f5f9485abf.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_95aadcbd2ba641894fb3d7a4b9addaca_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#aa7970", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_95aadcbd2ba641894fb3d7a4b9addaca_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_95aadcbd2ba641894fb3d7a4b9addaca = L.geoJson(null, {
+                onEachFeature: geo_json_95aadcbd2ba641894fb3d7a4b9addaca_onEachFeature,
+            
+                style: geo_json_95aadcbd2ba641894fb3d7a4b9addaca_styler,
+            ...{
+}
+        });
+
+        function geo_json_95aadcbd2ba641894fb3d7a4b9addaca_add (data) {
+            geo_json_95aadcbd2ba641894fb3d7a4b9addaca
+                .addData(data);
+        }
+            geo_json_95aadcbd2ba641894fb3d7a4b9addaca_add({"features": [{"geometry": {"coordinates": [-44.2880348966112, -19.9624958142883, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "V\u00e1rgem Santo Ant\u00f4nio"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_95aadcbd2ba641894fb3d7a4b9addaca.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_95aadcbd2ba641894fb3d7a4b9addaca.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_1709f7aab7fdcb26c9146932839a66e8_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#abbe53", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_1709f7aab7fdcb26c9146932839a66e8_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_1709f7aab7fdcb26c9146932839a66e8 = L.geoJson(null, {
+                onEachFeature: geo_json_1709f7aab7fdcb26c9146932839a66e8_onEachFeature,
+            
+                style: geo_json_1709f7aab7fdcb26c9146932839a66e8_styler,
+            ...{
+}
+        });
+
+        function geo_json_1709f7aab7fdcb26c9146932839a66e8_add (data) {
+            geo_json_1709f7aab7fdcb26c9146932839a66e8
+                .addData(data);
+        }
+            geo_json_1709f7aab7fdcb26c9146932839a66e8_add({"features": [{"geometry": {"coordinates": [-44.3296583230466, -19.9539763933405, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "S\u00edtio S\u00e3o Pedro"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_1709f7aab7fdcb26c9146932839a66e8.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_1709f7aab7fdcb26c9146932839a66e8.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_d6c4c8ff4489dd16622cc2b1532dfad5_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#6dbbb5", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_d6c4c8ff4489dd16622cc2b1532dfad5_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_d6c4c8ff4489dd16622cc2b1532dfad5 = L.geoJson(null, {
+                onEachFeature: geo_json_d6c4c8ff4489dd16622cc2b1532dfad5_onEachFeature,
+            
+                style: geo_json_d6c4c8ff4489dd16622cc2b1532dfad5_styler,
+            ...{
+}
+        });
+
+        function geo_json_d6c4c8ff4489dd16622cc2b1532dfad5_add (data) {
+            geo_json_d6c4c8ff4489dd16622cc2b1532dfad5
+                .addData(data);
+        }
+            geo_json_d6c4c8ff4489dd16622cc2b1532dfad5_add({"features": [{"geometry": {"coordinates": [-44.3518326883281, -19.967579253771, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Vila Vit\u00f3ria"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_d6c4c8ff4489dd16622cc2b1532dfad5.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_d6c4c8ff4489dd16622cc2b1532dfad5.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_4def6f169b8a7df8330cc8f4b473a006_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#886f91", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_4def6f169b8a7df8330cc8f4b473a006_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4def6f169b8a7df8330cc8f4b473a006 = L.geoJson(null, {
+                onEachFeature: geo_json_4def6f169b8a7df8330cc8f4b473a006_onEachFeature,
+            
+                style: geo_json_4def6f169b8a7df8330cc8f4b473a006_styler,
+            ...{
+}
+        });
+
+        function geo_json_4def6f169b8a7df8330cc8f4b473a006_add (data) {
+            geo_json_4def6f169b8a7df8330cc8f4b473a006
+                .addData(data);
+        }
+            geo_json_4def6f169b8a7df8330cc8f4b473a006_add({"features": [{"geometry": {"coordinates": [-44.3072664668311, -19.9796932438996, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Carioca"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_4def6f169b8a7df8330cc8f4b473a006.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_4def6f169b8a7df8330cc8f4b473a006.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_85d2718f932f4bb2605b9e11f1036f6f_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#528d8c", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_85d2718f932f4bb2605b9e11f1036f6f_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_85d2718f932f4bb2605b9e11f1036f6f = L.geoJson(null, {
+                onEachFeature: geo_json_85d2718f932f4bb2605b9e11f1036f6f_onEachFeature,
+            
+                style: geo_json_85d2718f932f4bb2605b9e11f1036f6f_styler,
+            ...{
+}
+        });
+
+        function geo_json_85d2718f932f4bb2605b9e11f1036f6f_add (data) {
+            geo_json_85d2718f932f4bb2605b9e11f1036f6f
+                .addData(data);
+        }
+            geo_json_85d2718f932f4bb2605b9e11f1036f6f_add({"features": [{"geometry": {"coordinates": [-44.3146006706678, -19.9821224610841, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Res. Ilheus 2\u00ba Sess\u00e3o"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_85d2718f932f4bb2605b9e11f1036f6f.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_85d2718f932f4bb2605b9e11f1036f6f.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_4102058452bb81830e9ee0e4c82196fc_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#9ca769", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_4102058452bb81830e9ee0e4c82196fc_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_4102058452bb81830e9ee0e4c82196fc = L.geoJson(null, {
+                onEachFeature: geo_json_4102058452bb81830e9ee0e4c82196fc_onEachFeature,
+            
+                style: geo_json_4102058452bb81830e9ee0e4c82196fc_styler,
+            ...{
+}
+        });
+
+        function geo_json_4102058452bb81830e9ee0e4c82196fc_add (data) {
+            geo_json_4102058452bb81830e9ee0e4c82196fc
+                .addData(data);
+        }
+            geo_json_4102058452bb81830e9ee0e4c82196fc_add({"features": [{"geometry": {"coordinates": [-44.2826398553522, -19.9671701120027, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Usina Termoel\u00e9trica - CEMIG"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_4102058452bb81830e9ee0e4c82196fc.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_4102058452bb81830e9ee0e4c82196fc.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_082a7ab72edb8d4295ba89128195db58_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#676797", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_082a7ab72edb8d4295ba89128195db58_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_082a7ab72edb8d4295ba89128195db58 = L.geoJson(null, {
+                onEachFeature: geo_json_082a7ab72edb8d4295ba89128195db58_onEachFeature,
+            
+                style: geo_json_082a7ab72edb8d4295ba89128195db58_styler,
+            ...{
+}
+        });
+
+        function geo_json_082a7ab72edb8d4295ba89128195db58_add (data) {
+            geo_json_082a7ab72edb8d4295ba89128195db58
+                .addData(data);
+        }
+            geo_json_082a7ab72edb8d4295ba89128195db58_add({"features": [{"geometry": {"coordinates": [-44.401552913522, -19.9295367667719, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Barro Preto"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_082a7ab72edb8d4295ba89128195db58.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_082a7ab72edb8d4295ba89128195db58.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_2f404c3cfe117623cccce38f5953e8c7_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#9e7c85", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_2f404c3cfe117623cccce38f5953e8c7_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2f404c3cfe117623cccce38f5953e8c7 = L.geoJson(null, {
+                onEachFeature: geo_json_2f404c3cfe117623cccce38f5953e8c7_onEachFeature,
+            
+                style: geo_json_2f404c3cfe117623cccce38f5953e8c7_styler,
+            ...{
+}
+        });
+
+        function geo_json_2f404c3cfe117623cccce38f5953e8c7_add (data) {
+            geo_json_2f404c3cfe117623cccce38f5953e8c7
+                .addData(data);
+        }
+            geo_json_2f404c3cfe117623cccce38f5953e8c7_add({"features": [{"geometry": {"coordinates": [-44.4107342056572, -19.9322233297135, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "S\u00e3o Vicente de Paulo"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_2f404c3cfe117623cccce38f5953e8c7.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_2f404c3cfe117623cccce38f5953e8c7.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_00399832a6ad872521b8a7dfb6aa3217_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#77866a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_00399832a6ad872521b8a7dfb6aa3217_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_00399832a6ad872521b8a7dfb6aa3217 = L.geoJson(null, {
+                onEachFeature: geo_json_00399832a6ad872521b8a7dfb6aa3217_onEachFeature,
+            
+                style: geo_json_00399832a6ad872521b8a7dfb6aa3217_styler,
+            ...{
+}
+        });
+
+        function geo_json_00399832a6ad872521b8a7dfb6aa3217_add (data) {
+            geo_json_00399832a6ad872521b8a7dfb6aa3217
+                .addData(data);
+        }
+            geo_json_00399832a6ad872521b8a7dfb6aa3217_add({"features": [{"geometry": {"coordinates": [-44.3775925166194, -19.9472103562017, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Desenvolvimento Econ\u00f4mico"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_00399832a6ad872521b8a7dfb6aa3217.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_00399832a6ad872521b8a7dfb6aa3217.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_2688f1d12f153adc8759014ad9531ab9_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#8ec4a2", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_2688f1d12f153adc8759014ad9531ab9_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_2688f1d12f153adc8759014ad9531ab9 = L.geoJson(null, {
+                onEachFeature: geo_json_2688f1d12f153adc8759014ad9531ab9_onEachFeature,
+            
+                style: geo_json_2688f1d12f153adc8759014ad9531ab9_styler,
+            ...{
+}
+        });
+
+        function geo_json_2688f1d12f153adc8759014ad9531ab9_add (data) {
+            geo_json_2688f1d12f153adc8759014ad9531ab9
+                .addData(data);
+        }
+            geo_json_2688f1d12f153adc8759014ad9531ab9_add({"features": [{"geometry": {"coordinates": [-44.2902314239813, -19.9915705970117, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Condom\u00ednio Sol Nascente"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_2688f1d12f153adc8759014ad9531ab9.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_2688f1d12f153adc8759014ad9531ab9.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_42f472a34cd107985191b22e1dba5090_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#77866a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_42f472a34cd107985191b22e1dba5090_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_42f472a34cd107985191b22e1dba5090 = L.geoJson(null, {
+                onEachFeature: geo_json_42f472a34cd107985191b22e1dba5090_onEachFeature,
+            
+                style: geo_json_42f472a34cd107985191b22e1dba5090_styler,
+            ...{
+}
+        });
+
+        function geo_json_42f472a34cd107985191b22e1dba5090_add (data) {
+            geo_json_42f472a34cd107985191b22e1dba5090
+                .addData(data);
+        }
+            geo_json_42f472a34cd107985191b22e1dba5090_add({"features": [{"geometry": {"coordinates": [-44.2999487794697, -19.9745782765852, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Desenvolvimento Econ\u00f4mico"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_42f472a34cd107985191b22e1dba5090.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_42f472a34cd107985191b22e1dba5090.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_0915fe8f5213b630a602dd3217e03bdd_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#77866a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_0915fe8f5213b630a602dd3217e03bdd_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_0915fe8f5213b630a602dd3217e03bdd = L.geoJson(null, {
+                onEachFeature: geo_json_0915fe8f5213b630a602dd3217e03bdd_onEachFeature,
+            
+                style: geo_json_0915fe8f5213b630a602dd3217e03bdd_styler,
+            ...{
+}
+        });
+
+        function geo_json_0915fe8f5213b630a602dd3217e03bdd_add (data) {
+            geo_json_0915fe8f5213b630a602dd3217e03bdd
+                .addData(data);
+        }
+            geo_json_0915fe8f5213b630a602dd3217e03bdd_add({"features": [{"geometry": {"coordinates": [-44.3846980127699, -19.9461913124733, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Desenvolvimento Econ\u00f4mico"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_0915fe8f5213b630a602dd3217e03bdd.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_0915fe8f5213b630a602dd3217e03bdd.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_08e8b08be460ea4f47532adbbadeb74d_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#77866a", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_08e8b08be460ea4f47532adbbadeb74d_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_08e8b08be460ea4f47532adbbadeb74d = L.geoJson(null, {
+                onEachFeature: geo_json_08e8b08be460ea4f47532adbbadeb74d_onEachFeature,
+            
+                style: geo_json_08e8b08be460ea4f47532adbbadeb74d_styler,
+            ...{
+}
+        });
+
+        function geo_json_08e8b08be460ea4f47532adbbadeb74d_add (data) {
+            geo_json_08e8b08be460ea4f47532adbbadeb74d
+                .addData(data);
+        }
+            geo_json_08e8b08be460ea4f47532adbbadeb74d_add({"features": [{"geometry": {"coordinates": [-44.3932059793894, -19.9323859397855, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Desenvolvimento Econ\u00f4mico"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_08e8b08be460ea4f47532adbbadeb74d.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_08e8b08be460ea4f47532adbbadeb74d.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+        function geo_json_c05bad29c2f73d2491c9a5024e507b20_styler(feature) {
+            switch(feature.properties.Name) {
+                default:
+                    return {"color": "#333333", "fillColor": "#a4b997", "fillOpacity": 0.55, "weight": 1};
+            }
+        }
+
+        function geo_json_c05bad29c2f73d2491c9a5024e507b20_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_c05bad29c2f73d2491c9a5024e507b20 = L.geoJson(null, {
+                onEachFeature: geo_json_c05bad29c2f73d2491c9a5024e507b20_onEachFeature,
+            
+                style: geo_json_c05bad29c2f73d2491c9a5024e507b20_styler,
+            ...{
+}
+        });
+
+        function geo_json_c05bad29c2f73d2491c9a5024e507b20_add (data) {
+            geo_json_c05bad29c2f73d2491c9a5024e507b20
+                .addData(data);
+        }
+            geo_json_c05bad29c2f73d2491c9a5024e507b20_add({"features": [{"geometry": {"coordinates": [-44.2782909462879, -19.9838524131557, 0.0], "type": "Point"}, "properties": {"Description": "", "Name": "Francelinos"}, "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+    geo_json_c05bad29c2f73d2491c9a5024e507b20.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+    
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["Name"];
+    let aliases = ["Bairro:"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i]}</th>
+            
+            <td>${handleObject(layer.feature.properties[v])}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+    
+    return div
+    }
+    ,{
+  "sticky": true,
+  "className": "foliumtooltip",
+});
+                     
+    
+            geo_json_c05bad29c2f73d2491c9a5024e507b20.addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+        
+    
+            var layer_control_d896ccacac45a9a2e4de86bc0bd76428_layers = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_f5e5014abcb491b8719b544eb546d6ee,
+                },
+                overlays :  {
+                    "Bela Vista" : geo_json_ec04aedbc80df4e67846894dc4ea7c7a,
+                    "Cana\u00e3" : geo_json_2de430118a34706eee054d4ec0c1cb0c,
+                    "Centro" : geo_json_d43a0d72d4a4e98321276f698f8a4067,
+                    "Cidade Nova I" : geo_json_58cac903ddd3f4cd5d8f5b65759511c8,
+                    "Cidade Nova II" : geo_json_fbea643c27371c8bd87cf825908cd863,
+                    "Cidade Nova III" : geo_json_03fbaa6b896fd62b21d6888967f2079c,
+                    "Cidade Nova IV" : geo_json_9ff19a412885fb5f2aab9fe294f5b4ee,
+                    "Cidade Sat\u00e9lite" : geo_json_01134f0c2381587ae843c50ce4df9392,
+                    "Colorado" : geo_json_208dc0249e4d6535b259b793865d4a19,
+                    "Diamantina" : geo_json_353329c216d1d750311589738ab7b21e,
+                    "Desenvolvimento Econ\u00f4mico" : geo_json_08e8b08be460ea4f47532adbbadeb74d,
+                    "Eldorado" : geo_json_d07a93d2592fb7ad50906f88249c2784,
+                    "Granjas Alvorada" : geo_json_11b047819856e43eb989f0e731666082,
+                    "Industrial Castelo Branco I" : geo_json_a15a7d58c7e048d9840daeaf970a5c91,
+                    "Industrial Castelo Branco II" : geo_json_fce278264089223eb99159bd8441259e,
+                    "Itajub\u00e1" : geo_json_8ff56d47b905b0dee990b59bc73b8dfc,
+                    "Jardim Leme" : geo_json_a92d6f92d1434266a6274f3312100308,
+                    "Jardins da Baviera" : geo_json_e9686037c9be601c838ceb39416ee8b2,
+                    "Jardins da Boa Vista I" : geo_json_e6049c18b58e017e00bbd1600cc2e297,
+                    "Jardins da Boa Vista II" : geo_json_3cdab3125015f48b9f5e47fa649f17be,
+                    "Nossa Senhora de F\u00e1tima" : geo_json_1c6d355dede14b187ed4a54073ce80c6,
+                    "Nova Esperan\u00e7a" : geo_json_5f23a9c94974973dd2e570784352f424,
+                    "Parque Alvorada" : geo_json_c03aeddf3219e4e9d2155a9874b797ab,
+                    "Quintas da Boa Vista" : geo_json_660551c7368b8410ca39dca8c50cdd21,
+                    "Quintas Vale das Bra\u00fanas" : geo_json_3576bb84ad22dce6f3fec34fb2ee9377,
+                    "Res. Coqueiro Verde" : geo_json_6ad27ec5ddb95d15d661a808649997f8,
+                    "Res. Dona Francisca" : geo_json_a8798c7cc210d44a0e51bd2dadad56ba,
+                    "Santo Ant\u00f4nio" : geo_json_9bd1adc87b357cf91858f63866c353b7,
+                    "Res. Serra Azul" : geo_json_fb9056cc132db521b45e4fefd9de87e6,
+                    "Res. Ilheus 1\u00ba Sess\u00e3o" : geo_json_0cc37b4d56d301ed184e9b9e05a40109,
+                    "Residencial Villa Vern" : geo_json_9ae23001edacd3ee1f4468a8f4ecee6d,
+                    "Samambaia N\u00facleo II" : geo_json_43fb67d80c670caad20deec0c3e963e6,
+                    "Samambaia N\u00facleo III" : geo_json_3274a9f68976e78cab55e6eb707386cd,
+                    "Samambaia N\u00facleo IV" : geo_json_902da73f6cbd8b2dd47eebaada9393a6,
+                    "S\u00edtio Santa Rosa" : geo_json_c73ce0c2563029a304cce408152d5114,
+                    "Senhora de F\u00e1tima" : geo_json_f4ac24845588d76869422be91224f42a,
+                    "S\u00e3o Ger\u00f4nimo" : geo_json_3f372a65145b6f490549e8eebe0d79fd,
+                    "Vale dos Coqueiros" : geo_json_a000abe987e4d5117e587b77d7095e63,
+                    "Varginha" : geo_json_9ba97b6a89d45eaa455fb2c3aec9458b,
+                    "Veredas da Serra I" : geo_json_24389a43af5d6ef7b63d14a166ac6d87,
+                    "Veredas da Serra II" : geo_json_2d926e2879827c8bbe550886cefb9eb3,
+                    "Vila Maria Regina" : geo_json_b04bfea0e595047c2d4982ed15899b05,
+                    "Condom\u00ednio Village" : geo_json_ed67bbb123dcc72aac151bb4bf259d38,
+                    "Jardim Calif\u00f3rnia" : geo_json_008798c9fb9f600a6327d76c4a416216,
+                    "Samambaia N\u00facleo I" : geo_json_778670da549d9fc7fa26d2e1faa2ebda,
+                    "Jardim do Lago" : geo_json_2b42491a21bb7906d9c1cc7fd71c2d4c,
+                    "Centro de Boa Vista" : geo_json_ba783aaf7a63c471cce00b7e2bbde5a6,
+                    "Fazendinha Roda D\u0027\u00c1gua" : geo_json_77dffb9d9d66214a5ae85eb58e4a2c2e,
+                    "Cidade Sat\u00e9lite II" : geo_json_59c8a2dd3df7da5c7ace19770b50c006,
+                    "S\u00e3o Luiz Gonzaga" : geo_json_2e128f621eb87cb30500f94b703d364d,
+                    "Horizonte" : geo_json_c562107ac61941191e1fc6f5f9485abf,
+                    "V\u00e1rgem Santo Ant\u00f4nio" : geo_json_95aadcbd2ba641894fb3d7a4b9addaca,
+                    "S\u00edtio S\u00e3o Pedro" : geo_json_1709f7aab7fdcb26c9146932839a66e8,
+                    "Vila Vit\u00f3ria" : geo_json_d6c4c8ff4489dd16622cc2b1532dfad5,
+                    "Carioca" : geo_json_4def6f169b8a7df8330cc8f4b473a006,
+                    "Res. Ilheus 2\u00ba Sess\u00e3o" : geo_json_85d2718f932f4bb2605b9e11f1036f6f,
+                    "Usina Termoel\u00e9trica - CEMIG" : geo_json_4102058452bb81830e9ee0e4c82196fc,
+                    "Barro Preto" : geo_json_082a7ab72edb8d4295ba89128195db58,
+                    "S\u00e3o Vicente de Paulo" : geo_json_2f404c3cfe117623cccce38f5953e8c7,
+                    "Condom\u00ednio Sol Nascente" : geo_json_2688f1d12f153adc8759014ad9531ab9,
+                    "Francelinos" : geo_json_c05bad29c2f73d2491c9a5024e507b20,
+                },
+            };
+            let layer_control_d896ccacac45a9a2e4de86bc0bd76428 = L.control.layers(
+                layer_control_d896ccacac45a9a2e4de86bc0bd76428_layers.base_layers,
+                layer_control_d896ccacac45a9a2e4de86bc0bd76428_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_e9d7f0d5cf32e0316e8845bca8d3c8ba);
+
+        
+</script>
+</html>

@@ -1,0 +1,1438 @@
+{% extends "base.html" %}
+{% block title %}Página de Cadastro{% endblock %}
+{% block head_extra %}
+    <link rel="icon" href="{{ url_for('static', filename='img/fav.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Seus estilos CSS existentes aqui... */
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad); /* Degradê do login */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding-top: 20px; /* Adicionado padding superior */
+            padding-bottom: 20px; /* Adicionado padding inferior */
+            box-sizing: border-box; /* Para incluir padding no cálculo da altura */
+            color: #333; /* Cor padrão do texto */
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-top-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-top-container img {
+            max-height: 100px;
+            object-fit: contain;
+        }
+
+        h1, h2, h3 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: opacity 0.5s ease-in-out; /* Para o fade out */
+        }
+
+        .greeting-emojis {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            transition: opacity 0.5s ease-in-out; /* Para o fade out */
+        }
+
+        .greeting-emojis.desativado {
+            opacity: 0;
+            display: none !important;
+        }
+
+        .greeting-emojis span {
+            cursor: pointer;
+            opacity: 0.7;
+            transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+        }
+
+        .greeting-emojis span:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .greeting-emojis span.selecionado {
+            opacity: 1;
+            transform: scale(1.3);
+        }
+
+        .emoji-message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .emoji-message.mostrar {
+            opacity: 1;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .quick-links a {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 8px 14px;
+            text-decoration: none;
+            color: #2c3e50;
+            border: 1px solid rgba(0,0,0,0.08);
+            font-weight: 600;
+        }
+
+        .quick-links a:hover {
+            background-color: #f2f2f2;
+        }
+
+        .saudacao {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        .search-bar {
+            display: flex;
+            margin-bottom: 20px;
+        }
+
+        .search-bar input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+        }
+
+        .search-bar button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-bar button:hover {
+            background-color: #0056b3;
+        }
+
+        .add-animal-button {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-animal-button:hover {
+            background-color: #1e7e34;
+        }
+
+        #cadastro-animal-form {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: left;
+            border: 1px solid #ddd;
+            position: fixed; /* Para centralizar na tela */
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000; /* Para garantir que fique acima de outros elementos */
+            width: 90%;
+            max-width: 600px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        #cadastro-animal-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        #cadastro-animal-form input[type="text"],
+        #cadastro-animal-form input[type="date"],
+        #cadastro-animal-form input[type="email"],
+        #cadastro-animal-form select,
+        #cadastro-animal-form textarea {
+            width: calc(100% - 12px);
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        #cadastro-animal-form button[type="submit"],
+        #cadastro-animal-form button[type="button"] {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            transition: background-color 0.3s ease;
+        }
+
+        #cadastro-animal-form button[type="submit"]:hover,
+        #cadastro-animal-form button[type="button"]:hover {
+            background-color: #0056b3;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .action-buttons a, .action-buttons button {
+            display: inline-block;
+            padding: 8px 12px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .detalhes-btn {
+            background-color: #00c853;
+            color: white;
+        }
+
+        .detalhes-btn:hover {
+            background-color: #00a040;
+        }
+
+        .edit-button {
+            background-color: #ffc107;
+            color: #333;
+        }
+
+        .edit-button:hover {
+            background-color: #e0a800;
+        }
+        
+        .adocao-button {
+            background-color: #9c27b0;
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+
+        .adocao-button:hover {
+            background-color: #7b1fa2;
+        }
+
+        .delete-button {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .delete-button:hover {
+            background-color: #c82333;
+        }
+
+        .encaminhar-button {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .encaminhar-button:hover {
+            background-color: #138496;
+        }
+
+        .logout-button, .home-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .logout-button a, .home-button a {
+            display: inline-block;
+            padding: 10px 15px;
+            text-decoration: none;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            margin-right: 10px; /* / */
+        }
+
+        .logout-button a:hover, .home-button a:hover {
+            background-color: #5a6268;
+        }
+
+        .error-messages {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .error-messages p {
+            margin-bottom: 5px;
+        }
+
+        .flash-messages {
+            margin-bottom: 20px;
+        }
+
+        .flash-messages .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .flash-messages .danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .flash-messages .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        #detalhes-modal {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: center; /* Centraliza verticalmente */
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Pode ser ajustado */
+            max-width: 600px; /* Largura máxima do conteúdo */
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .close-button {
+            color: #aaa;
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-details p {
+            margin-bottom: 8px;
+            color: #555;
+            text-align: left;
+        }
+
+        .modal-details h3 {
+            text-align: left;
+            margin-top: 0;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .logo-bottom-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            opacity: 0.7;
+        }
+
+        .logo-bottom-container img {
+            max-height: 80px;
+            object-fit: contain;
+        }
+
+        /* Estilos para a seção de comunicação */
+        .communication-container {
+            margin-top: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            text-align: left;
+        }
+
+        .communication-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .chat-log {
+            height: 150px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            padding: 8px;
+            background-color: white;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .chat-log p {
+            margin: 5px 0;
+        }
+
+        .chat-input-area {
+            display: flex;
+        }
+
+        .chat-input-area input[type="text"] {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+        }
+
+        .chat-input-area button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+
+        .chat-input-area button:hover {
+            background-color: #0056b3;
+        }
+
+        .chat-widget {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: 320px;
+            max-width: calc(100vw - 40px);
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 1200;
+            display: flex;
+            flex-direction: column;
+            color: #2c3e50;
+        }
+
+        .chat-header {
+            background: #2c3e50;
+            color: #ffffff;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .chat-toggle {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .chat-body {
+            display: flex;
+            flex-direction: column;
+            max-height: 360px;
+        }
+
+        .chat-tabs {
+            display: flex;
+            border-bottom: 1px solid #eef0f2;
+            background: #f4f6f8;
+        }
+
+        .chat-tab {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .chat-tab.active {
+            background: #ffffff;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .chat-user-select {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eef0f2;
+        }
+
+        .chat-user-select select {
+            width: 100%;
+            border: 1px solid #dfe6f0;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 0.9rem;
+        }
+
+        .chat-messages {
+            padding: 12px;
+            overflow-y: auto;
+            max-height: 260px;
+            background: #f9fbfd;
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            border-bottom: 1px solid #eef0f2;
+            padding-bottom: 8px;
+        }
+
+        .chat-message:last-child {
+            border-bottom: none;
+        }
+
+        .chat-message strong {
+            display: block;
+            color: #2c3e50;
+        }
+
+        .chat-message small {
+            color: #6c757d;
+            font-size: 0.8rem;
+        }
+
+        .chat-input {
+            display: flex;
+            border-top: 1px solid #eef0f2;
+        }
+
+        .chat-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .chat-input button {
+            background: #3498db;
+            color: #ffffff;
+            border: none;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-actions {
+            display: flex;
+            gap: 8px;
+            padding: 10px 14px 0;
+        }
+
+        .chat-actions button {
+            flex: 1;
+            border: none;
+            border-radius: 6px;
+            padding: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .chat-actions button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chat-actions .chat-clear {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .chat-actions .chat-attention {
+            background: #f1c40f;
+            color: #2c3e50;
+        }
+
+        .chat-message.alert {
+            background: #fdecea;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .chat-widget.attention {
+            animation: chatPulse 0.8s ease-in-out 2;
+        }
+
+        @keyframes chatPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .chat-collapsed .chat-body {
+            display: none;
+        }
+
+        .chat-collapsed {
+            height: auto;
+        }
+    </style>
+{% endblock %}
+{% block page_intro %}
+    <div class="context-banner">
+        <div class="context-banner-card">
+            <h2>Como usar esta tela</h2>
+            <p>Cadastre o animal, reaproveite os dados do tutor pelo CPF, lance a pré-consulta temporária quando necessário e use o prontuário para acompanhar o histórico. A pré-consulta do editor fica pendente até o atendimento do veterinário.</p>
+        </div>
+    </div>
+{% endblock %}
+{% block content %}
+    <div class="logo-top-container">
+        <a href="{{ url_for('editor') }}">
+            <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="Logo do Sistema">
+        </a>
+    </div>
+    <div class="container">
+        <h1 id="greetingEditor" class="saudacao">Como Você está, {{ session['usuario_nome'].split()[0] }}?</h1>
+        <div class="greeting-emojis">
+            <span id="felizEmojiEditor" onclick="selecionarEmocaoEditor(this, 'feliz')" style="color: green;"><i class="far fa-smile"></i></span>
+            <span id="regularEmojiEditor" onclick="selecionarEmocaoEditor(this, 'regular')" style="color: orange;"><i class="far fa-meh"></i></span>
+            <span id="nervosoEmojiEditor" onclick="selecionarEmocaoEditor(this, 'nervoso')" style="color: red;"><i class="far fa-frown"></i></span>  </div>
+            <div id="emojiMensagemEditor" class="emoji-message"></div>
+            <div class="quick-links">
+                <a href="{{ url_for('agenda') }}">Agenda Compartilhada</a>
+            </div>
+    
+            <form method="GET" action="{{ url_for('editor') }}">
+                <div class="search-bar">
+                    <input type="text" name="query" id="query" placeholder="Buscar animal por nome, prontuário, CPF ou tutor">
+                    <select name="species_id">
+                        <option value="">Todas as espécies</option>
+                        {% for especie in species %}
+                            <option value="{{ especie.id }}" {% if species_filtro == especie.id|string %}selected{% endif %}>{{ especie.nome }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Buscar</button>
+                </div>
+            </form>
+            <p style="margin-top:-6px; color:#5b6470; text-align:left;">Use a busca para localizar um prontuário rapidamente. Se o tutor já existir, informe o CPF no cadastro para preencher os dados automaticamente.</p>
+    
+            <h2>Cadastrar Novo Animal</h2>
+            <p style="margin-top:-10px; color:#5b6470;">Comece pelo cadastro quando o animal ainda não existir no sistema. Depois use prontuário, adoção e agenda pelas ações da tabela.</p>
+            <a href="#" onclick="document.getElementById('cadastro-animal-form').style.display='block'" class="add-animal-button">Adicionar Animal</a>
+
+            <a href="#" onclick="document.getElementById('triagem-form').style.display='block'" class="add-animal-button" style="background-color: #28a745;">Pré-consulta do Editor</a>
+
+            <div id="triagem-form" style="display:none; border: 2px solid #28a745; padding: 15px; margin: 10px 0; border-radius: 5px;">
+                <h3>Pré-consulta do Editor</h3>
+                <p style="margin-top:-6px; color:#5b6470;">Preencha só as informações iniciais que ajudam o veterinário a começar o atendimento. Cada animal pode ter apenas uma pré-consulta pendente por vez.</p>
+                <form method="POST" action="{{ url_for('editor') }}" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="triagem" value="1">
+
+                    <label for="triagem_prontuario">Selecione o Animal:</label>
+                    <select id="triagem_prontuario" name="triagem_prontuario" required>
+                        <option value="">-- Selecione --</option>
+                        {% for animal in animais %}
+                        <option value="{{ animal.prontuario }}">{{ animal.prontuario }} - {{ animal.nome_animal }}</option>
+                        {% endfor %}
+                    </select><br><br>
+
+                    <label for="triagem_peso">Peso (kg):</label>
+                    <input type="text" id="triagem_peso" name="triagem_peso"><br><br>
+
+                    <label for="triagem_queixa">Queixa/Histórico:</label>
+                    <textarea id="triagem_queixa" name="triagem_queixa" rows="3"></textarea><br><br>
+
+                    <label for="triagem_medicamentos">Medicamentos em uso:</label>
+                    <textarea id="triagem_medicamentos" name="triagem_medicamentos" rows="2"></textarea><br><br>
+
+                    <label for="triagem_anexo_exames">Anexar Exames:</label>
+                    <input type="file" id="triagem_anexo_exames" name="triagem_anexo_exames" accept=".pdf,.jpg,.jpeg,.png"><br><br>
+
+                    <button type="submit" style="background-color: #28a745;">Salvar Pré-consulta</button>
+                    <button type="button" onclick="document.getElementById('triagem-form').style.display='none'">Cancelar</button>
+                </form>
+            </div>
+    
+            <div id="cadastro-animal-form" style="display:none;">
+                <h3>Formulário de Cadastro</h3>
+                <p style="margin-top:-8px; color:#5b6470;">Os campos do tutor podem ser completados automaticamente pela busca de CPF. Para animal sem tutor definido, use a opção "sem dono".</p>
+                <form method="POST" action="{{ url_for('editor') }}" enctype="multipart/form-data" onsubmit="return habilitarCamposTutor()">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <label for="nome_animal">Nome do Animal:</label>
+                    <input type="text" id="nome_animal" name="nome_animal"><br><br>
+    
+                    <label for="raca:">Raça:</label>
+                        <input type="text" id="raca" name="raca"><br><br>
+    
+                        <label for="sexo">Sexo:</label>
+                        <select id="sexo" name="sexo">
+                            <option value="Macho">Macho</option>
+                            <option value="Femea">Fêmea</option>
+                        </select><br><br>
+    
+                        <label for="species_id">Espécie:</label>
+                        <select id="species_id" name="species_id">
+                            {% for especie in species %}
+                                <option value="{{ especie.id }}">{{ especie.nome }}</option>
+                            {% endfor %}
+                        </select><br><br>
+    
+                        <label for="cor">Cor:</label>
+                        <input type="text" id="cor" name="cor"><br><br>
+    
+                        <label for="idade">Idade:</label>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <input type="number" id="idade" name="idade" min="0" style="width: 80px;">
+                            <select id="idade_unidade" name="idade_unidade">
+                                <option value="anos">Anos</option>
+                                <option value="meses">Meses</option>
+                            </select>
+                        </div><br><br>
+                        
+                        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px;">
+                            <label>
+                                <input type="checkbox" id="sem_dono" name="sem_dono" onchange="toggleSemDono()">
+                                <strong>Animal sem dono (achado na rua)</strong>
+                            </label>
+                        </div>
+                        
+                        <div id="campos_tutor">
+                            <label for="nome_tutor">Nome do Tutor:</label>
+                            <input type="text" id="nome_tutor" name="nome_tutor"><br><br>
+                        
+                            <label for="cpf_tutor">CPF do Tutor:</label>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <input type="text" id="cpf_tutor" name="cpf_tutor" style="flex: 1;" placeholder="Digite o CPF">
+                                <button type="button" class="buscar-tutor-btn" onclick="buscarTutor()" style="background-color: #17a2b8; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer;">
+                                    <i class="fas fa-search"></i> Buscar
+                                </button>
+                            </div>
+                            <div id="tutor-resultado" style="margin-top: 10px; padding: 10px; border-radius: 5px; display: none;"></div>
+                            <br><br>
+                        
+                            <label for="telefone_tutor">Telefone do Tutor:</label>
+                            <input type="text" id="telefone_tutor" name="telefone_tutor"><br><br>
+                        
+                            <label for="email_tutor">Email do Tutor:</label>
+                            <input type="email" id="email_tutor" name="email_tutor"><br><br>
+                        
+                            <label for="cep">CEP:</label>
+                            <input type="text" id="cep" name="cep"><br><br>
+                            <label for="estado">Estado:</label>
+                            <input type="text" id="estado" name="estado"><br><br>
+                            <label for="bairro">Bairro:</label>
+                            <input type="text" id="bairro" name="bairro"><br><br>
+                        
+                            <label for="rua">Rua:</label>
+                            <input type="text" id="rua" name="rua"><br><br>
+                        </div>
+    
+                        <label for="observacoes">Observações:</label><br>
+                        <textarea id="observacoes" name="observacoes"></textarea><br><br>
+
+                        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px;">
+                            <label><strong>Documentos do Tutor:</strong></label><br><br>
+                            <label for="documento_identidade">Documento de Identidade (RG/CPF):</label>
+                            <input type="file" id="documento_identidade" name="documento_identidade" accept=".pdf,.jpg,.jpeg,.png"><br><br>
+                            <label for="comprovante_residencia">Comprovante de Residência:</label>
+                            <input type="file" id="comprovante_residencia" name="comprovante_residencia" accept=".pdf,.jpg,.jpeg,.png"><br><br>
+                        </div>
+    
+                        <button type="submit">Salvar Animal</button>
+                        <button type="button" onclick="document.getElementById('cadastro-animal-form').style.display='none'">Cancelar</button>
+                    </form>
+                </div>
+    
+                {% if animais %}
+                    <h2>Animais Cadastrados</h2>
+                    <p style="margin-top:-10px; color:#5b6470;">Ações rápidas: <strong>Prontuário</strong> para acompanhar tudo, <strong>Editar</strong> para corrigir cadastro e <strong>Adoção</strong> para trocar o tutor atual do animal.</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prontuário</th>
+                                <th>Nome</th>
+                                <th>Raça</th>
+                                <th>Espécie</th>
+                                <th>Sexo</th>
+                                <th>Tutor</th>
+                                <th>CPF Tutor</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for animal in animais %}
+                                <tr {% if animal.status == 'obito' %}style="background-color: #e8e8e8;"{% elif animal.status == 'adotado' %}style="background-color: #e3f2fd;"{% elif animal.status == 'arquivado' %}style="background-color: #f3f4f6;"{% endif %}>
+                                    <td>
+                                        {{ animal.prontuario }}
+                                        {% if animal.status == 'obito' %}
+                                        <span style="color: #c0392b; font-weight: bold;">(Óbito)</span>
+                                        {% elif animal.status == 'adotado' %}
+                                        <span style="color: #1976d2; font-weight: bold;">(Adotado)</span>
+                                        {% elif animal.status == 'arquivado' %}
+                                        <span style="color: #4b5563; font-weight: bold;">(Arquivado)</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ animal.nome_animal }}</td>
+                                    <td>{{ animal.raca }}</td>
+                                    <td>{{ animal.especie or 'Não informado' }}</td>
+                                    <td>{{ animal.sexo }}</td>
+                                    <td>{{ animal.nome_tutor }}</td>
+                                    <td>{{ animal.cpf }}</td>
+                                    <td class="action-buttons">
+                                        {% if animal.status != 'obito' and animal.status != 'adotado' %}
+                                        <a href="{{ url_for('prontuario', prontuario=animal.prontuario) }}" class="detalhes-btn">Prontuário</a>
+                                        <a href="{{ url_for('editar_animal_page', prontuario=animal.prontuario) }}" class="edit-button">Editar</a>
+                                        <a href="{{ url_for('gerar_adocao', prontuario=animal.prontuario) }}" class="adocao-button">Adoção</a>
+                                        <a href="{{ url_for('remover_animal_rota', prontuario=animal.prontuario) }}" class="delete-button" onclick="return confirm('Deseja arquivar este animal? Os dados não serão apagados.')">Arquivar</a>
+                                        {% elif animal.status == 'adotado' %}
+                                        <a href="{{ url_for('prontuario', prontuario=animal.prontuario) }}" class="detalhes-btn">Prontuário</a>
+                                        <a href="{{ url_for('editar_animal_page', prontuario=animal.prontuario) }}" class="edit-button">Editar</a>
+                                        {% else %}
+                                        <a href="{{ url_for('prontuario', prontuario=animal.prontuario) }}" class="history-button" style="background-color: #c0392b; color: white;">Histórico</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    {% if query %}
+                        <p>Nenhum animal encontrado com a busca "{{ query }}". Revise o nome, prontuário, CPF ou tutor informado.</p>
+                    {% else %}
+                        <p>Nenhum animal cadastrado ainda. Comece pelo botão <strong>Adicionar Animal</strong>.</p>
+                    {% endif %}
+                {% endif %}
+    
+                <div id="detalhes-container" style="display:none;">
+                </div>
+            </div>
+    
+            <div id="detalhes-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close-button">&times;</span>
+                    <div class="modal-details">
+                        </div>
+                </div>
+            </div>
+    
+            <div class="home-button">
+                <a href="{{ url_for('login') }}">Home</a>
+            </div>
+            <div class="logout-button">
+                <a href="{{ url_for('login') }}">Logout</a>
+            </div>
+    
+            <div class="logo-bottom-container">
+                <img src="{{ url_for('static', filename='img/brasao_juatuba.png') }}" alt="Brasão da Prefeitura Municipal de Juatuba">
+            </div>
+    
+            
+            <div class="chat-widget chat-collapsed" id="chatWidget">
+                <div class="chat-header">
+                    <span>Chat da Equipe</span>
+                    <button class="chat-toggle" type="button" onclick="toggleChatWidget()">▲</button>
+                </div>
+                <div class="chat-body">
+                    <div class="chat-tabs">
+                        <button class="chat-tab active" type="button" data-chat="geral">Geral</button>
+                        <button class="chat-tab" type="button" data-chat="privado">Privado</button>
+                    </div>
+                    <div class="chat-user-select" id="chatUserSelect" style="display:none;">
+                        <select id="chatUserList">
+                            <option value="">Selecione um usuário...</option>
+                        </select>
+                    </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message">
+                        <strong>Sistema</strong>
+                        <small>Carregando mensagens...</small>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button type="button" class="chat-clear" id="chatClearButton" {% if session.get('usuario_tipo') != 'Administrador' %}disabled title="Somente administrador"{% endif %}>Zerar chat</button>
+                    <button type="button" class="chat-attention" id="chatAttentionButton">Chamar atenção</button>
+                </div>
+                <form class="chat-input" id="chatForm">
+                    <input type="text" id="chatInput" placeholder="Escreva uma mensagem para a equipe..." maxlength="300">
+                    <button type="submit">Enviar</button>
+                </form>
+                </div>
+            </div>
+            
+{% endblock %}
+{% block scripts %}
+            <script>
+                const greetingElementEditor = document.getElementById('greetingEditor');
+                const greetingEmojisEditor = document.querySelector('.greeting-emojis');
+                const emojiMensagemDivEditor = document.getElementById('emojiMensagemEditor');
+                const nomeEditor = "{{ session['usuario_nome'].split()[0] }}"; // Pega o primeiro nome do editor
+
+                // Define o texto inicial da saudação
+                greetingElementEditor.textContent = `Como Você está, ${nomeEditor}?`;
+
+                function selecionarEmocaoEditor(emojiElement, emocao) {
+                    let mensagem = '';
+
+                    // Remove a classe 'mostrar' de qualquer mensagem anterior
+                    emojiMensagemDivEditor.classList.remove('mostrar');
+                    emojiMensagemDivEditor.textContent = ''; // Limpa o conteúdo anterior
+
+                    if (emocao === 'feliz') {
+                        const mensagensFelizEditor = [
+                            `Que bom te ver feliz, ${nomeEditor}! Os cadastros estão em dia?`,
+                            `Excelente humor, ${nomeEditor}! Sinal de que os animais estão bem cuidados no sistema.`,
+                            `Ótimo, ${nomeEditor}! Continue com essa energia para manter tudo organizado.`,
+                            `${nomeEditor}, sua alegria contagia o sistema!`,
+                            `Com esse sorriso, ${nomeEditor}, até os relatórios ficam mais leves!`,
+                            `${nomeEditor}, a felicidade é a chave para um sistema bem gerenciado.`
+                        ];
+                        mensagem = mensagensFelizEditor[Math.floor(Math.random() * mensagensFelizEditor.length)];
+                    } else if (emocao === 'regular') {
+                        const mensagensRegularEditor = [
+                            `Olá, ${nomeEditor}. Tudo sob controle com os cadastros hoje?`,
+                            `${nomeEditor}, mantenha o ritmo! A precisão nos dados é fundamental.`,
+                            `Na normalidade, ${nomeEditor}? Continue o bom trabalho de edição.`,
+                            `${nomeEditor}, um dia de cada vez para manter o sistema atualizado.`,
+                            `Tudo certo por aí, ${nomeEditor}? Qualquer dúvida, pode perguntar.`,
+                            `${nomeEditor}, sua atenção aos detalhes faz a diferença.`
+                        ];
+                        mensagem = mensagensRegularEditor[Math.floor(Math.random() * mensagensRegularEditor.length)];
+                    } else if (emocao === 'nervoso') {
+                        const mensagensNervosoEditor = [
+                            `Calma, ${nomeEditor}. Se algo estiver errado, podemos verificar juntos.`,
+                            `${nomeEditor}, respire fundo. Problemas de cadastro acontecem.`,
+                            `${nomeEditor}, não se estresse! Vamos encontrar a melhor solução.`,
+                            `${nomeEditor}, tudo tem jeito. Qual a dificuldade de hoje?`,
+                            `Força, ${nomeEditor}! Manter a calma ajuda a resolver os problemas.`,
+                            `${nomeEditor}, se precisar de uma pausa, faça! O sistema pode esperar um pouco.`
+                        ];
+                        mensagem = mensagensNervosoEditor[Math.floor(Math.random() * mensagensNervosoEditor.length)];
+                    }
+
+                    emojiMensagemDivEditor.textContent = mensagem;
+                    // Adiciona a classe 'mostrar' imediatamente para exibir a nova mensagem
+                    emojiMensagemDivEditor.classList.add('mostrar');
+
+                    // Inicia o fade out da mensagem, emojis e saudação inicial após 10 segundos
+                    setTimeout(() => {
+                        emojiMensagemDivEditor.classList.remove('mostrar');
+                        if (greetingEmojisEditor) {
+                            greetingEmojisEditor.style.opacity = 0;
+                        }
+                        greetingElementEditor.style.opacity = 0;
+
+                        // Inicia o fade in da nova saudação "Olá, [Nome do Editor]" após a transição
+                        setTimeout(() => {
+                            greetingElementEditor.textContent = `Olá, ${nomeEditor}`;
+                            greetingElementEditor.style.opacity = 1;
+                            // Oculta os emojis completamente após a transição da saudação
+                            if (greetingEmojisEditor) {
+                                greetingEmojisEditor.style.display = 'none';
+                            }
+                        }, 500); // Tempo da transição
+                    }, 10000);
+                }
+
+                document.addEventListener('DOMContentLoaded', function() {
+                    // Alteração do título da página (mantido)
+                    document.title = "Página de Cadastro";
+
+                    const detalhesButtons = document.querySelectorAll('.detalhes-btn');
+                    const detalhesModal = document.getElementById('detalhes-modal');
+                    const modalDetailsContent = detalhesModal.querySelector('.modal-details');
+                    const closeButton = detalhesModal.querySelector('.close-button');
+
+                    detalhesButtons.forEach(button => {
+                        button.addEventListener('click', function() {
+                            const prontuario = this.getAttribute('data-prontuario');
+                            fetch(`/detalhes_animal/${prontuario}`)
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data) {
+                                        let html = `
+                                            <h3>Detalhes do Animal (Prontuário: ${data.prontuario})</h3>
+                                            <p><strong>Nome:</strong> ${data.nome_animal || 'Não informado'}</p>
+                                            <p><strong>Raça:</strong> ${data.raca || 'Não informado'}</p>
+                                            <p><strong>Sexo:</strong> ${data.sexo || 'Não informado'}</p>
+                                            <p><strong>Espécie:</strong> ${data.especie || 'Não informado'}</p>
+                                            <p><strong>Cor:</strong> ${data.cor || 'Não informado'}</p>
+                                            <p><strong>Idade:</strong> ${data.idade ? data.idade + ' ' + (data.idade_unidade || '') : 'Não informado'}</p>
+                                            <p><strong>Tutor:</strong> ${data.nome_tutor || 'Não informado'}</p>
+                                            <p><strong>CPF Tutor:</strong> ${data.cpf || 'Não informado'}</p>
+                                            <p><strong>Telefone:</strong> ${data.telefone_tutor || 'Não informado'}</p>
+                                            <p><strong>Email:</strong> ${data.email_tutor || 'Não informado'}</p>
+                                            <p><strong>CEP:</strong> ${data.cep || 'Não informado'}</p>
+                                            <p><strong>Estado:</strong> ${data.estado || 'Não informado'}</p>
+                                            <p><strong>Bairro:</strong> ${data.bairro || 'Não informado'}</p>
+                                            <p><strong>Rua:</strong> ${data.rua || 'Não informado'}</p>
+                                            <p><strong>Observações:</strong> ${data.observacoes || 'Não informado'}</p>
+                                        `;
+                                        
+                                        // Adicionar última consulta se existir
+                                        if (data.ultima_consulta) {
+                                            const uc = data.ultima_consulta;
+                                            html += `
+                                                <hr style="margin: 15px 0; border: 1px solid #ddd;">
+                                                <h4 style="color: #2c3e50; margin-top: 10px;">📋 Última Consulta</h4>
+                                                <p><strong>Data:</strong> ${uc.data_procedimento || 'Não informada'}</p>
+                                                <p><strong>Tipo:</strong> ${uc.queixa || 'Não informado'}</p>
+                                                <p><strong>Veterinário:</strong> ${uc.nome_veterinario || 'Não informado'}</p>
+                                                <p><strong>Anamnese:</strong> ${uc.anamnese || 'Nenhuma'}</p>
+                                                <p><strong>Remédios:</strong> ${uc.remedios || 'Nenhum'}</p>
+                                                <p><strong>Observações:</strong> ${uc.observacoes || 'Nenhuma'}</p>
+                                            `;
+                                        }
+                                        
+                                        modalDetailsContent.innerHTML = html;
+                                        detalhesModal.style.display = 'flex'; /* Alterado para flex para ativar a centralização */
+                                    } else {
+                                        modalDetailsContent.innerHTML = '<p>Erro ao carregar detalhes.</p>';
+                                        detalhesModal.style.display = 'flex'; /* Alterado para flex */
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Erro ao buscar detalhes do animal:', error);
+                                    modalDetailsContent.innerHTML = '<p>Erro ao buscar detalhes.</p>';
+                                    detalhesModal.style.display = 'flex'; /* Alterado para flex */
+                                });
+                        });
+                    });
+
+                    closeButton.addEventListener('click', function() {
+                        detalhesModal.style.display = 'none';
+                    });
+
+                    window.addEventListener('click', function(event) {
+                        if (event.target === detalhesModal) {
+                            detalhesModal.style.display = 'none';
+                        }
+                    });
+                });
+            </script>
+            <script>
+                const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+                const chatWidget = document.getElementById('chatWidget');
+                const chatMessages = document.getElementById('chatMessages');
+                const chatForm = document.getElementById('chatForm');
+                const chatInput = document.getElementById('chatInput');
+                const chatClearButton = document.getElementById('chatClearButton');
+                const chatAttentionButton = document.getElementById('chatAttentionButton');
+                const chatTabs = Array.from(document.querySelectorAll('.chat-tab'));
+                const chatUserSelect = document.getElementById('chatUserSelect');
+                const chatUserList = document.getElementById('chatUserList');
+                let chatInterval = null;
+                let chatModo = 'geral';
+                let chatPrivadoId = '';
+                let lastAlertId = null;
+
+                function toggleSemDono() {
+                    const semDono = document.getElementById('sem_dono').checked;
+                    const camposTutor = document.getElementById('campos_tutor');
+                    const nomeTutor = document.getElementById('nome_tutor');
+                    const cpfTutor = document.getElementById('cpf_tutor');
+                    const telefoneTutor = document.getElementById('telefone_tutor');
+                    const emailTutor = document.getElementById('email_tutor');
+                    const cep = document.getElementById('cep');
+                    const estado = document.getElementById('estado');
+                    const bairro = document.getElementById('bairro');
+                    const rua = document.getElementById('rua');
+                    
+                    if (semDono) {
+                        // Preenche automaticamente os dados
+                        nomeTutor.value = 'Sem Dono';
+                        cpfTutor.value = '11111111111';
+                        telefoneTutor.value = '(31) 3535-9659';
+                        emailTutor.value = 'sem@email.com';
+                        cep.value = '35675-000';
+                        estado.value = 'MG';
+                        bairro.value = 'Distrito Industrial';
+                        rua.value = 'Rua 050 A MG, Juatuba';
+                        
+                        // Desabilita os campos
+                        const inputs = camposTutor.querySelectorAll('input');
+                        inputs.forEach(input => input.disabled = true);
+                    } else {
+                        // Limpa os campos
+                        nomeTutor.value = '';
+                        cpfTutor.value = '';
+                        telefoneTutor.value = '';
+                        emailTutor.value = '';
+                        cep.value = '';
+                        estado.value = '';
+                        bairro.value = '';
+                        rua.value = '';
+                        
+                        // Habilita os campos
+                        const inputs = camposTutor.querySelectorAll('input');
+                        inputs.forEach(input => input.disabled = false);
+                    }
+                }
+                
+                function habilitarCamposTutor() {
+                    // Habilita os campos desabilitados antes de enviar o formulário
+                    const camposTutor = document.getElementById('campos_tutor');
+                    if (camposTutor) {
+                        const inputs = camposTutor.querySelectorAll('input');
+                        inputs.forEach(input => input.disabled = false);
+                    }
+                    return true;
+                }
+
+                // Inicializa o formulário de cadastro ao carregar
+                document.addEventListener('DOMContentLoaded', function() {
+                    toggleSemDono();
+                });
+
+                function toggleChatWidget() {
+                    chatWidget.classList.toggle('chat-collapsed');
+                    const toggleButton = chatWidget.querySelector('.chat-toggle');
+                    toggleButton.textContent = chatWidget.classList.contains('chat-collapsed') ? '▲' : '▼';
+                    if (!chatWidget.classList.contains('chat-collapsed')) {
+                        carregarChatAtual();
+                        if (!chatInterval) {
+                            chatInterval = setInterval(carregarChatAtual, 8000);
+                        }
+                    }
+                }
+
+                function renderMensagens(mensagens) {
+                    if (!mensagens.length) {
+                        chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Nenhuma mensagem ainda.</small></div>';
+                        return;
+                    }
+                    let maiorAlerta = lastAlertId;
+                    chatMessages.innerHTML = mensagens.map(msg => {
+                        if (msg.is_alert && (maiorAlerta === null || msg.id > maiorAlerta)) {
+                            maiorAlerta = msg.id;
+                        }
+                        const classe = msg.is_alert ? 'chat-message alert' : 'chat-message';
+                        return `
+                            <div class="${classe}">
+                                <strong>${msg.usuario_nome || 'Usuário'}</strong>
+                                <small>${new Date(msg.criado_em).toLocaleString('pt-BR')} • ${msg.usuario_tipo || ''}</small>
+                                <div>${msg.mensagem}</div>
+                            </div>
+                        `;
+                    }).join('');
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    if (maiorAlerta !== null && maiorAlerta !== lastAlertId) {
+                        lastAlertId = maiorAlerta;
+                        chatWidget.classList.add('attention');
+                        setTimeout(() => chatWidget.classList.remove('attention'), 1600);
+                    }
+                }
+
+                async function carregarChatAtual() {
+                    try {
+                        const endpoint = chatModo === 'geral'
+                            ? '/chat/geral'
+                            : (chatPrivadoId ? `/chat/privado/${chatPrivadoId}` : null);
+                        if (!endpoint) {
+                            chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Selecione um usuário.</small></div>';
+                            return;
+                        }
+                        const resposta = await fetch(endpoint);
+                        if (!resposta.ok) throw new Error('Erro ao buscar mensagens');
+                        const mensagens = await resposta.json();
+                        renderMensagens(mensagens);
+                    } catch (error) {
+                        chatMessages.innerHTML = '<div class="chat-message"><strong>Sistema</strong><small>Erro ao carregar mensagens.</small></div>';
+                    }
+                }
+
+                async function carregarUsuarios() {
+                    try {
+                        const resposta = await fetch('/chat/usuarios');
+                        if (!resposta.ok) throw new Error('Erro ao buscar usuários');
+                        const usuarios = await resposta.json();
+                        chatUserList.innerHTML = '<option value="">Selecione um usuário...</option>' +
+                            usuarios.map(user => `<option value="${user.id}">${user.nome_completo_pessoa || 'Usuário'} (${user.tipo || ''})</option>`).join('');
+                    } catch (error) {
+                        chatUserList.innerHTML = '<option value="">Erro ao carregar usuários</option>';
+                    }
+                }
+
+                chatTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        chatTabs.forEach(btn => btn.classList.remove('active'));
+                        tab.classList.add('active');
+                        chatModo = tab.dataset.chat;
+                        chatInput.placeholder = chatModo === 'geral'
+                            ? 'Escreva uma mensagem para a equipe...'
+                            : 'Escreva uma mensagem privada...';
+                        chatUserSelect.style.display = chatModo === 'privado' ? 'block' : 'none';
+                        if (chatModo === 'privado') {
+                            carregarUsuarios();
+                        }
+                        carregarChatAtual();
+                    });
+                });
+
+                chatUserList.addEventListener('change', () => {
+                    chatPrivadoId = chatUserList.value;
+                    carregarChatAtual();
+                });
+
+                if (chatForm) {
+                    chatForm.addEventListener('submit', async function(event) {
+                        event.preventDefault();
+                        const mensagem = chatInput.value.trim();
+                        if (!mensagem) return;
+                        try {
+                            const endpoint = chatModo === 'geral'
+                                ? '/chat/geral'
+                                : (chatPrivadoId ? `/chat/privado/${chatPrivadoId}` : null);
+                            if (!endpoint) {
+                                return;
+                            }
+                            await fetch(endpoint, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': csrfToken
+                                },
+                                body: JSON.stringify({ mensagem })
+                            });
+                            chatInput.value = '';
+                            carregarChatAtual();
+                        } catch (error) {
+                            console.error(error);
+                        }
+                    });
+                }
+
+                if (chatAttentionButton) {
+                    chatAttentionButton.addEventListener('click', async function() {
+                        try {
+                            await fetch('/chat/geral/atencao', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': csrfToken
+                                },
+                                body: JSON.stringify({})
+                            });
+                            carregarChatAtual();
+                        } catch (error) {
+                            console.error(error);
+                        }
+                    });
+                }
+
+                if (chatClearButton) {
+                    chatClearButton.addEventListener('click', async function() {
+                        if (chatClearButton.disabled) {
+                            return;
+                        }
+                        if (!confirm('Tem certeza que deseja zerar o chat da equipe?')) {
+                            return;
+                        }
+                        try {
+                            await fetch('/chat/geral/limpar', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRFToken': csrfToken
+                                },
+                                body: JSON.stringify({})
+                            });
+                            carregarChatAtual();
+                        } catch (error) {
+                            console.error(error);
+                        }
+                    });
+                }
+
+                toggleChatWidget();
+            </script>
+            
+            <script>
+            // Função para formatar CPF (xxx.xxx.xxx-xx)
+            function formatarCPF(cpf) {
+                // Remove tudo que não é número
+                cpf = cpf.replace(/\D/g, '');
+                
+                // Limita a 11 dígitos
+                cpf = cpf.substring(0, 11);
+                
+                // Aplica a formatação
+                if (cpf.length > 9) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+                } else if (cpf.length > 6) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})(\d{3})?/, '$1.$2.$3');
+                } else if (cpf.length > 3) {
+                    cpf = cpf.replace(/(\d{3})(\d{3})?/, '$1.$2');
+                }
+                
+                return cpf;
+            }
+            
+            // Função para buscar tutor por CPF
+            async function buscarTutor() {
+                const cpfInput = document.getElementById('cpf_tutor');
+                // Remove formatação antes de buscar
+                const cpf = cpfInput.value.trim().replace(/\D/g, '');
+                const resultadoDiv = document.getElementById('tutor-resultado');
+                
+                if (!cpf) {
+                    resultadoDiv.style.display = 'block';
+                    resultadoDiv.style.backgroundColor = '#f8d7da';
+                    resultadoDiv.style.color = '#721c24';
+                    resultadoDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> Por favor, digite um CPF para buscar.';
+                    return;
+                }
+                
+                // Mostrar loading
+                resultadoDiv.style.display = 'block';
+                resultadoDiv.style.backgroundColor = '#fff3cd';
+                resultadoDiv.style.color = '#856404';
+                resultadoDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Buscando tutor...';
+                
+                try {
+                    const response = await fetch('/api/tutor/buscar?cpf=' + encodeURIComponent(cpf));
+                    const data = await response.json();
+                    
+                    if (data.encontrado) {
+                        // Preencher os campos do tutor
+                        document.getElementById('nome_tutor').value = data.nome_tutor || '';
+                        document.getElementById('telefone_tutor').value = data.telefone_tutor || '';
+                        document.getElementById('email_tutor').value = data.email_tutor || '';
+                        document.getElementById('cep').value = data.cep || '';
+                        document.getElementById('estado').value = data.estado || '';
+                        document.getElementById('bairro').value = data.bairro || '';
+                        document.getElementById('rua').value = data.rua || '';
+                        document.getElementById('observacoes').value = data.observacoes || '';
+                        
+                        resultadoDiv.style.backgroundColor = '#d4edda';
+                        resultadoDiv.style.color = '#155724';
+                        resultadoDiv.innerHTML = '<i class="fas fa-check-circle"></i> Tutor encontrado! Dados preenchidos automaticamente.';
+                    } else {
+                        resultadoDiv.style.backgroundColor = '#f8d7da';
+                        resultadoDiv.style.color = '#721c24';
+                        resultadoDiv.innerHTML = '<i class="fas fa-info-circle"></i> Tutor não encontrado. Cadastre os dados manualmente.';
+                    }
+                } catch (error) {
+                    console.error('Erro ao buscar tutor:', error);
+                    resultadoDiv.style.backgroundColor = '#f8d7da';
+                    resultadoDiv.style.color = '#721c24';
+                    resultadoDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Erro ao buscar tutor. Tente novamente.';
+                }
+            }
+            
+            // Permitir buscar ao pressionar Enter no campo CPF
+            document.addEventListener('DOMContentLoaded', function() {
+                const cpfInput = document.getElementById('cpf_tutor');
+                if (cpfInput) {
+                    // Formatar CPF automaticamente ao digitar
+                    cpfInput.addEventListener('input', function(e) {
+                        let value = e.target.value;
+                        e.target.value = formatarCPF(value);
+                    });
+                    
+                    // Buscar ao pressionar Enter
+                    cpfInput.addEventListener('keypress', function(e) {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            buscarTutor();
+                        }
+                    });
+                }
+            });
+            </script>
+{% endblock %}

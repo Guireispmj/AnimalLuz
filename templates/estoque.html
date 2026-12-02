@@ -1,0 +1,336 @@
+{% extends "base.html" %}
+{% block title %}Estoque e Aplicações{% endblock %}
+{% block head_extra %}
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        .layout {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            margin-bottom: 20px;
+        }
+
+        h1, h2, h3 {
+            margin-top: 0;
+        }
+
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .actions-bar a {
+            background: #ffffff;
+            color: #34495e;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+
+        .actions-bar a:hover {
+            transform: translateY(-1px);
+        }
+
+        form label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #dfe6f0;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 70px;
+        }
+
+        button {
+            background: #3498db;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        button:hover {
+            background: #2c82c9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ecf0f3;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f9fbfd;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffeeba;
+            padding: 12px;
+            border-radius: 10px;
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .grid-two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .empty-state {
+            margin: 0;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="layout">
+        <div class="panel">
+            <h1>Central de Estoque e Aplicações</h1>
+            <p>Olá, {{ nome_usuario }}! Controle entradas, saídas e vincule aplicações aos prontuários.</p>
+            <div class="actions-bar">
+                <a href="{{ url_for('agenda') }}">Agenda Compartilhada</a>
+                <a href="{{ url_for('relatorios') }}">Relatórios Operacionais</a>
+                <a href="{{ url_for('veterinario') }}">Painel do Veterinário</a>
+                <a href="{{ url_for('editor') }}">Painel do Editor</a>
+            </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            {% for item in alertas %}
+                <div class="alert">
+                    ⚠️ Estoque crítico: {{ item.nome }} ({{ item.quantidade_atual|round(2) }} {{ item.unidade }})
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="grid-two">
+            <div class="panel">
+                <h2>Novo Item</h2>
+                <form method="POST" action="{{ url_for('estoque') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="form_tipo" value="novo_item">
+                    <label for="nome_item">Nome</label>
+                    <input type="text" id="nome_item" name="nome_item" placeholder="Ex.: Antipulgas X" required>
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" placeholder="Detalhes do fornecedor, lote..."></textarea>
+                    <label for="unidade_base_id">Unidade base</label>
+                    <select id="unidade_base_id" name="unidade_base_id" required>
+                        <option value="">Selecione</option>
+                        {% for unidade in unidades %}
+                            <option value="{{ unidade.id }}">{{ unidade.nome }} ({{ unidade.codigo }})</option>
+                        {% endfor %}
+                    </select>
+                    <label for="embalagem_nome">Embalagem (opcional)</label>
+                    <input type="text" id="embalagem_nome" name="embalagem_nome" placeholder="Ex.: frasco, caixa">
+                    <label for="embalagem_conteudo">Conteúdo da embalagem (na unidade base)</label>
+                    <input type="number" step="0.01" id="embalagem_conteudo" name="embalagem_conteudo" placeholder="Ex.: 100">
+                    <label for="quantidade_inicial">Quantidade inicial</label>
+                    <input type="number" step="0.01" id="quantidade_inicial" name="quantidade_inicial" value="0">
+                    <label for="quantidade_minima">Quantidade mínima</label>
+                    <input type="number" step="0.01" id="quantidade_minima" name="quantidade_minima" value="0">
+                    <button type="submit">Cadastrar Item</button>
+                </form>
+            </div>
+            <div class="panel">
+                <h2>Movimentação</h2>
+                <form method="POST" action="{{ url_for('estoque') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" name="form_tipo" value="movimento">
+                    <label for="item_id">Item</label>
+                    <select id="item_id" name="item_id" required>
+                        <option value="">Selecione</option>
+                        {% for item in itens %}
+                            <option value="{{ item.id }}"
+                                    data-unidade="{{ item.unidade_codigo }}"
+                                    data-unidade-nome="{{ item.unidade_nome }}"
+                                    data-permite-decimal="{{ item.permite_decimal if item.permite_decimal is not none else 1 }}"
+                                    data-estoque="{{ item.quantidade_atual }}"
+                                    data-embalagem="{{ item.embalagem_nome or '' }}"
+                                    data-embalagem-conteudo="{{ item.fator_conversao or '' }}">
+                                {{ item.nome }} ({{ item.quantidade_atual|round(2) }} {{ item.unidade_codigo or 'un' }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <div id="estoque-info" style="margin:10px 0;color:#2c3e50;font-weight:600;"></div>
+                    <label for="tipo_movimento">Tipo</label>
+                    <select id="tipo_movimento" name="tipo_movimento" required>
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                    </select>
+                    <label for="modo_lancamento">Lançar em</label>
+                    <select id="modo_lancamento" name="modo_lancamento" required>
+                        <option value="base">Unidade base</option>
+                        <option value="embalagem">Embalagem</option>
+                    </select>
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" step="0.01" id="quantidade" name="quantidade" required>
+                    <label for="prontuario_relacionado">Prontuário (opcional)</label>
+                    <input type="text" id="prontuario_relacionado" name="prontuario_relacionado" placeholder="Vincule ao animal">
+                    <label for="observacao">Observação</label>
+                    <textarea id="observacao" name="observacao" placeholder="Motivo, lote, prescrição..."></textarea>
+                    <button type="submit">Registrar Movimentação</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Itens em Estoque</h2>
+            {% if itens %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Descrição</th>
+                            <th>Quantidade</th>
+                            <th>Mínimo</th>
+                            <th>Atualizado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in itens %}
+                            <tr {% if item.quantidade_atual <= item.quantidade_minima %}style="background:#fff5f5;"{% endif %}>
+                                <td>{{ item.nome }}</td>
+                                <td>{{ item.descricao or '-' }}</td>
+                                <td>{{ item.quantidade_atual|round(2) }} {{ item.unidade_codigo or 'un' }}</td>
+                                <td>{{ item.quantidade_minima|round(2) }} {{ item.unidade_codigo or 'un' }}</td>
+                                <td>{{ item.atualizado_em }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-state">Nenhum item cadastrado.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Últimas movimentações</h2>
+            {% if movimentos %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Item</th>
+                            <th>Tipo</th>
+                            <th>Quantidade</th>
+                            <th>Responsável</th>
+                            <th>Prontuário</th>
+                            <th>Observação</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for mov in movimentos %}
+                            <tr>
+                                <td>{{ mov.criado_em }}</td>
+                                <td>{{ mov.item_nome }}</td>
+                                <td>{{ mov.tipo|capitalize }}</td>
+                                <td>{{ mov.quantidade }} {{ mov.unidade_codigo or '' }}</td>
+                                <td>{{ mov.responsavel_nome or '—' }}</td>
+                                <td>{{ mov.prontuario_animal or '—' }}</td>
+                                <td>{{ mov.observacao or '—' }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-state">Nenhuma movimentação recente.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+{% block scripts %}
+    <script>
+        const itemSelect = document.getElementById('item_id');
+        const modoLancamento = document.getElementById('modo_lancamento');
+        const estoqueInfo = document.getElementById('estoque-info');
+        const quantidadeInput = document.getElementById('quantidade');
+
+        function atualizarInfoItem() {
+            const option = itemSelect.options[itemSelect.selectedIndex];
+            if (!option || !option.value) {
+                estoqueInfo.textContent = '';
+                modoLancamento.value = 'base';
+                modoLancamento.disabled = true;
+                quantidadeInput.step = '0.01';
+                return;
+            }
+            const unidade = option.getAttribute('data-unidade') || 'un';
+            const unidadeNome = option.getAttribute('data-unidade-nome') || '';
+            const permiteDecimal = option.getAttribute('data-permite-decimal') === '1';
+            const estoque = option.getAttribute('data-estoque') || '0';
+            const embalagem = option.getAttribute('data-embalagem');
+            const embalagemConteudo = option.getAttribute('data-embalagem-conteudo');
+            estoqueInfo.textContent = `Unidade base: ${unidadeNome || unidade} • Estoque atual: ${Number(estoque).toFixed(2)} ${unidade}`;
+            quantidadeInput.step = permiteDecimal ? '0.01' : '1';
+            if (embalagem && embalagemConteudo) {
+                modoLancamento.disabled = false;
+                const rotulo = `Embalagem (${embalagem} • ${embalagemConteudo} ${unidade})`;
+                modoLancamento.options[1].textContent = rotulo;
+            } else {
+                modoLancamento.value = 'base';
+                modoLancamento.disabled = true;
+            }
+        }
+
+        function atualizarPasso() {
+            if (modoLancamento.value === 'embalagem') {
+                quantidadeInput.step = '1';
+            }
+        }
+
+        if (itemSelect) {
+            itemSelect.addEventListener('change', atualizarInfoItem);
+            modoLancamento.addEventListener('change', atualizarPasso);
+            atualizarInfoItem();
+        }
+    </script>
+{% endblock %}

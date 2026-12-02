@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Relatórios Operacionais{% endblock %}
+{% block head_extra %}
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            margin: 0;
+            padding: 25px;
+            color: #2c3e50;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+            margin-bottom: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: #f6f9fc;
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid #e3e8f1;
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #7f8c8d;
+        }
+
+        .card p {
+            margin: 5px 0 0 0;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #edf1f6;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #f9fbfd;
+        }
+
+        .actions a {
+            margin-right: 8px;
+            text-decoration: none;
+            color: #2c3e50;
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+    </style>
+{% endblock %}
+{% block content %}
+    <div class="wrapper">
+        <div class="panel">
+            <h1>Relatórios Operacionais</h1>
+            <p>Visão executiva para {{ nome_usuario }}</p>
+            <div class="actions">
+                <a href="{{ url_for('agenda') }}">Agenda</a>
+                <a href="{{ url_for('veterinario') }}">Painel Veterinário</a>
+                <a href="{{ url_for('editor') }}">Painel Editor</a>
+            </div>
+        </div>
+
+        <div class="panel cards">
+            <div class="card">
+                <h3>Animais Cadastrados</h3>
+                <p>{{ total_animais }}</p>
+            </div>
+            <div class="card">
+                <h3>Consultas Registradas</h3>
+                <p>{{ total_consultas }}</p>
+            </div>
+            <div class="card">
+                <h3>Aplicações Registradas</h3>
+                <p>{{ total_aplicacoes }}</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Status de Castração</h2>
+            {% if castracao_stats %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Status</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for linha in castracao_stats %}
+                            <tr>
+                                <td>{{ linha.castracao }}</td>
+                                <td>{{ linha.quantidade }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Nenhum dado registrado ainda.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Espécies mais atendidas</h2>
+            {% if especies %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Espécie</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for especie in especies %}
+                            <tr>
+                                <td>{{ especie.especie or 'Não informado' }}</td>
+                                <td>{{ especie.quantidade }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Nenhuma espécie cadastrada.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Atendimentos por espécie</h2>
+            {% if atendimentos_por_especie %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Espécie</th>
+                            <th>Quantidade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for especie in atendimentos_por_especie %}
+                            <tr>
+                                <td>{{ especie.especie }}</td>
+                                <td>{{ especie.quantidade }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Nenhum atendimento registrado.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Consultas por mês</h2>
+            {% if consultas_por_mes %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mês</th>
+                            <th>Consultas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for linha in consultas_por_mes %}
+                            <tr>
+                                <td>{{ linha.mes }}</td>
+                                <td>{{ linha.quantidade }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Sem registros recentes.</p>
+            {% endif %}
+        </div>
+
+        <div class="panel">
+            <h2>Eventos por tipo</h2>
+            {% if eventos_por_tipo %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tipo</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for evento in eventos_por_tipo %}
+                            <tr>
+                                <td>{{ evento.tipo_evento }}</td>
+                                <td>{{ evento.quantidade }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p>Nenhum evento planejado.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

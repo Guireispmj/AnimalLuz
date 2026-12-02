@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Termos de Consentimento - AnimalLuz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .page-content {
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .logo img {
+            width: 80px;
+            height: auto;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        
+        .termo-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #28a745;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+        }
+        
+        .termo-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .termo-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .termo-card p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .termo-card .animal-name {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+        
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #667eea;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #999;
+            font-size: 0.8rem;
+        }
+        
+        .error-box {
+            background: #f8d7da;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-content">
+        <div class="container">
+            <div class="logo">
+                <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="AnimalLuz">
+            </div>
+            
+            <h1>🐾 Termo de Consentimento</h1>
+            <p class="subtitle">Prefeitura de Juatuba - Clínica Veterinária</p>
+            
+            <div id="loadingSection" class="loading">
+                Verificando termos pendentes...
+            </div>
+            
+            <div id="contentSection" style="display: none;">
+                <!-- Conteúdo será inserido via JavaScript -->
+            </div>
+            
+            <div class="footer">
+                <p>Sistema AnimalLuz</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Verificar se tem prontuário na URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const prontuario = urlParams.get('prontuario');
+        
+        if (prontuario) {
+            // Tem prontuário - buscar o termo diretamente
+            buscarTermoPorProntuario(prontuario);
+        } else {
+            // Sem prontuário - verificar se tem termos pendentes via API
+            verificarTermosPendentes();
+        }
+        
+        function buscarTermoPorProntuario(prontuario) {
+            fetch('/api/gerador/termos_pendentes?prontuario=' + prontuario)
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('loadingSection').style.display = 'none';
+                    
+                    if (data.termos && data.termos.length > 0) {
+                        mostrarTermo(data.termos[0]);
+                    } else {
+                        mostrarErro('Nenhum termo de eutanásia pendente para este prontuário.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                    mostrarErro('Erro ao buscar termo. Tente novamente.');
+                });
+        }
+        
+        function verificarTermosPendentes() {
+            // Se não tem prontuário, mostra mensagem para o veterinário gerar o link
+            document.getElementById('loadingSection').style.display = 'none';
+            document.getElementById('contentSection').style.display = 'block';
+            document.getElementById('contentSection').innerHTML = `
+                <div class="error-box">
+                    <h3>Aguarde...</h3>
+                    <p>Peça ao veterinário para gerar o link do termo de consentimento.</p>
+                    <p style="margin-top: 15px; font-size: 0.85rem;">
+                        O veterinário deve clicar em "Gerar Termo para Tutor" na tela de atendimento.
+                    </p>
+                </div>
+            `;
+        }
+        
+        function mostrarTermo(termo) {
+            document.getElementById('contentSection').style.display = 'block';
+            document.getElementById('contentSection').innerHTML = `
+                <a href="/gerador/termo/${termo.tipo}?prontuario=${termo.prontuario}" class="termo-card">
+                    <h3>📋 ${termo.descricao}</h3>
+                    <p><span class="animal-name">${termo.nome_animal}</span></p>
+                    <p>Espécie: ${termo.especie || 'Não informada'}</p>
+                    <p>Raça: ${termo.raca || 'Não informada'}</p>
+                    <p>Tutor: ${termo.nome_tutor || 'Não informado'}</p>
+                    <p style="margin-top: 15px; color: #28a745; font-weight: bold;">→ Toque aqui para preencher o termo</p>
+                </a>
+            `;
+        }
+        
+        function mostrarErro(mensagem) {
+            document.getElementById('contentSection').style.display = 'block';
+            document.getElementById('contentSection').innerHTML = `
+                <div class="error-box">
+                    <h3>Ops!</h3>
+                    <p>${mensagem}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

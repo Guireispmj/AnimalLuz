@@ -1,0 +1,626 @@
+{% extends "base.html" %}
+{% block title %}Painel do Leitor{% endblock %}
+{% block head_extra %}
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        .page-scroll {
+            background: linear-gradient(135deg, #1f4e5f, #6c8f6a);
+            color: #1f2933;
+        }
+
+        .layout {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 0 40px;
+        }
+
+        .hero,
+        .panel {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+            margin-bottom: 20px;
+        }
+
+        .hero h1,
+        .panel h2,
+        .panel h3 {
+            margin-top: 0;
+        }
+
+        .hero p,
+        .hint,
+        .subtle {
+            color: #52606d;
+        }
+
+        .filters-grid,
+        .stats-grid,
+        .charts-grid,
+        .animal-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .filters-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            align-items: end;
+        }
+
+        .filters-grid .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filters-grid label {
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .filters-grid input,
+        .filters-grid select,
+        .filters-grid button,
+        .filters-grid a {
+            border-radius: 12px;
+            padding: 11px 12px;
+            border: 1px solid #d9e2ec;
+            font-size: 0.95rem;
+        }
+
+        .filters-grid button {
+            border: none;
+            background: #1d4ed8;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .filters-grid a {
+            text-align: center;
+            text-decoration: none;
+            background: #eef2f7;
+            color: #243b53;
+            font-weight: 700;
+        }
+
+        .stats-grid {
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        }
+
+        .stat-card {
+            border-radius: 16px;
+            padding: 18px;
+            color: #fff;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stat-card strong {
+            font-size: 0.9rem;
+            opacity: 0.92;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .stat-card.blue { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+        .stat-card.green { background: linear-gradient(135deg, #059669, #10b981); }
+        .stat-card.orange { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .stat-card.red { background: linear-gradient(135deg, #dc2626, #ef4444); }
+        .stat-card.slate { background: linear-gradient(135deg, #334155, #475569); }
+        .stat-card.pink { background: linear-gradient(135deg, #be185d, #ec4899); }
+
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .nav-tab {
+            border: none;
+            border-radius: 12px;
+            padding: 10px 16px;
+            background: #e5edf5;
+            color: #243b53;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .nav-tab.active {
+            background: #1d4ed8;
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .charts-grid {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        }
+
+        .chart-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 18px;
+        }
+
+        .chart-card canvas {
+            max-height: 300px;
+        }
+
+        .chart-card.wide {
+            grid-column: 1 / -1;
+        }
+
+        #map {
+            height: 460px;
+            border-radius: 16px;
+            border: 1px solid #d9e2ec;
+        }
+
+        .animal-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .animal-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 18px;
+            background: #fff;
+        }
+
+        .animal-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .animal-card p {
+            margin: 6px 0;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .actions a {
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .badge {
+            display: inline-block;
+            border-radius: 999px;
+            padding: 4px 10px;
+            background: #edf2f7;
+            color: #243b53;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .summary-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .summary-bar .badge {
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #e5e7eb;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                padding-top: 10px;
+            }
+        }
+    </style>
+{% endblock %}
+{% block page_intro %}
+<div class="context-banner">
+    <div class="context-banner-card">
+        <h2>Como interpretar o painel</h2>
+        <p>Os filtros desta página afetam toda a análise: indicadores, gráficos, mapa e lista. Use este painel para leitura gerencial e abra o prontuário quando precisar descer ao detalhe do animal.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="layout">
+    <section class="hero">
+        <h1>Painel Analítico do Leitor</h1>
+        <p>Consulta completa do sistema com filtros, indicadores, gráficos e mapa por bairro. Tudo aqui é somente leitura.</p>
+        {% if filtros_aplicados %}
+            <div class="summary-bar">
+                <span class="badge">Filtros ativos</span>
+                {% if query %}<span class="badge">Busca: {{ query }}</span>{% endif %}
+                {% if species_filtro %}<span class="badge">Espécie: {{ species_filtro }}</span>{% endif %}
+                {% if bairro_filtro %}<span class="badge">Bairro: {{ bairro_filtro }}</span>{% endif %}
+                {% if status_filtro %}<span class="badge">Status: {{ status_filtro }}</span>{% endif %}
+                {% if tipo_procedimento_filtro %}<span class="badge">Procedimento: {{ tipo_procedimento_filtro }}</span>{% endif %}
+                {% if veterinario_filtro %}<span class="badge">Veterinário: {{ veterinario_filtro }}</span>{% endif %}
+                {% if data_inicio %}<span class="badge">De: {{ data_inicio }}</span>{% endif %}
+                {% if data_fim %}<span class="badge">Até: {{ data_fim }}</span>{% endif %}
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>Filtros</h2>
+        <p class="hint">Os filtros afetam a lista, os indicadores, os gráficos e o mapa.</p>
+        <form method="GET" action="{{ url_for('leitor') }}" class="filters-grid">
+            <div class="field">
+                <label for="query">Busca rápida</label>
+                <input type="text" id="query" name="query" value="{{ query }}" placeholder="Animal, prontuário, tutor ou CPF">
+            </div>
+            <div class="field">
+                <label for="species_id">Espécie</label>
+                <select id="species_id" name="species_id">
+                    <option value="">Todas</option>
+                    {% for especie in species %}
+                        <option value="{{ especie.id }}" {% if species_filtro == especie.id|string %}selected{% endif %}>{{ especie.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="bairro">Bairro</label>
+                <select id="bairro" name="bairro">
+                    <option value="">Todos</option>
+                    {% for bairro in bairros %}
+                        <option value="{{ bairro }}" {% if bairro_filtro == bairro %}selected{% endif %}>{{ bairro }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">Todos</option>
+                    <option value="ativo" {% if status_filtro == 'ativo' %}selected{% endif %}>Ativo</option>
+                    <option value="adotado" {% if status_filtro == 'adotado' %}selected{% endif %}>Adotado</option>
+                    <option value="obito" {% if status_filtro == 'obito' %}selected{% endif %}>Óbito</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="tipo_procedimento">Tipo de procedimento</label>
+                <select id="tipo_procedimento" name="tipo_procedimento">
+                    <option value="">Todos</option>
+                    {% for tipo in tipos_procedimento %}
+                        <option value="{{ tipo }}" {% if tipo_procedimento_filtro == tipo %}selected{% endif %}>{{ tipo }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="veterinario_id">Veterinário</label>
+                <select id="veterinario_id" name="veterinario_id">
+                    <option value="">Todos</option>
+                    {% for vet in veterinarios %}
+                        <option value="{{ vet.id }}" {% if veterinario_filtro == vet.id|string %}selected{% endif %}>{{ vet.nome_completo_pessoa }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field">
+                <label for="data_inicio">Data inicial</label>
+                <input type="date" id="data_inicio" name="data_inicio" value="{{ data_inicio }}">
+            </div>
+            <div class="field">
+                <label for="data_fim">Data final</label>
+                <input type="date" id="data_fim" name="data_fim" value="{{ data_fim }}">
+            </div>
+            <div class="field">
+                <label>&nbsp;</label>
+                <button type="submit">Aplicar filtros</button>
+            </div>
+            <div class="field">
+                <label>&nbsp;</label>
+                <a href="{{ url_for('leitor') }}">Limpar painel</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Indicadores</h2>
+        <div class="stats-grid">
+            <div class="stat-card blue">
+                <strong>Animais filtrados</strong>
+                <div class="value">{{ total_animais }}</div>
+            </div>
+            <div class="stat-card slate">
+                <strong>Tutores distintos</strong>
+                <div class="value">{{ total_tutores }}</div>
+            </div>
+            <div class="stat-card green">
+                <strong>Consultas</strong>
+                <div class="value">{{ total_consultas }}</div>
+            </div>
+            <div class="stat-card orange">
+                <strong>Receitas emitidas</strong>
+                <div class="value">{{ total_receitas }}</div>
+            </div>
+            <div class="stat-card pink">
+                <strong>Aplicações</strong>
+                <div class="value">{{ total_aplicacoes }}</div>
+            </div>
+            <div class="stat-card blue">
+                <strong>Eventos pendentes</strong>
+                <div class="value">{{ eventos_pendentes }}</div>
+            </div>
+            <div class="stat-card green">
+                <strong>Adoções</strong>
+                <div class="value">{{ total_adocoes }}</div>
+            </div>
+            <div class="stat-card orange">
+                <strong>Castrações</strong>
+                <div class="value">{{ total_castracoes }}</div>
+            </div>
+            <div class="stat-card red">
+                <strong>Óbitos</strong>
+                <div class="value">{{ total_obitos }}</div>
+            </div>
+            <div class="stat-card slate">
+                <strong>Pré-consultas pendentes</strong>
+                <div class="value">{{ triagens_pendentes }}</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="nav-tabs">
+            <button class="nav-tab active" type="button" onclick="showTab('dashboard', event)">Visão geral</button>
+            <button class="nav-tab" type="button" onclick="showTab('mapa', event)">Mapa por bairro</button>
+            <button class="nav-tab" type="button" onclick="showTab('lista', event)">Lista de animais</button>
+        </div>
+
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Consultas por período</h3>
+                    <canvas id="chartMeses"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Procedimentos por tipo</h3>
+                    <canvas id="chartTipos"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Atendimentos por espécie</h3>
+                    <canvas id="chartEspecies"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Atendimentos por veterinário</h3>
+                    <canvas id="chartVeterinarios"></canvas>
+                </div>
+                <div class="chart-card wide">
+                    <h3>Atendimentos por bairro</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Bairro</th>
+                                    <th>Total de atendimentos</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in atendimentos_bairro %}
+                                    <tr>
+                                        <td>{{ item.bairro }}</td>
+                                        <td>{{ item.total }}</td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td colspan="2">Sem dados para os filtros atuais.</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-mapa" class="tab-content">
+            <h3>Mapa de atendimento por bairro</h3>
+            <p class="subtle">Os pontos usam coordenadas estáveis por bairro para facilitar leitura geográfica do volume de atendimento.</p>
+            <div id="map"></div>
+        </div>
+
+        <div id="tab-lista" class="tab-content">
+            <h3>Lista filtrada</h3>
+            <p class="subtle">Resultados encontrados: {{ animais|length }}</p>
+            <div class="animal-grid">
+                {% for registro in animais %}
+                    <article class="animal-card">
+                        <h3>{{ registro.animal.nome_animal }} <span class="badge">#{{ registro.animal.prontuario }}</span></h3>
+                        <p><strong>Tutor:</strong> {{ registro.animal.nome_tutor or 'Não informado' }}</p>
+                        <p><strong>Espécie:</strong> {{ registro.animal.especie or 'Não informada' }}</p>
+                        <p><strong>Bairro:</strong> {{ registro.animal.bairro or 'Não informado' }}</p>
+                        <p><strong>Status:</strong> {{ registro.animal.status or 'ativo' }}</p>
+                        {% if registro.ultima_consulta %}
+                            <p><strong>Último procedimento:</strong> {{ registro.ultima_consulta.queixa or 'Não informado' }}</p>
+                            <p><strong>Data:</strong> {{ registro.ultima_consulta.data_procedimento or 'Não informada' }}</p>
+                        {% endif %}
+                        {% if registro.alerta %}
+                            <p><strong>Alerta:</strong> {{ registro.alerta }}</p>
+                        {% endif %}
+                        <div class="actions">
+                            <a href="{{ url_for('prontuario', prontuario=registro.animal.prontuario) }}">Abrir prontuário</a>
+                        </div>
+                    </article>
+                {% else %}
+                    <p>Nenhum animal encontrado para os filtros informados.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function showTab(tabName, evt) {
+        if (evt) evt.preventDefault();
+        document.querySelectorAll('.tab-content').forEach(function(tab) {
+            tab.classList.remove('active');
+        });
+        document.querySelectorAll('.nav-tab').forEach(function(btn) {
+            btn.classList.remove('active');
+        });
+        document.getElementById('tab-' + tabName).classList.add('active');
+        if (evt && evt.target) {
+            evt.target.classList.add('active');
+        }
+        if (tabName === 'mapa') {
+            setTimeout(initMap, 100);
+        }
+    }
+
+    function buildBarChart(canvasId, labels, values, color, horizontal) {
+        var canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+        new Chart(canvas, {
+            type: horizontal ? 'bar' : 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: values,
+                    backgroundColor: color
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: horizontal ? 'y' : 'x',
+                plugins: { legend: { display: false } }
+            }
+        });
+    }
+
+    var mesesData = {{ atendimentos_mes|tojson }};
+    buildBarChart(
+        'chartMeses',
+        mesesData.map(function(item) { return item.mes; }),
+        mesesData.map(function(item) { return item.total; }),
+        '#2563eb',
+        false
+    );
+
+    var tiposData = {{ procedimentos_tipo|tojson }};
+    var chartTipos = document.getElementById('chartTipos');
+    if (chartTipos) {
+        new Chart(chartTipos, {
+            type: 'doughnut',
+            data: {
+                labels: tiposData.map(function(item) { return item.tipo || 'Não informado'; }),
+                datasets: [{
+                    data: tiposData.map(function(item) { return item.total; }),
+                    backgroundColor: ['#2563eb', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
+
+    var especiesData = {{ atendimentos_especie|tojson }};
+    var chartEspecies = document.getElementById('chartEspecies');
+    if (chartEspecies) {
+        new Chart(chartEspecies, {
+            type: 'pie',
+            data: {
+                labels: especiesData.map(function(item) { return item.especie || 'Não informada'; }),
+                datasets: [{
+                    data: especiesData.map(function(item) { return item.total; }),
+                    backgroundColor: ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
+
+    var veterinariosData = {{ atendimentos_veterinario|tojson }};
+    buildBarChart(
+        'chartVeterinarios',
+        veterinariosData.map(function(item) { return item.veterinario || 'Não informado'; }),
+        veterinariosData.map(function(item) { return item.total; }),
+        '#059669',
+        true
+    );
+
+    var mapInitialized = false;
+    function initMap() {
+        if (mapInitialized) return;
+        mapInitialized = true;
+
+        var bairroData = {{ mapa_bairros|tojson }};
+        var map = L.map('map').setView([-19.9455, -44.3451], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'OpenStreetMap'
+        }).addTo(map);
+
+        var maxTotal = 1;
+        bairroData.forEach(function(item) {
+            if (item.total > maxTotal) maxTotal = item.total;
+        });
+
+        bairroData.forEach(function(item) {
+            var ratio = item.total / maxTotal;
+            var color = '#10b981';
+            if (ratio <= 0.25) {
+                color = '#ef4444';
+            } else if (ratio <= 0.6) {
+                color = '#f59e0b';
+            }
+
+            L.circle([item.lat, item.lng], {
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.65,
+                radius: Math.max(item.total * 55, 220)
+            }).addTo(map).bindPopup('<strong>' + item.bairro + '</strong><br>Total de atendimentos: ' + item.total);
+        });
+    }
+</script>
+{% endblock %}

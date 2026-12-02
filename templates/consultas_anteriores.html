@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Consultas Anteriores de {{ nome_animal }}{% endblock %}
+{% block head_extra %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style type="text/css">
+        .page-scroll {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3498db, #8e44ad);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px; /* Adicionando padding nas laterais do body para telas menores */
+            flex-direction: column;
+            box-sizing: border-box; /* Importante para o padding não afetar a largura total */
+        }
+
+        .consultas-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            width: 90%; /* Largura ocupa 90% da tela */
+            max-width: 600px; /* Largura máxima para telas maiores */
+            text-align: center;
+            margin-bottom: 20px; /* Adiciona margem abaixo do container */
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 24px; /* Reduzindo um pouco a fonte para telas menores */
+            font-weight: bold;
+        }
+
+        .consulta-item {
+            background-color: #e9ecef;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 5px solid #3498db;
+            text-align: left;
+            word-break: break-word; /* Evita que textos longos quebrem o layout */
+        }
+
+        .consulta-item p {
+            margin-bottom: 8px; /* Aumentando um pouco a margem inferior para melhor espaçamento */
+            color: #555;
+            font-size: 16px;
+        }
+
+        .consulta-item strong {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .back-button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px; /* Reduzindo um pouco o padding para telas menores */
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px; /* Reduzindo um pouco a fonte para telas menores */
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+            display: inline-block;
+            box-sizing: border-box; /* Importante para o padding não afetar a largura total */
+        }
+
+        .back-button:hover {
+            background-color: #2980b9;
+            transform: scale(1.02);
+        }
+
+        .logo-top-container {
+            margin-bottom: 30px; /* Reduzindo um pouco a margem para telas menores */
+            display: flex;
+            justify-content: center;
+            width: 100%; /* Garante que o container ocupe toda a largura disponível */
+        }
+
+        .logo-top-container img {
+            max-width: 80%; /* Faz a imagem se ajustar à largura do container */
+            height: auto;
+            max-height: 150px; /* Reduzindo a altura máxima para telas menores */
+            object-fit: contain;
+        }
+
+        .logo-bottom-container {
+            margin-top: 30px; /* Reduzindo um pouco a margem para telas menores */
+            display: flex;
+            justify-content: center;
+            width: 100%; /* Garante que o container ocupe toda a largura disponível */
+        }
+
+        .logo-bottom-container img {
+            max-width: 60%; /* Faz a imagem se ajustar à largura do container */
+            height: auto;
+            max-height: 80px; /* Reduzindo a altura máxima para telas menores */
+            object-fit: contain;
+            opacity: 0.7;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
+{% endblock %}
+{% block content %}
+    <div class="logo-top-container">
+        <a href="{{ url_for('veterinario') }}">
+            <img src="{{ url_for('static', filename='img/Logo.png') }}" alt="Logo do Sistema">
+        </a>
+    </div>
+    <div class="consultas-container">
+        <h2>Consultas Anteriores de {{ nome_animal }}</h2>
+        {% if consultas %}
+            {% for consulta in consultas %}
+                <div class="consulta-item">
+                    <p><strong>Data:</strong> {{ consulta.data_procedimento }}</p>
+                    <p><strong>Veterinário:</strong> {{ consulta.nome_veterinario }}</p>
+                    <p><strong>Queixa:</strong> {{ consulta.queixa }}</p>
+                    <p><strong>Anamnese:</strong> {{ consulta.anamnese }}</p>
+                    {% if consulta.remedios %}
+                        <p><strong>Remédios:</strong> {{ consulta.remedios }}</p>
+                    {% endif %}
+                    <p><strong>Castração:</strong> {{ consulta.castracao }}</p>
+                    {% if consulta.vacinas %}
+                        <p><strong>Vacinas:</strong> {{ consulta.vacinas }}</p>
+                    {% endif %}
+                    {% if consulta.peso %}
+                        <p><strong>Peso:</strong> {{ consulta.peso }}</p>
+                    {% endif %}
+                    {% if consulta.observacoes %}
+                        <p><strong>Observações:</strong> {{ consulta.observacoes }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Nenhuma consulta anterior encontrada para este animal.</p>
+        {% endif %}
+        <a href="{{ url_for('veterinario') }}" class="back-button">Voltar</a>
+    </div>
+    <div class="logo-bottom-container">
+        <img src="{{ url_for('static', filename='img/brasao_juatuba.png') }}" alt="Brasão da Prefeitura Municipal de Juatuba">
+    </div>
+{% endblock %}

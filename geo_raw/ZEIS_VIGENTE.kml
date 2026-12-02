@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document id="root_doc">
+	<name>ZEIS_VIGENTE.kml</name>
+	<Style>
+		<ListStyle>
+			<listItemType>checkHideChildren</listItemType>
+			<bgColor>00ffffff</bgColor>
+			<maxSnippetLines>2</maxSnippetLines>
+		</ListStyle>
+	</Style>
+	<Schema name="ZEIS" id="ZEIS">
+		<SimpleField type="string" name="Layer"></SimpleField>
+		<SimpleField type="string" name="Text"></SimpleField>
+	</Schema>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff0000ff</color>
+		</LineStyle>
+		<PolyStyle>
+			<color>ffffaaff</color>
+		</PolyStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff0000ff</color>
+		</LineStyle>
+		<PolyStyle>
+			<color>ffffaaff</color>
+		</PolyStyle>
+	</Style>
+	<Folder>
+		<name>ZEIS</name>
+		<Placemark>
+			<styleUrl>#m_ylw-pushpin</styleUrl>
+			<ExtendedData>
+				<SchemaData schemaUrl="#ZEIS">
+					<SimpleData name="Layer">ZEIS 2</SimpleData>
+					<SimpleData name="Text">Área de HIS</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<MultiGeometry>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-44.351497928855,-19.968755755832,0 -44.3514989454878,-19.9687649645305,0 -44.3527257997806,-19.9686345750218,0 -44.3526934085987,-19.9679191592769,0 -44.3516163021131,-19.9678933904419,0 -44.3510391807118,-19.9678673367956,0 -44.350816203833,-19.9678555385896,0 -44.3504979897891,-19.9678131179956,0 -44.3501706167685,-19.9677640894761,0 -44.3499024611115,-19.9676491866826,0 -44.3498693020039,-19.9676225356692,0 -44.3493871360759,-19.968498277562,0 -44.3494312020722,-19.9685319802166,0 -44.3498733596647,-19.9687011381497,0 -44.3501883511348,-19.968788219249,0 -44.350640818942,-19.9688403404026,0 -44.3510693739968,-19.9687980486382,0 -44.351497928855,-19.968755755832,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</MultiGeometry>
+		</Placemark>
+		<Placemark>
+			<styleUrl>#m_ylw-pushpin</styleUrl>
+			<ExtendedData>
+				<SchemaData schemaUrl="#ZEIS">
+					<SimpleData name="Layer">ZEIS 1</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<MultiGeometry>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-44.3246185720034,-19.9903223159679,0 -44.3245683576317,-19.9901703601098,0 -44.3244337535613,-19.9899165601995,0 -44.3242729023229,-19.9897205276908,0 -44.3239647270458,-19.989477808061,0 -44.3237677429252,-19.9892427167648,0 -44.3235430537669,-19.9892536886366,0 -44.3236074338223,-19.9895538698738,0 -44.3236330487053,-19.9897038108249,0 -44.3230195362297,-19.9897627251495,0 -44.3232062596834,-19.9904744453628,0 -44.3227429965301,-19.9905733110444,0 -44.3225340667399,-19.9907256527564,0 -44.3226784608827,-19.9909657679102,0 -44.3228275755257,-19.9910717506482,0 -44.3231636121217,-19.9911211333117,0 -44.3233455025462,-19.9912350360654,0 -44.3234797929876,-19.9914512101324,0 -44.324167234608,-19.9919657574973,0 -44.3245834592322,-19.9912034078342,0 -44.324629062342,-19.9911186842241,0 -44.3246899955668,-19.9909395237201,0 -44.3247164474738,-19.9907133289101,0 -44.3246185720034,-19.9903223159679,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</MultiGeometry>
+		</Placemark>
+		<Placemark>
+			<styleUrl>#m_ylw-pushpin</styleUrl>
+			<ExtendedData>
+				<SchemaData schemaUrl="#ZEIS">
+					<SimpleData name="Layer">ZEIS</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<MultiGeometry>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-44.3534338000497,-19.9521392742077,0 -44.3528284386083,-19.9538442370796,0 -44.3530807937436,-19.953956085694,0 -44.3534148531446,-19.9540642868143,0 -44.354709333548,-19.9543192566689,0 -44.3552218904394,-19.9530099104104,0 -44.3552674313935,-19.9529041431435,0 -44.3549899183214,-19.9528148121056,0 -44.3538110003278,-19.9522844097426,0 -44.3534338000497,-19.9521392742077,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</MultiGeometry>
+		</Placemark>
+		<Placemark>
+			<styleUrl>#m_ylw-pushpin</styleUrl>
+			<ExtendedData>
+				<SchemaData schemaUrl="#ZEIS">
+					<SimpleData name="Layer">ZEIS 1</SimpleData>
+					<SimpleData name="Text">Vila vitória</SimpleData>
+				</SchemaData>
+			</ExtendedData>
+			<MultiGeometry>
+				<Polygon>
+					<outerBoundaryIs>
+						<LinearRing>
+							<coordinates>
+								-44.3510391807118,-19.9678673367956,0 -44.3516163021131,-19.9678933904419,0 -44.3526934085987,-19.9679191592769,0 -44.3527277302812,-19.9672978379863,0 -44.3510835925177,-19.9672018010608,0 -44.3510391807118,-19.9678673367956,0 
+							</coordinates>
+						</LinearRing>
+					</outerBoundaryIs>
+				</Polygon>
+			</MultiGeometry>
+		</Placemark>
+	</Folder>
+</Document>
+</kml>
