@@ -1,4 +1,20 @@
-# CEMAA — Municipal Veterinary Management System
+# Animal Luz · gestão veterinária municipal
+
+> **Da recepção ao relatório gerencial:** prontuário, agenda, tratamentos, estoque e adoção reunidos para dar continuidade ao cuidado animal e visibilidade à gestão.
+
+## Para quem é
+
+Centros municipais de atendimento animal, clínicas públicas, programas de castração, equipes de zoonoses e organizações que precisam substituir fichas e controles isolados por um fluxo integrado.
+
+## Resultados que a solução busca viabilizar
+
+- Localizar rapidamente o histórico completo de cada animal
+- Organizar agenda, procedimentos, prescrições e retornos
+- Acompanhar medicamentos e materiais disponíveis
+- Documentar adoções, castrações e demais etapas do atendimento
+- Transformar registros operacionais em relatórios para planejamento
+
+## Escopo demonstrado
 
 A web platform for public veterinary clinics, developed for the Municipality of Juatuba, Brazil. The system centralizes animal records, appointments, prescriptions, adoption workflows, scheduling, inventory, and operational reports.
 
