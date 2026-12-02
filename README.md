@@ -57,4 +57,6 @@ The user interface remains in Portuguese because the platform was designed for a
 
 ## License
 
-Developed for the Municipality of Juatuba. No open-source license is currently granted.
+Copyright © 2026 Guireispmj. All rights reserved.
+
+This repository is publicly visible for portfolio purposes only. Copying, modification, redistribution, deployment, or commercial use is prohibited without prior written permission. See [LICENSE](LICENSE).
